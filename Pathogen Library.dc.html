@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#15235c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#15235c"/>
+    <circle cx="600" cy="360" r="150" fill="#2bc4ba"/>
+    <text x="600" y="600" font-family="Rubik, sans-serif" font-weight="900" font-size="120" fill="#ffffff" text-anchor="middle">ז</text>
+  </svg>
+</template>
+
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/styles.css">
+<script src="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/_ds_bundle.js"></script>
+<script src="site-footer.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--color-canvas-soft);font-family:var(--font-sans,"Heebo",sans-serif);-webkit-font-smoothing:antialiased;}
+  button,input,select{font-family:inherit;}
+  .z-lib svg circle, .z-lib svg path{transition:transform .12s ease-out;}
+  @keyframes zfade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  .z-anim{animation:zfade .34s cubic-bezier(.22,.61,.36,1);}
+  @keyframes zacc{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+  .z-acc{animation:zacc .22s ease;}
+  .z-txt{transition:opacity .18s ease;}
+  .z-txt-out{opacity:0;}
+  @keyframes zShifty{0%,18%{transform:translateX(-2.4px);}50%,68%{transform:translateX(2.4px);}82%,100%{transform:translateX(-2.4px);}}
+  .z-shifty-eye{animation:zShifty 3.2s ease-in-out infinite;}
+  @media (prefers-reduced-motion: reduce){ .z-anim,.z-acc,.z-shifty-eye{animation:none;} .z-txt{transition:none;} .z-lib svg circle,.z-lib svg path{transition:none;} }
+  .z-rail-dd{ display:none; }
+  @media (max-width: 760px){
+    .z-main{ padding-left:16px !important; padding-right:16px !important; }
+    .z-split{ flex-direction:column-reverse !important; gap:16px !important; }
+    .z-detail{ flex-basis:auto !important; width:100% !important; min-width:0 !important; padding:20px !important; }
+    .z-rail{ position:static !important; top:auto !important; max-width:none !important; flex-basis:auto !important; width:100% !important; min-width:0 !important; }
+    .z-rail-head{ display:none !important; }
+    .z-rail-grid{ display:none !important; }
+    .z-rail-dd{ display:block !important; }
+    .z-stats{ grid-template-columns:1fr !important; }
+    .z-h2h div{ font-size:12px !important; }
+  }
+</style>
+</helmet>
+
+<div dir="rtl" class="z-lib" style="min-height:100%;background:var(--color-canvas-soft);color:var(--color-ink);font-family:var(--font-sans);">
+
+  <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--color-ink);padding:13px 26px;border-bottom:1px solid rgba(255,255,255,0.10);">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <img src="assets/logo-zriki-navy.svg" alt="זריקדמיה" style="height:34px;width:auto;display:block;">
+      <span style="font-size:13px;font-weight:600;color:rgba(234,241,246,0.6);">מרכז המידע · ספריית המחלות והחיסונים</span>
+    </div>
+    <a href="info-center.dc.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:rgba(234,241,246,0.82);">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      חזרה למרכז המידע
+    </a>
+  </header>
+
+  <main class="z-main" style="max-width:1280px;margin:0 auto;padding:30px 26px 64px;">
+    <div style="margin-bottom:22px;">
+      <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 13px;border-radius:9999px;margin-bottom:12px;">מהיום, מי שמפחד מחיסונים <u>רק</u>&nbsp;הווירוסים והחיידקים</span>
+      <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.06;letter-spacing:-1px;margin:0;">ספריית המחלות והחיסונים</h1>
+      <p style="font-size:17px;line-height:1.6;color:var(--color-body);margin:10px 0 0;max-width:640px;">כאן אפשר להתעמק בקצב שלכם במחלות ובחיסונים השונים מפניהם. בחרו מחלה מהרשימה — וקראו מה היא עושה, מה החיסון מציע, והשוו בעצמכם מה עדיף. <br>ניתן לבחור מלוח החיסונים חיסון ספציפי ולגשת דרכו למחלות נגדן הוא מחסן.</p>
+    </div>
+
+    <!-- timeline: vaccination schedule (Zriki peeks from behind) -->
+    <div style="position:relative;margin-top:120px;">
+      <img src="assets/zriki-learning.svg" alt="זריקי לומד מתוך ספר החיסונים" style="position:absolute;bottom:100%;right:calc(640px + 28px);width:200px;height:auto;z-index:0;pointer-events:none;">
+      <div style="position:relative;z-index:1;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 8px 16px;margin-bottom:18px;overflow-x:auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px;">
+        <span style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--color-ink);">לוח החיסונים לפי גיל</span>
+        <span style="font-size:12.5px;color:var(--color-mute);">בחרו גיל או חיסון — כאן או מהתפריטים למטה</span>
+      </div>
+      <div style="display:flex;min-width:max-content;align-items:flex-start;">
+        <sc-for list="{{ timeline }}" as="st" hint-placeholder-count="9">
+          <div onClick="{{ st.onClick }}" style="display:flex;flex-direction:column;align-items:center;gap:9px;padding:2px 8px;min-width:104px;cursor:pointer;">
+            <div style="{{ st.labelStyle }}">{{ st.label }}</div>
+            <div style="position:relative;width:100%;height:18px;display:flex;align-items:center;justify-content:center;">
+              <sc-if value="{{ st.isFirst }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:50%;left:0;width:50%;height:3px;background:transparent;"></div></sc-if>
+              <sc-if value="{{ st.notFirst }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;top:50%;left:50%;width:50%;height:3px;transform:translateY(-50%);background:rgba(21,35,92,0.10);"></div></sc-if>
+              <sc-if value="{{ st.notLast }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;top:50%;right:50%;width:50%;height:3px;transform:translateY(-50%);background:rgba(21,35,92,0.10);"></div></sc-if>
+              <sc-if value="{{ st.notRecurring }}" hint-placeholder-val="{{ true }}"><div style="{{ st.dotStyle }}"></div></sc-if>
+              <sc-if value="{{ st.recurring }}" hint-placeholder-val="{{ false }}">
+                <span style="position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{ st.recurColor }}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 3v5h-5"></path></svg>
+                </span>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;align-items:center;">
+              <sc-for list="{{ st.chips }}" as="c" hint-placeholder-count="2">
+                <button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.short }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </div>
+
+    <!-- filters -->
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+          <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.16);border-radius:9999px;padding:7px 16px;min-width:190px;flex:1 1 190px;max-width:280px;margin-inline-start:auto;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-mute)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input value="{{ q }}" onInput="{{ onSearch }}" placeholder="חיפוש מחלה או חיסון…" style="flex:1;border:none;outline:none;background:transparent;min-width:0;font-size:15px;color:var(--color-ink);">
+      </div>
+    </div>
+
+    <!-- split -->
+    <div class="z-split" style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;">
+
+      <!-- DETAIL PANEL -->
+      <section class="z-detail" style="flex:1 1 480px;min-width:300px;background:var(--color-canvas);border-radius:24px;padding:clamp(22px,3vw,32px);border:1px solid rgba(21,35,92,0.06);">
+        <!-- hero -->
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <div style="flex:0 0 auto;position:relative;width:118px;height:118px;border-radius:9999px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--color-canvas-soft);border:3px solid {{ mascotBorder }};">
+            <div class="z-mascot-out" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;">
+              <x-import component-from-global-scope="WiseDesignSystem_03c07a.Pathogen" dc-props="{{ outSvg }}" hint-size="102px,102px" style="display:block;width:102px;height:102px;"></x-import>
+            </div>
+            <div class="z-mascot-in" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+              <x-import component-from-global-scope="WiseDesignSystem_03c07a.Pathogen" dc-props="{{ mascotSvg }}" hint-size="102px,102px" style="display:block;width:102px;height:102px;"></x-import>
+            </div>
+          </div>
+          <div class="{{ txtClass }}" style="flex:1 1 220px;min-width:200px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px;">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--color-ink);background:var(--color-canvas-soft);border-radius:9999px;padding:4px 11px;"><span style="width:8px;height:8px;border-radius:9999px;background:{{ aDetail.color }};"></span>{{ aDetail.kindHe }}</span>
+              <span style="font-size:12.5px;font-weight:700;color:var(--color-ink-deep);background:var(--color-primary-pale);border-radius:9999px;padding:4px 11px;">חיסון · {{ aDetail.vaccineHe }}</span>
+            </div>
+            <h2 style="font-family:var(--font-display);font-weight:900;font-size:clamp(30px,3.4vw,38px);line-height:1.05;margin:0;color:var(--color-ink);">{{ aDetail.he }}</h2>
+            <p style="margin:6px 0 0;font-size:16px;color:var(--color-body);">{{ aDetail.tag }}</p>
+          </div>
+        </div>
+
+        <!-- tab segment -->
+        <div style="display:flex;gap:4px;background:var(--color-canvas-soft);border-radius:9999px;padding:4px;margin:22px 0 4px;max-width:360px;">
+          <button onClick="{{ showDisease }}" style="{{ tabDisease }}">על המחלה</button>
+          <button onClick="{{ showVaccine }}" style="{{ tabVaccine }}">על החיסון</button>
+        </div>
+
+        <!-- body (animated on change) -->
+        <div class="z-detail-body {{ txtClass }}">
+
+          <!-- ===== DISEASE VIEW ===== -->
+          <sc-if value="{{ isDisease }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="margin-top:22px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ aDetail.color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--color-ink);">מה זה?</h3>
+              </div>
+              <p style="margin:0;font-size:16px;line-height:1.7;color:var(--color-body);">{{ aDetail.what }}</p>
+            </div>
+            <div style="margin-top:20px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ aDetail.color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path><path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path><path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2"></path></svg>
+                <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--color-ink);">איך זה מתפשט?</h3>
+              </div>
+              <p style="margin:0;font-size:16px;line-height:1.7;color:var(--color-body);">{{ aDetail.spread }}</p>
+            </div>
+            <div style="margin-top:20px;background:var(--color-primary-pale);border-radius:18px;padding:18px 20px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--color-ink-deep);">מה החיסון מונע?</h3>
+              </div>
+              <p style="margin:0;font-size:16px;line-height:1.7;color:var(--color-ink-deep);">{{ aDetail.prevents }}</p>
+            </div>
+
+            <!-- prominent jump to vaccine info -->
+            <button onClick="{{ showVaccine }}" style="margin-top:20px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;border:none;background:var(--color-ink);border-radius:18px;padding:18px 22px;text-align:start;" style-hover="background:#1b2d70;">
+              <span style="display:flex;align-items:center;gap:13px;">
+                <span style="flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:rgba(43,196,186,0.16);border:1px solid rgba(43,196,186,0.32);display:flex;align-items:center;justify-content:center;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4-8.5 8.5-4-4L18 2z"></path><path d="m9.5 10.5 4 4"></path><path d="M7 13l-4 4a2.8 2.8 0 0 0 4 4l4-4"></path></svg>
+                </span>
+                <span>
+                  <span style="display:block;font-family:var(--font-display);font-weight:700;font-size:16.5px;color:#fff;">מידע על החיסון וההשוואה</span>
+                  <span style="display:block;font-size:13.5px;color:rgba(234,241,246,0.7);margin-top:1px;">יתרונות, מחקר, תופעות לוואי, ו'ראש בראש': לחלות מול להתחסן</span>
+                </span>
+              </span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+            </button>
+
+            <!-- FAQ accordion -->
+            <div style="margin-top:26px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:13px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+                <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--color-ink);">מיתוסים נפוצים ושאלות של הורים שהובאו בפנינו</h3>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <sc-for list="{{ aDetail.faqs }}" as="qa" hint-placeholder-count="3">
+                  <div style="background:var(--color-canvas-soft);border-radius:14px;overflow:hidden;">
+                    <button onClick="{{ qa.onToggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;border:none;background:transparent;padding:15px 17px;text-align:start;">
+                      <span style="font-size:15.5px;font-weight:700;color:var(--color-ink);line-height:1.45;">{{ qa.q }}</span>
+                      <span style="{{ qa.iconStyle }}">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+                      </span>
+                    </button>
+                    <sc-if value="{{ qa.open }}" hint-placeholder-val="{{ false }}">
+                      <div class="z-acc" style="padding:0 17px 16px;">
+                        <p style="margin:0;font-size:15px;line-height:1.7;color:var(--color-body);">{{ qa.a }}</p>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- ===== VACCINE VIEW ===== -->
+          <sc-if value="{{ isVaccine }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="margin-top:22px;display:flex;align-items:center;gap:10px;">
+              <span style="flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--color-primary);display:flex;align-items:center;justify-content:center;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4-8.5 8.5-4-4L18 2z"></path><path d="m9.5 10.5 4 4"></path><path d="M7 13l-4 4a2.8 2.8 0 0 0 4 4l4-4"></path></svg>
+              </span>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--color-ink-deep);">החיסון</div>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.1;color:var(--color-ink);">{{ aDetail.vaccineHe }}</div>
+              </div>
+            </div>
+
+            <!-- stats: efficacy ring + studied count-up -->
+            <div class="z-stats" style="margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:stretch;">
+              <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--color-canvas-soft);border-radius:18px;padding:16px 20px;">
+                <div style="position:relative;width:104px;height:104px;">
+                  <svg width="104" height="104" viewBox="0 0 100 100" style="transform:rotate(-90deg);">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(21,35,92,0.10)" stroke-width="9"></circle>
+                    <circle class="z-ring-val" cx="50" cy="50" r="42" fill="none" stroke="var(--color-primary)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="{{ aDetail.ringOffset }}"></circle>
+                  </svg>
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                    <span style="font-family:var(--font-display);font-weight:900;font-size:27px;line-height:1;color:var(--color-ink);">{{ aDetail.eff }}%</span>
+                  </div>
+                </div>
+                <span style="font-size:12.5px;font-weight:700;color:var(--color-ink-deep);text-align:center;">יעילות מוערכת</span>
+              </div>
+              <div style="display:flex;flex-direction:column;justify-content:center;gap:4px;background:var(--color-ink);border-radius:18px;padding:18px 22px;">
+                <span style="font-size:12.5px;font-weight:700;letter-spacing:0.3px;color:var(--color-primary);">מתוך המחקר העולמי</span>
+                <span class="z-countup" style="font-family:var(--font-display);font-weight:900;font-size:clamp(30px,5vw,40px);line-height:1.05;color:#fff;">{{ aDetail.studiedDisplay }}</span>
+                <span style="font-size:13.5px;line-height:1.4;color:var(--color-canvas-soft);">ילדים נכללו במחקרים שנחשבים המהימנים בתחום</span>
+              </div>
+            </div>
+
+            <!-- benefits -->
+            <div style="margin-top:20px;">
+              <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0 0 11px;color:var(--color-ink);">היתרונות</h3>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <sc-for list="{{ aDetail.benefits }}" as="b" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:flex-start;gap:10px;">
+                    <span style="flex:0 0 auto;width:24px;height:24px;border-radius:9999px;background:var(--color-primary-pale);display:flex;align-items:center;justify-content:center;margin-top:1px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                    </span>
+                    <span style="font-size:15.5px;line-height:1.55;color:var(--color-body);">{{ b }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- research -->
+            <div style="margin-top:20px;background:var(--color-canvas-soft);border-radius:16px;padding:16px 18px;display:flex;gap:12px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:1px;"><path d="M10 2v7.5a2 2 0 0 1-.4 1.2L4 18a2 2 0 0 0 1.6 3.2h12.8A2 2 0 0 0 20 18l-5.6-7.3a2 2 0 0 1-.4-1.2V2"></path><path d="M8.5 2h7"></path><path d="M7 16h10"></path></svg>
+              <div>
+                <div style="font-size:13px;font-weight:700;letter-spacing:0.4px;color:var(--color-ink-deep);margin-bottom:3px;">מה אומר המחקר</div>
+                <p style="margin:0;font-size:15px;line-height:1.65;color:var(--color-body);">{{ aDetail.research }}</p>
+              </div>
+            </div>
+
+            <!-- sources -->
+            <div style="margin-top:20px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:11px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--color-ink);">על מה זה מבוסס</h3>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+                <div style="background:var(--color-canvas-soft);border-radius:14px;padding:14px;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:14.5px;color:var(--color-ink);margin-top:8px;line-height:1.3;">מחקרים שעברו ביקורת עמיתים</div>
+                  <div style="font-size:13px;color:var(--color-body);margin-top:3px;line-height:1.4;">מאות עבודות שפורסמו וזמינות לעיון</div>
+                </div>
+                <div style="background:var(--color-canvas-soft);border-radius:14px;padding:14px;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:14.5px;color:var(--color-ink);margin-top:8px;line-height:1.3;">מעקב אחר מיליוני ילדים</div>
+                  <div style="font-size:13px;color:var(--color-body);margin-top:3px;line-height:1.4;">לאורך עשורים וברחבי העולם</div>
+                </div>
+                <div style="background:var(--color-canvas-soft);border-radius:14px;padding:14px;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15 15 0 0 1 0 20"></path><path d="M12 2a15 15 0 0 0 0 20"></path><path d="M2 12h20"></path></svg>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:14.5px;color:var(--color-ink);margin-top:8px;line-height:1.3;">ניטור בטיחות שוטף</div>
+                  <div style="font-size:13px;color:var(--color-body);margin-top:3px;line-height:1.4;">מערכות מעקב לאומיות ובינלאומיות</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- side effects -->
+            <div style="margin-top:20px;">
+              <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0 0 6px;color:var(--color-ink);">תופעות לוואי אפשריות</h3>
+              <p style="margin:0 0 11px;font-size:14px;color:var(--color-mute);">לרוב קלות וחולפות מעצמן תוך יום-יומיים.</p>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <sc-for list="{{ aDetail.sideEffects }}" as="s" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:flex-start;gap:10px;background:var(--color-canvas-soft);border-radius:12px;padding:11px 14px;">
+                    <span style="flex:0 0 auto;width:7px;height:7px;border-radius:9999px;background:var(--color-mute);margin-top:7px;"></span>
+                    <span style="font-size:14.5px;line-height:1.55;color:var(--color-body);">{{ s }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- vaccine myths + detective -->
+            <div style="margin-top:24px;background:var(--color-ink);border-radius:22px;padding:22px 24px;">
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+                <div class="z-no-track" style="flex:0 0 auto;">
+                  <svg width="58" height="58" viewBox="0 0 60 60">
+                    <circle cx="30" cy="36" r="17" fill="#c3b1ef"></circle>
+                    <ellipse cx="23" cy="36" rx="8" ry="9" fill="#fff"></ellipse>
+                    <ellipse cx="37" cy="35" rx="6.5" ry="7.5" fill="#fff"></ellipse>
+                    <g class="z-shifty-eye">
+                      <circle cx="23" cy="36" r="4" fill="#15235c"></circle>
+                      <circle cx="37" cy="36" r="3.1" fill="#15235c"></circle>
+                    </g>
+                    <path d="M16.5 27 Q23 23.5 29.5 27" fill="none" stroke="#0c1840" stroke-width="2.4" stroke-linecap="round"></path>
+                    <path d="M31 28 Q37 25 43 28" fill="none" stroke="#0c1840" stroke-width="2.4" stroke-linecap="round"></path>
+                    <line x1="15" y1="44" x2="8.5" y2="50.5" stroke="#ffd166" stroke-width="3.6" stroke-linecap="round"></line>
+                    <circle cx="23" cy="36" r="9.5" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:#fff;">מיתוסים על החיסון — חוקרים יחד</h3>
+                  <p style="margin:4px 0 0;font-size:13.5px;line-height:1.5;color:rgba(234,241,246,0.72);">החששות מובנים. הנה מה שבדקנו לעומק.</p>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <sc-for list="{{ vaccineMyths }}" as="m" hint-placeholder-count="3">
+                  <div style="background:rgba(255,255,255,0.06);border-radius:14px;padding:15px 17px;">
+                    <div style="display:flex;align-items:flex-start;gap:9px;margin-bottom:9px;">
+                      <span style="flex:0 0 auto;display:inline-flex;margin-top:1px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                      </span>
+                      <span style="font-size:15px;font-weight:700;color:#fff;line-height:1.45;">״{{ m.myth }}״</span>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:9px;">
+                      <span style="flex:0 0 auto;display:inline-flex;margin-top:1px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span style="font-size:14.5px;color:var(--color-canvas-soft);line-height:1.6;">{{ m.truth }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- ingredients link (below myths) -->
+            <a href="ingredients.dc.html" style="margin-top:16px;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--color-primary-pale);border-radius:16px;padding:15px 18px;">
+              <span style="display:flex;align-items:center;gap:12px;min-width:0;">
+                <span style="flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--color-canvas);display:flex;align-items:center;justify-content:center;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5a2 2 0 0 1-.4 1.2L4 18a2 2 0 0 0 1.6 3.2h12.8A2 2 0 0 0 20 18l-5.6-7.3a2 2 0 0 1-.4-1.2V2"></path><path d="M8.5 2h7"></path><path d="M7 16h10"></path></svg>
+                </span>
+                <span style="min-width:0;">
+                  <span style="display:block;font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);">מה באמת יש בחיסון הזה?</span>
+                  <span style="display:block;font-size:13px;color:var(--color-ink-deep);margin-top:1px;">כל רכיב בתווית — בלשון פשוטה, עם המקורות</span>
+                </span>
+              </span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+            </a>
+
+            <!-- head to head -->
+            <div style="margin-top:24px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M21 3l-7.5 7.5"></path><path d="M3 3l7.5 7.5"></path><path d="M16 21h5v-5"></path><path d="M8 21H3v-5"></path><path d="M21 21l-7.5-7.5"></path><path d="M3 21l7.5-7.5"></path></svg>
+                <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--color-ink);">ראש בראש: לחלות מול להתחסן</h3>
+              </div>
+              <p style="margin:0 0 13px;font-size:14px;color:var(--color-mute);">השוואה ביניהם — כדי שההחלטה תהיה מבוססת, ושלכם.</p>
+
+              <div class="z-h2h" style="display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:1px;background:rgba(21,35,92,0.08);border:1px solid rgba(21,35,92,0.08);border-radius:16px;overflow:hidden;">
+                <div style="background:var(--color-canvas);padding:11px 13px;font-size:12.5px;font-weight:700;color:var(--color-mute);">קטגוריה</div>
+                <div style="background:#fbeced;padding:11px 13px;font-size:12.5px;font-weight:700;color:#a72027;display:flex;align-items:center;gap:6px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a72027" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>אם חולים
+                </div>
+                <div style="background:var(--color-primary-pale);padding:11px 13px;font-size:12.5px;font-weight:700;color:var(--color-ink-deep);display:flex;align-items:center;gap:6px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>אם מתחסנים
+                </div>
+                <sc-for list="{{ aDetail.h2h }}" as="r" hint-placeholder-count="3">
+                  <div style="background:var(--color-canvas);padding:13px;font-size:14px;font-weight:700;color:var(--color-ink);line-height:1.4;">{{ r.cat }}</div>
+                  <div style="background:#fdf4f4;padding:13px;font-size:13.5px;color:var(--color-body);line-height:1.5;">{{ r.sick }}</div>
+                  <div style="background:#f0faf8;padding:13px;font-size:13.5px;color:var(--color-ink-deep);font-weight:600;line-height:1.5;">{{ r.vax }}</div>
+                </sc-for>
+              </div>
+              <p style="margin:11px 0 0;font-size:12.5px;color:var(--color-mute);line-height:1.55;">* נתונים להמחשה, מבוססים על ספרות מקובלת — לאימות מול גורם רפואי מוסמך. ההחלטה תמיד שלכם.</p>
+            </div>
+
+            <!-- cta -->
+            <div style="margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--color-canvas-soft);border-radius:18px;padding:18px 22px;">
+              <div style="flex:1 1 220px;">
+                <div style="font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--color-ink);">עדיין מתלבטים?</div>
+                <div style="font-size:14.5px;color:var(--color-body);margin-top:2px;">מלווה רפואי מתנדב יקשיב, יבין את החשש, ויענה לכם אישית — בלי שיפוט.</div>
+              </div>
+              <button onclick="window.location.href='find-mentor.dc.html'" style="display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:12px 22px;font-size:15px;font-weight:700;" style-hover="background:#22a9a0;">
+                מצאו מלווה
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+              </button>
+            </div>
+          </div>
+          </sc-if>
+
+        </div>
+      </section>
+
+      <!-- RAIL -->
+      <aside class="z-rail" style="flex:1 1 300px;min-width:280px;max-width:380px;position:sticky;top:84px;">
+        <div class="z-rail-head" style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;">
+          <span style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);white-space:nowrap;">{{ railTitle }}</span>
+          <span style="font-size:13px;color:var(--color-mute);white-space:nowrap;">{{ count }} תוצאות</span>
+        </div>
+
+        <!-- MOBILE dropdown picker -->
+        <div class="z-rail-dd" style="margin-bottom:2px;">
+          <div style="font-size:12.5px;font-weight:700;color:var(--color-mute);margin-bottom:7px;">{{ railTitle }} · {{ count }} תוצאות</div>
+          <button onClick="{{ toggleRail }}" style="width:100%;display:flex;align-items:center;gap:12px;cursor:pointer;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.16);border-radius:14px;padding:9px 14px;text-align:start;">
+            <span style="flex:0 0 auto;width:40px;height:40px;border-radius:9999px;background:var(--color-canvas-soft);display:flex;align-items:center;justify-content:center;">
+              <x-import component-from-global-scope="WiseDesignSystem_03c07a.Pathogen" dc-props="{{ railSel.svg }}" hint-size="34px,34px" style="display:block;width:34px;height:34px;"></x-import>
+            </span>
+            <span style="flex:1;min-width:0;">
+              <span style="display:block;font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);line-height:1.1;">{{ railSel.he }}</span>
+              <span style="display:block;font-size:12px;color:var(--color-body);">{{ railSel.kindHe }} · חיסון {{ railSel.vaccineHe }}</span>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;transition:transform .2s ease;{{ railChevron }}"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{ railOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="z-acc" style="margin-top:8px;max-height:340px;overflow-y:auto;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.12);border-radius:14px;padding:6px;">
+              <sc-for list="{{ list }}" as="p" hint-placeholder-count="6">
+                <button onClick="{{ p.onPick }}" style="{{ p.rowStyle }}">
+                  <span style="flex:0 0 auto;width:36px;height:36px;border-radius:9999px;background:var(--color-canvas-soft);display:flex;align-items:center;justify-content:center;">
+                    <x-import component-from-global-scope="WiseDesignSystem_03c07a.Pathogen" dc-props="{{ p.svgSm }}" hint-size="30px,30px" style="display:block;width:30px;height:30px;"></x-import>
+                  </span>
+                  <span style="flex:1;font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--color-ink);">{{ p.he }}</span>
+                  <span style="flex:0 0 auto;font-size:11px;font-weight:600;color:var(--color-ink-deep);background:var(--color-primary-pale);border-radius:9999px;padding:2px 9px;white-space:nowrap;">{{ p.vaccineHe }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+          <div class="z-rail-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+            <sc-for list="{{ list }}" as="p" hint-placeholder-count="8">
+              <button onClick="{{ p.onPick }}" style="{{ p.railStyle }}" style-hover="transform:translateY(-2px);">
+                <x-import component-from-global-scope="WiseDesignSystem_03c07a.Pathogen" dc-props="{{ p.svg }}" hint-size="60px,60px" style="display:block;width:60px;height:60px;"></x-import>
+                <span style="font-family:var(--font-display);font-weight:700;font-size:14.5px;color:var(--color-ink);text-align:center;line-height:1.1;">{{ p.he }}</span>
+                <span style="font-size:11px;font-weight:600;color:var(--color-ink-deep);background:var(--color-primary-pale);border-radius:9999px;padding:2px 9px;white-space:nowrap;">{{ p.vaccineHe }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--color-canvas);border:1px dashed rgba(21,35,92,0.18);border-radius:16px;padding:26px 18px;text-align:center;">
+            <p style="margin:0 0 12px;font-size:14.5px;color:var(--color-body);">לא נמצאו פתוגנים לסינון הזה.</p>
+            <button onClick="{{ clearFilters }}" style="cursor:pointer;border:1px solid rgba(21,35,92,0.16);background:var(--color-canvas);border-radius:9999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--color-ink);">ניקוי הסינון</button>
+          </div>
+        </sc-if>
+      </aside>
+
+    </div>
+  </main>
+</div>
+
+<site-footer></site-footer></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;eyeTracking&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;תנועה&quot;},&quot;fadeTransitions&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;תנועה&quot;}}">
+const VAX_HE = {
+  "MMRV":"המרובע (MMRV)", "IPV":"פוליו (IPV)", "Rotavirus":"רוטה-וירוס", "Hep B":"צהבת B",
+  "Hep A":"צהבת A", "HPV":"HPV", "שפעת":"שפעת", "DTaP":"המחומש (DTaP)", "Hib":"Hib",
+  "PCV":"פנאומוקוק (PCV)", "ACWY":"מנינגוקוק (ACWY)",
+};
+
+const DATA = [
+  { name:"measles", he:"חצבת", vaccine:"MMRV", kind:"virus", color:"#e87fa3", tag:"מהמחלות המדבקות בעולם",
+    what:"נגיף שגורם לחום גבוה, שיעול, נזלת ועיניים אדומות, ואז פריחה אדומה שמתפשטת מהפנים לכל הגוף. אצל חלק מהילדים הוא מתגלגל לדלקת ריאות או לדלקת מוח.",
+    spread:"אחד הנגיפים המדבקים ביותר שיש. עף באוויר בשיעול ובהתעטשות ונשאר תלוי בחלל עד שעתיים אחרי שהחולה כבר יצא מהחדר. חולה אחד מדביק בממוצע 12–18 אנשים לא מחוסנים.",
+    prevents:"שתי מנות של החיסון המרובע (MMRV) מקנות כ-97% הגנה ומונעות כמעט לגמרי את החצבת ואת הסיבוכים המסוכנים שלה.",
+    faqs:[
+      { q:"חצבת היא לא סתם מחלת ילדות שעדיף לעבור באופן טבעי?", a:"ההיגיון מובן — פעם זו נחשבה שגרה. אבל לפני החיסון חצבת הרגה מאות אלפי ילדים בשנה. 'טבעי' כאן פירושו חשיפה ממשית לדלקת ריאות ולפגיעה מוחית, בלי שום יתרון על פני החיסון." },
+      { q:"שמעתי שיש קשר בין MMR לאוטיזם.", a:"זו אחת הטענות הנחקרות ביותר בהיסטוריה — ונשללה שוב ושוב במחקרים על מיליוני ילדים. המחקר המקורי מ-1998 זויף, נמשך, ומחברו איבד את רישיונו." },
+      { q:"הילד שלי כבר חוסן, למה שיהיה אכפת לי מאחרים?", a:"כי תינוקות מתחת לגיל שנה ומי שלא יכול להתחסן רפואית מוגנים רק אם הסביבה מחוסנת. ככל שיותר ילדים מחוסנים, השרשרת נשברת ומגינה גם עליהם." },
+    ],
+    benefits:["כ-97% הגנה אחרי שתי מנות","מגן באותה זריקה גם מפני חזרת, אדמת ואבעבועות","מונע את הסיבוכים הקשים — דלקת ריאות ומוח"],
+    research:"החיסון בשימוש מעל 50 שנה ונחקר על מאות מיליוני ילדים — מהמתועדים והבטוחים שקיימים.",
+    sideEffects:["חום קל ואדמומיות במקום הזריקה ליום-יומיים","לעיתים פריחה קלה כשבוע אחרי — חולפת מעצמה"],
+    h2h:[
+      { cat:"דלקת ריאות", sick:"כ-1 מכל 20 ילדים חולים", vax:"לא נגרמת מהחיסון" },
+      { cat:"דלקת מוח", sick:"כ-1 מכל 1,000 חולים", vax:"נדיר ביותר" },
+      { cat:"תמותה", sick:"כ-1–2 מכל 1,000 חולים", vax:"לא ידוע על מקרים" },
+    ] },
+  { name:"mumps", he:"חזרת", vaccine:"MMRV", kind:"virus", color:"#9b6dd6", tag:"נפיחות כואבת בבלוטות הרוק",
+    what:"נגיף שגורם לנפיחות כואבת בבלוטות הרוק שמתחת לאוזניים — הלחיים מתנפחות. לרוב חולף, אך לעיתים פוגע באשכים, בשחלות, בלבלב או בשמיעה.",
+    spread:"עובר ברוק ובטיפות — שיעול, התעטשות, כוסות וכלים משותפים. מדבק עוד לפני שהנפיחות בכלל מופיעה.",
+    prevents:"החיסון המרובע (MMRV) מפחית דרמטית את מספר המקרים ואת הסיבוכים, ובמיוחד את הפגיעה בפוריות ובשמיעה.",
+    faqs:[
+      { q:"חזרת זו לא רק נפיחות בלחיים שעוברת?", a:"ברוב המקרים זה אכן עובר. אבל אצל מתבגרים ובוגרים החזרת עלולה לפגוע בפוריות ובשמיעה לצמיתות. החיסון מוריד את הסיכון כמעט לאפס." },
+      { q:"אם זה לרוב קל, למה בכלל לחסן?", a:"כי אי אפשר לדעת מראש מי יפתח סיבוך, ומפני שילד חולה מדביק אחרים. החיסון מגן עליו ועל הסביבה." },
+      { q:"זה ניתן בכל מקרה באותה זריקה?", a:"כן — חזרת מחוסנת יחד עם חצבת, אדמת ואבעבועות במנה אחת (MMRV), בלי דקירה נוספת." },
+    ],
+    benefits:["ניתן באותה זריקה עם חצבת, אדמת ואבעבועות","מפחית דרמטית פגיעה בשמיעה ובפוריות","מצמצם התפרצויות בגנים ובבתי ספר"],
+    research:"בשימוש עשרות שנים; במדינות עם חיסון שגרתי נרשמה ירידה של מעל 99% במקרי החזרת.",
+    sideEffects:["חום קל ונפיחות קלה במקום הזריקה","לעיתים נפיחות חולפת בבלוטות הרוק"],
+    h2h:[
+      { cat:"פגיעה בשמיעה", sick:"מהגורמים המובילים לחירשות נרכשת בילדים", vax:"מבוטל" },
+      { cat:"דלקת באשכים/שחלות", sick:"שכיחה אצל מתבגרים שחולים", vax:"לא נגרמת מהחיסון" },
+      { cat:"תופעת לוואי", sick:"—", vax:"חום קל חולף" },
+    ] },
+  { name:"rubella", he:"אדמת", vaccine:"MMRV", kind:"virus", color:"#d8323a", tag:"קלה אצל ילדים, מסוכנת בהריון",
+    what:"נגיף שגורם לפריחה ורודה קלה ולחום נמוך — אצל ילדים לרוב מחלה קלה. הסכנה האמיתית היא לעובר, אם אישה נדבקת בתחילת ההריון.",
+    spread:"עובר באוויר בטיפות נשימה. אדם שנדבק מדביק אחרים עוד לפני שהפריחה מופיעה.",
+    prevents:"החיסון (חלק מה-MMRV) מונע אדמת, ובעיקר מגן על נשים בהריון ועל עוברים מפני מומים מולדים קשים.",
+    faqs:[
+      { q:"אם המחלה קלה אצל ילדים, אין צורך לחסן?", a:"אצל הילד עצמו זה לרוב קל — אבל ילד נשא יכול להדביק אישה בהריון. חיסון הילדים מגן על העוברים, שאצלם אדמת גורמת לחירשות, עיוורון ומומי לב." },
+      { q:"אני כבר לא בהריון, זה רלוונטי אליי?", a:"כן — חיסון כלל הילדים, גם בנים, שובר את שרשרת ההדבקה ומגן על כל אישה בהריון בסביבה, גם בעתיד." },
+      { q:"כדאי לבדוק חסינות לפני הריון?", a:"בהחלט שיחה טובה עם הרופא. נשים שאינן מחוסנות יכולות להשלים את החיסון לפני הריון מתוכנן." },
+    ],
+    benefits:["מגן על עוברים מפני תסמונת אדמת מולדת","ניתן באותה זריקה (MMRV)","תורם לחסינות עדר רחבה"],
+    research:"מדינות עם חיסון שגרתי כמעט מיגרו את האדמת המולדת לחלוטין.",
+    sideEffects:["חום קל ואדמומיות במקום הזריקה","לעיתים כאב מפרקים קל וחולף, בעיקר אצל מבוגרות"],
+    h2h:[
+      { cat:"מומים מולדים בעובר", sick:"עד 90% אם נדבקים בתחילת ההריון", vax:"נמנעים" },
+      { cat:"הפלה", sick:"סיכון מוגבר אם נדבקים בהריון", vax:"לא נגרמת" },
+      { cat:"תופעת לוואי", sick:"—", vax:"חום או כאב מפרקים קל" },
+    ] },
+  { name:"varicella", he:"אבעבועות רוח", vaccine:"MMRV", kind:"virus", color:"#7fb8e0", tag:"שלפוחיות אדומות ומגרדות",
+    what:"נגיף ה-Varicella zoster שגורם לעשרות שלפוחיות אדומות ומגרדות על כל הגוף, עם חום. לרוב חולף, אך עלול לגרום לזיהומי עור, לדלקת ריאות, ובהמשך החיים לשלבקת חוגרת.",
+    spread:"מדבק מאוד — באוויר ובמגע ישיר בנוזל השלפוחיות. ילד חולה מדביק את רוב הילדים הלא-מחוסנים בסביבתו.",
+    prevents:"החיסון (חלק מה-MMRV) מונע את רוב המקרים, מקל מאוד על מי שכן חולה, ומפחית את הסיכון לשלבקת חוגרת בעתיד.",
+    faqs:[
+      { q:"עדיף 'מסיבת אבעבועות' שהילד יחטוף וייגמר עם זה?", a:"הרצון לגמור עם זה מובן. אבל אין דרך לדעת מי יפתח דלקת ריאות או זיהום עור קשה. החיסון נותן את אותה חסינות — בלי ההגרלה." },
+      { q:"זו לא מחלה קלה שכולם עברו פעם?", a:"רוב הילדים מחלימים, אבל חלק מאושפזים עם זיהומים, והנגיף נשאר בגוף ויכול לחזור כשלבקת חוגרת כואבת בבגרות." },
+      { q:"החיסון באמת מונע גם הרפס בעתיד?", a:"הוא מפחית את הסיכון. מי שלא חלה באבעבועות נושא פחות סיכון לפתח שלבקת חוגרת בהמשך החיים." },
+    ],
+    benefits:["מונע את רוב המקרים ומקל מאוד על השאר","מפחית סיכון לשלבקת חוגרת בעתיד","ניתן באותה זריקה (MMRV)"],
+    research:"מאז הכנסת החיסון ירדו האשפוזים והתמותה מאבעבועות בעשרות אחוזים.",
+    sideEffects:["אדמומיות וכאב קל במקום הזריקה","לעיתים מספר שלפוחיות בודדות חולפות"],
+    h2h:[
+      { cat:"זיהום עור חיידקי", sick:"מהסיבוכים השכיחים בילדים חולים", vax:"לא נגרם" },
+      { cat:"שלבקת חוגרת בעתיד", sick:"הנגיף נשאר בגוף וחוזר", vax:"סיכון מופחת" },
+      { cat:"תופעת לוואי", sick:"—", vax:"אדמומיות או שלפוחית בודדת" },
+    ] },
+  { name:"polio", he:"פוליו", vaccine:"IPV", kind:"virus", color:"#0e9e95", tag:"שיתוק ילדים בלתי הפיך",
+    what:"נגיף שתוקף את מערכת העצבים ועלול לשתק שרירים — לעיתים את שרירי הנשימה. שיתוק שנגרם הוא בלתי הפיך.",
+    spread:"עובר דרך מים ומזון מזוהמים בצואה, ובמגע. במקומות עם תברואה לקויה הוא מתפשט מהר.",
+    prevents:"החיסון (IPV) מונע את המחלה ואת השיתוק. בזכות חיסון עקבי פוליו כמעט נמחקה מהעולם — אבל היא חוזרת בכל מקום שבו מפסיקים לחסן.",
+    faqs:[
+      { q:"פוליו כבר לא קיימת, אז למה לחסן?", a:"זו דווקא הצלחה של החיסון. הנגיף עדיין קיים בעולם ומספיקה טיסה אחת כדי שיחזור. החיסון מחזיק את ישראל נקייה ממנו." },
+      { q:"מצאו פוליו בביוב בישראל — זה לא מסוכן?", a:"דווקא הניטור הזה מראה למה החיסון חיוני. ילדים מחוסנים מוגנים מפני שיתוק גם אם הנגיף מסתובב בסביבה." },
+      { q:"החיסון בזריקה שונה מהטיפות שהיו פעם?", a:"כן — היום נהוג חיסון מומת בזריקה (IPV), שאינו יכול לגרום למחלה, להבדיל מחיסון הטיפות החי שהיה בעבר." },
+    ],
+    benefits:["מונע שיתוק בלתי הפיך","חיסון מומת ובטוח (IPV)","שומר אזורים שלמים נטולי פוליו"],
+    research:"מסע חיסונים עולמי הפחית את הפוליו ביותר מ-99% מאז 1988.",
+    sideEffects:["כאב ואדמומיות קלים במקום הזריקה","לעיתים חום נמוך חולף"],
+    h2h:[
+      { cat:"שיתוק קבוע", sick:"כ-1 מכל 200 נדבקים", vax:"נמנע" },
+      { cat:"שיתוק שרירי נשימה", sick:"מסכן חיים אצל חלק מהמשותקים", vax:"נמנע" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי קל" },
+    ] },
+  { name:"rotavirus", he:"רוטה-וירוס", vaccine:"Rotavirus", kind:"virus", color:"#8a5a3c", tag:"שלשול והקאות קשים בתינוקות",
+    what:"הגורם השכיח לשלשול ולהקאות קשים אצל תינוקות ופעוטות. הסכנה המרכזית היא התייבשות מהירה שמצריכה אשפוז.",
+    spread:"עובר בקלות דרך הידיים, משטחים וצעצועים מזוהמים — מספיקה כמות זעירה. נפוץ מאוד במעונות.",
+    prevents:"החיסון, הניתן בטיפות לפה, מונע את רוב המקרים הקשים ואת רוב האשפוזים בגלל התייבשות.",
+    faqs:[
+      { q:"זה רק שלשול, שותים הרבה וזה עובר?", a:"אצל מבוגר אולי. אבל תינוק מתייבש תוך שעות, והתייבשות קשה מסכנת חיים. החיסון מונע בדיוק את המקרים שמגיעים לעירוי." },
+      { q:"החיסון בטיפות לפה באמת עובד?", a:"כן — הוא מדמה את דרך ההדבקה הטבעית ומאמן את המעי. הוא מונע את רוב מקרי השלשול הקשים והאשפוזים." },
+      { q:"למה דווקא בגיל כל כך צעיר?", a:"כי דווקא בחודשים הראשונים התינוק הכי פגיע להתייבשות. לכן החיסון ניתן מוקדם, בשבועות הראשונים." },
+    ],
+    benefits:["ניתן בקלות בטיפות לפה, בלי זריקה","מונע את רוב האשפוזים מהתייבשות","מגן על תינוקות בגיל הפגיע ביותר"],
+    research:"במדינות שהכניסו את החיסון ירדו אשפוזי השלשול בתינוקות בעשרות אחוזים.",
+    sideEffects:["לעיתים רוגזנות או שלשול קל ליום-יומיים","נדיר מאוד: גירוי קל במעי"],
+    h2h:[
+      { cat:"אשפוז מהתייבשות", sick:"גורם מוביל לאשפוז תינוקות", vax:"נמנע ברובו" },
+      { cat:"התייבשות קשה", sick:"מסכנת חיים תוך שעות", vax:"נדירה" },
+      { cat:"תופעת לוואי", sick:"—", vax:"שלשול קל חולף" },
+    ] },
+  { name:"hepB", he:"צהבת B", vaccine:"Hep B", kind:"virus", color:"#f2c200", tag:"נגיף כבד שהופך כרוני",
+    what:"נגיף שתוקף את הכבד. אצל תינוקות ההדבקה הופכת לרוב לכרונית, ועלולה להוביל בהמשך החיים לשחמת ולסרטן כבד.",
+    spread:"עובר בדם ובנוזלי גוף — כולל מהאם לתינוק בלידה. הנגיף יציב ומדבק מאוד.",
+    prevents:"החיסון, שניתן כבר בלידה, מונע הדבקה כרונית ומגן מפני סרטן כבד עתידי — אחד החיסונים הראשונים שמונעים סרטן.",
+    faqs:[
+      { q:"תינוק לא בסיכון, אפשר לחסן בגיל מבוגר יותר?", a:"דווקא ההפך: ככל שההדבקה מוקדמת יותר, כך גדל הסיכוי שתהפוך כרונית. מתן בלידה חוסם את הדרך העיקרית — מהאם לתינוק." },
+      { q:"למה לחסן ממש ביום הלידה?", a:"כי חלק מהאמהות נשאיות בלי לדעת, והזריקה הראשונה חוסמת הדבקה בדיוק ברגע הקריטי של הלידה." },
+      { q:"איך חיסון מונע סרטן?", a:"מניעת ההדבקה הכרונית בכבד מונעת את התהליך שמוביל לאורך שנים לשחמת ולסרטן כבד." },
+    ],
+    benefits:["מונע הדבקה כרונית כבר מהלידה","מגן מפני שחמת וסרטן כבד","מהחיסונים הראשונים שמונעים סרטן"],
+    research:"במדינות עם חיסון שגרתי לתינוקות ירדו מקרי סרטן הכבד בילדים ובמבוגרים צעירים.",
+    sideEffects:["כאב ואדמומיות קלים במקום הזריקה","לעיתים חום נמוך חולף"],
+    h2h:[
+      { cat:"הדבקה כרונית", sick:"עד 90% מהתינוקות שנדבקים", vax:"נמנעת" },
+      { cat:"סרטן כבד", sick:"סיכון מוגבר לאורך החיים", vax:"מופחת מאוד" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי קל" },
+    ] },
+  { name:"hepA", he:"צהבת A", vaccine:"Hep A", kind:"virus", color:"#e0a93f", tag:"מועברת במזון ובמים",
+    what:"נגיף כבד שגורם לחום, חולשה, בחילות וצהבהבות בעור ובעיניים. לרוב חולף מעצמו, אך יכול להשבית ילד או מבוגר למשך שבועות.",
+    spread:"עובר במזון ובמים מזוהמים ובמגע אדם-לאדם, בעיקר בהיגיינת ידיים לקויה. שכיח בנסיעות לחו״ל.",
+    prevents:"החיסון מונע את המחלה ואת ההדבקה, וחשוב במיוחד לפני נסיעות לאזורים שבהם הנגיף נפוץ.",
+    faqs:[
+      { q:"צהבת A תמיד חולפת לבד, אין צורך בחיסון?", a:"אצל ילדים לרוב נכון — אבל הם מדביקים מבוגרים, שאצלם המחלה קשה הרבה יותר ולעיתים מסכנת חיים. החיסון מגן גם עליהם וגם על הסביבה." },
+      { q:"זה רלוונטי רק לפני טיולים לחו״ל?", a:"זה חשוב במיוחד לפני נסיעות, אבל הנגיף קיים גם כאן. החיסון השגרתי מגן כל השנה." },
+      { q:"כמה מנות צריך?", a:"לרוב שתי מנות במרווח, שמקנות הגנה ארוכת טווח. כדאי לוודא מול טיפת חלב או הקופה." },
+    ],
+    benefits:["מונע מחלת כבד שמשביתה שבועות","חשוב לפני נסיעות לחו״ל","תורם לצמצום התפרצויות"],
+    research:"מאז הוספת החיסון ללוח בישראל ירדה תחלואת צהבת A בעשרות מונים.",
+    sideEffects:["כאב ואדמומיות קלים במקום הזריקה","לעיתים כאב ראש או עייפות חולפים"],
+    h2h:[
+      { cat:"מחלה ממושכת", sick:"שבועות של חולשה וצהבת", vax:"נמנעת" },
+      { cat:"מחלה קשה במבוגרים", sick:"הסיכון עולה עם הגיל", vax:"נמנעת" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי קל" },
+    ] },
+  { name:"hpv", he:"HPV", vaccine:"HPV", kind:"virus", color:"#b5468a", tag:"חיסון שמונע סוגי סרטן",
+    what:"נגיף הפפילומה — נפוץ מאוד ועובר במגע. רוב ההדבקות חולפות, אך חלק מהזנים גורמים לאורך שנים לסרטן צוואר הרחם, הפה והגרון ועוד.",
+    spread:"עובר במגע עור-לעור, בעיקר במגע מיני. כמעט כל אדם פעיל מינית ייחשף אליו בשלב כלשהו בחיים.",
+    prevents:"החיסון, הניתן בכיתות ו׳–ח׳ (לפני חשיפה), מונע את הזנים המסוכנים ביותר ובכך מונע סרטן — לבנים ולבנות כאחד.",
+    faqs:[
+      { q:"זה מוקדם מדי, הילד שלי עוד לא רלוונטי לזה?", a:"התחושה טבעית. אבל החיסון עובד הכי טוב כשהוא ניתן הרבה לפני כל חשיפה — לכן בגיל הזה. זו החלטה על מניעת סרטן בעוד עשרים שנה." },
+      { q:"גם בנים צריכים?", a:"כן. HPV גורם גם לסרטן הפה, הגרון ואיברי המין אצל גברים, ובנים מחוסנים גם מפחיתים את ההדבקה לכלל האוכלוסייה." },
+      { q:"זה לא יעודד פעילות מינית מוקדמת?", a:"מחקרים שבדקו זאת לא מצאו קשר כזה. החיסון נתפס על ידי בני הנוער כחיסון רפואי רגיל, כמו כל חיסון אחר." },
+    ],
+    benefits:["מונע סרטן צוואר הרחם, הפה והגרון","יעיל מאוד כשניתן לפני חשיפה","מגן על בנים ובנות כאחד"],
+    research:"במדינות שחיסנו בהיקף רחב נצפתה ירידה דרמטית בנגעים טרום-סרטניים אצל צעירות.",
+    sideEffects:["כאב ואדמומיות במקום הזריקה","לעיתים סחרחורת קצרה — מומלץ לשבת אחרי"],
+    h2h:[
+      { cat:"סרטן צוואר הרחם", sick:"HPV אחראי לרוב המכריע מהמקרים", vax:"סיכון מופחת דרמטית" },
+      { cat:"נגעים טרום-סרטניים", sick:"דורשים מעקב וטיפול", vax:"מופחתים מאוד" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי או סחרחורת קצרה" },
+    ] },
+  { name:"influenza", he:"שפעת", vaccine:"שפעת", kind:"virus", color:"#6a86d6", tag:"נגיף נשימתי, חיסון שנתי",
+    what:"נגיף נשימתי שגורם לחום גבוה, כאבי שרירים, שיעול וחולשה. אצל ילדים קטנים, ובמיוחד עם רקע רפואי, הוא עלול להתדרדר לדלקת ריאות ולאשפוז.",
+    spread:"עובר בטיפות באוויר ובמגע במשטחים. הנגיף מתחלף משנה לשנה, ולכן נדרש חיסון מעודכן בכל חורף.",
+    prevents:"החיסון השנתי מפחית את הסיכוי לחלות, ובעיקר מקטין את הסיכון למחלה קשה, לאשפוז ולסיבוכים.",
+    faqs:[
+      { q:"חיסון השפעת בעצמו גרם לי פעם לשפעת?", a:"החיסון אינו מכיל נגיף חי שיכול להדביק. מה שמרגישים לפעמים זו תגובה חיסונית קצרה, או הצטננות אחרת שבמקרה הגיעה באותו שבוע." },
+      { q:"למה צריך כל שנה מחדש?", a:"נגיף השפעת מתחלף משנה לשנה, והחיסון מותאם לזנים הצפויים בכל חורף. לכן הוא שנתי." },
+      { q:"ילד בריא בכלל צריך?", a:"כן — גם ילדים בריאים מתאשפזים מדי שנה, והם מדביקים תינוקות וסבים. החיסון מגן עליהם ועל הסביבה." },
+    ],
+    benefits:["מפחית סיכון לחלות ולמחלה קשה","מגן על תינוקות ובני משפחה פגיעים","ניתן בקלות מדי שנה"],
+    research:"חיסון השפעת ניתן עשרות שנים ומפחית עקבית אשפוזים ותמותה בקבוצות סיכון.",
+    sideEffects:["כאב ואדמומיות במקום הזריקה","לעיתים חום נמוך או כאבי שרירים ליום"],
+    h2h:[
+      { cat:"מחלה קשה או אשפוז", sick:"שכיח יותר בילדים קטנים ובחולים", vax:"מופחת" },
+      { cat:"סיבוכים (דלקת ריאות)", sick:"סיכון ממשי", vax:"מופחת" },
+      { cat:"תופעת לוואי", sick:"—", vax:"חום קל ליום" },
+    ] },
+  { name:"pertussis", he:"שעלת", vaccine:"DTaP", kind:"bact", color:"#5b7a99", tag:"שיעול שמקשה לנשום",
+    what:"חיידק שגורם להתקפי שיעול קיצוניים, עד כדי קושי לשאוף אוויר. מסוכן במיוחד לתינוקות, שעלולים אף להפסיק לנשום.",
+    spread:"מדבק מאוד, עובר בטיפות באוויר. לרוב תינוק נדבק ממבוגר בבית, שאצלו זה נראה כמו שיעול ממושך בלבד.",
+    prevents:"החיסון (DTaP) מגן על הילד, ומתן לאם בהריון מעביר נוגדנים לתינוק שמגנים עליו בשבועות הראשונים והמסוכנים.",
+    faqs:[
+      { q:"זה רק שיעול, כל ילד משתעל?", a:"אצל ילד גדול זה נשמע כמו שיעול עיקש. אבל אצל תינוק בן חודשיים אותו חיידק עלול לעצור את הנשימה. לכן מחסנים גם את הסובבים." },
+      { q:"למה מחסנים אישה בהריון?", a:"כדי שהיא תעביר נוגדנים לתינוק שיגנו עליו בשבועות הראשונים, לפני שהוא עצמו יכול להתחסן." },
+      { q:"החיסון הזה לא 'נחלש' עם הזמן?", a:"ההגנה אכן דועכת בהדרגה, ולכן יש מנות דחף בהמשך. גם הגנה חלקית מצמצמת מאוד את הסיכון לתינוקות." },
+    ],
+    benefits:["מגן על תינוקות בגיל המסוכן ביותר","ניתן באותה זריקה (DTaP)","חיסון אם בהריון מגן על היילוד"],
+    research:"חיסון עקבי הפחית מאוד את תמותת התינוקות משעלת לעומת התקופה שלפניו.",
+    sideEffects:["כאב, אדמומיות ונפיחות במקום הזריקה","לעיתים חום קל ורוגזנות ליום"],
+    h2h:[
+      { cat:"הפסקת נשימה בתינוק", sick:"סכנה ממשית מתחת לגיל שנה", vax:"נמנעת" },
+      { cat:"אשפוז", sick:"שכיח בתינוקות חולים", vax:"מופחת" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי או חום קל" },
+    ] },
+  { name:"diphtheria", he:"דיפתריה", vaccine:"DTaP", kind:"bact", color:"#8089a0", tag:"קרום שחונק את הגרון",
+    what:"חיידק שיוצר קרום אפור עבה בגרון שעלול לחסום את דרכי הנשימה, ומפריש רעלן הפוגע בלב ובעצבים. מחלה מסוכנת מאוד שכמעט נעלמה בזכות חיסון.",
+    spread:"עובר בטיפות נשימה ובמגע. מתפשט מהר בקהילות לא מחוסנות.",
+    prevents:"החיסון (DTaP) מנטרל את הרעלן ומונע את המחלה. הוא הסיבה שכמעט לא רואים דיפתריה כיום.",
+    faqs:[
+      { q:"מחלה שלא שומעים עליה — בטח כבר לא קיימת?", a:"היא נדירה אצלנו בדיוק בגלל החיסון. במקומות שבהם הכיסוי החיסוני צנח, דיפתריה חזרה תוך שנים." },
+      { q:"זה באמת מסוכן?", a:"כן — הקרום בגרון עלול לחנוק, והרעלן פוגע בלב ובעצבים. לפני החיסון זו הייתה מסיבות המוות המובילות בילדים." },
+      { q:"החיסון נגד הרעלן או נגד החיידק?", a:"בעיקר נגד הרעלן — שהוא מה שגורם לנזק. נטרול הרעלן הוא שמונע את המחלה הקשה." },
+    ],
+    benefits:["מנטרל את הרעלן המסוכן","ניתן באותה זריקה (DTaP)","שומר על נדירות המחלה"],
+    research:"מאז הכנסת החיסון בשנות ה-40 כמעט ונעלמה הדיפתריה במדינות מחוסנות.",
+    sideEffects:["כאב ואדמומיות במקום הזריקה","לעיתים חום קל חולף"],
+    h2h:[
+      { cat:"חניקה מהקרום בגרון", sick:"סכנת חיים", vax:"נמנעת" },
+      { cat:"פגיעה בלב", sick:"מהרעלן, אצל חלק מהחולים", vax:"נמנעת" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי קל" },
+    ] },
+  { name:"tetanus", he:"צפדת", vaccine:"DTaP", kind:"bact", color:"#b5651d", tag:"נעילת לסת מפצע מזוהם",
+    what:"חיידק שמפריש רעלן עוצמתי הגורם להתכווצויות שרירים כואבות ולנוקשות — כולל 'נעילת לסת'. אינו עובר מאדם לאדם, ולכן חסינות עדר לא מגנה — רק חיסון אישי.",
+    spread:"נכנס דרך פצעים מזוהמים, בעיקר עמוקים — חתך מחפץ חלוד, דקירה, כווייה. הנבגים שלו מצויים באדמה ובאבק כמעט בכל מקום.",
+    prevents:"החיסון (DTaP, ומנות דחף בהמשך) מנטרל את הרעלן. כיוון שאי אפשר להישמר מהחיידק עצמו, החיסון הוא ההגנה היחידה.",
+    faqs:[
+      { q:"אם נשמור על היגיינה ונחטא פצעים, לא נצטרך חיסון?", a:"ניקוי פצע חשוב — אבל הנבגים מצויים באדמה ובאבק בכל מקום, ולא תמיד שמים לב לדקירה הקטנה. כאן החיסון האישי הוא הדבר היחיד שמגן." },
+      { q:"חסינות עדר לא תגן עליי?", a:"לא — צפדת לא עוברת מאדם לאדם אלא מהסביבה, ולכן רק חיסון אישי מגן. לכן צריך גם מנות דחף לאורך החיים." },
+      { q:"כל כמה זמן צריך לרענן?", a:"בדרך כלל מנת דחף כל כ-10 שנים, ולפעמים לאחר פציעה מלוכלכת. כדאי לבדוק מתי הייתה המנה האחרונה." },
+    ],
+    benefits:["ההגנה היחידה מפני רעלן הצפדת","ניתן באותה זריקה (DTaP)","מנות דחף שומרות על הגנה לאורך החיים"],
+    research:"החיסון הוכח כיעיל כמעט ב-100% במניעת צפדת אצל מחוסנים במלואם.",
+    sideEffects:["כאב, אדמומיות ונפיחות במקום הזריקה","לעיתים חום קל חולף"],
+    h2h:[
+      { cat:"התכווצויות ונעילת לסת", sick:"מאפיין את המחלה", vax:"נמנעות" },
+      { cat:"תמותה", sick:"גבוהה גם עם טיפול", vax:"נמנעת" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי קל" },
+    ] },
+  { name:"hib", he:"Hib", vaccine:"Hib", kind:"bact", color:"#e8843a", tag:"דלקת קרום המוח בתינוקות",
+    what:"החיידק Haemophilus influenzae type b — לפני החיסון היה גורם מוביל לדלקת קרום המוח ולחסימת נשימה (אפיגלוטיטיס) אצל תינוקות, עם נזק מוחי ותמותה.",
+    spread:"עובר בטיפות נשימה. תינוקות ופעוטות הם הפגיעים ביותר.",
+    prevents:"החיסון מנע כמעט לחלוטין את מחלות ה-Hib הקשות — אחת ההצלחות הבולטות של חיסוני השגרה.",
+    faqs:[
+      { q:"השם דומה לשפעת — זה אותו דבר?", a:"השם מבלבל, אבל אין קשר לנגיף השפעת. זהו חיידק אחר לגמרי שתקף בעיקר תינוקות, וכמעט נעלם בזכות החיסון." },
+      { q:"אם זה כבר נדיר, צריך עדיין לחסן?", a:"כן — הנדירות היא תוצאה ישירה של החיסון. בלי כיסוי רחב, המחלה הקשה הזו הייתה חוזרת לתינוקות." },
+      { q:"מה זה אפיגלוטיטיס?", a:"דלקת נפיחה של מכסה הגרון שעלולה לחסום את הנשימה תוך שעות. זה אחד הסיבוכים המסוכנים של Hib." },
+    ],
+    benefits:["מנע כמעט לחלוטין דלקת קרום המוח מ-Hib","מגן על תינוקות בגיל הפגיע","ניתן בשגרת החיסונים"],
+    research:"לאחר הכנסת החיסון ירדה תחלואת ה-Hib הפולשנית ביותר מ-95%.",
+    sideEffects:["כאב ואדמומיות קלים במקום הזריקה","לעיתים חום נמוך חולף"],
+    h2h:[
+      { cat:"דלקת קרום המוח", sick:"גורם מוביל לפני החיסון", vax:"כמעט נעלמה" },
+      { cat:"נזק מוחי או חירשות", sick:"אצל חלק מהשורדים", vax:"נמנע" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי קל" },
+    ] },
+  { name:"pneumococcus", he:"פנאומוקוק", vaccine:"PCV", kind:"bact", color:"#a23a4a", tag:"דלקות ריאות ואוזניים",
+    what:"חיידק שכיח שגורם לדלקות אוזניים וסינוסים, ובמקרים קשים לדלקת ריאות, לאלח דם ולדלקת קרום המוח — בעיקר אצל תינוקות וקשישים.",
+    spread:"חי באף ובגרון של אנשים בריאים ועובר בטיפות. מתפשט בקלות במעונות ובמסגרות צפופות.",
+    prevents:"החיסון (PCV) מכסה את הזנים המסוכנים ביותר ומפחית דרמטית דלקות ריאות, דלקות אוזניים ואשפוזים אצל פעוטות.",
+    faqs:[
+      { q:"דלקת אוזניים זה כלום, נותנים אנטיביוטיקה ונגמר?", a:"רוב הדלקות קלות. אבל אותו חיידק גם גורם לדלקת ריאות ולדלקת קרום המוח, והעמידות לאנטיביוטיקה רק עולה. החיסון מונע מראש את המקרים הקשים." },
+      { q:"זה לא רק חיידק של קשישים?", a:"לא — תינוקות הם מהקבוצות הפגיעות ביותר לזיהומים החמורים, ולכן החיסון ניתן כבר בגיל חודשיים." },
+      { q:"החיסון מכסה את כל הזנים?", a:"הוא מכסה את הזנים השכיחים והמסוכנים ביותר. זה מספיק כדי להפחית דרמטית את המחלות הקשות." },
+    ],
+    benefits:["מפחית דלקות ריאות, אוזניים ואשפוזים","מגן מפני דלקת קרום המוח","מצמצם עמידות לאנטיביוטיקה"],
+    research:"מאז הכנסת ה-PCV ירדו מאוד מקרי המחלה הפולשנית בפעוטות.",
+    sideEffects:["כאב ואדמומיות במקום הזריקה","לעיתים חום קל ורוגזנות ליום"],
+    h2h:[
+      { cat:"דלקת קרום המוח", sick:"סיכון ממשי בתינוקות", vax:"מופחת מאוד" },
+      { cat:"דלקת ריאות או אשפוז", sick:"שכיח", vax:"מופחת" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי או חום קל" },
+    ] },
+  { name:"meningococcus", he:"מנינגוקוק", vaccine:"ACWY", kind:"bact", color:"#9a1f3a", tag:"מתדרדר תוך שעות",
+    what:"חיידק שגורם לדלקת קרום המוח ולאלח דם — מחלה נדירה אך אלימה, שעלולה להתדרדר ממצב של ילד בריא לסכנת חיים תוך שעות, ולהשאיר נזק קבוע.",
+    spread:"עובר ברוק ובטיפות במגע קרוב — נשיקות, כלים משותפים, מגורים צפופים. שכיח יותר אצל מתבגרים.",
+    prevents:"החיסון (Men ACWY) מכסה את הזנים השכיחים ומונע את המחלה המהירה והקטלנית הזו, ולכן הוא ניתן בגיל ההתבגרות.",
+    faqs:[
+      { q:"זה כל כך נדיר, לא שווה לחסן בשביל זה?", a:"זה באמת נדיר — וזה מה שמטעה. כשזה כן קורה, זה מתדרדר תוך שעות לפני שמספיקים להגיב. בגלל המהירות והחומרה, מניעה מראש היא הדרך היחידה שעוזרת." },
+      { q:"למה דווקא בגיל ההתבגרות?", a:"מתבגרים נמצאים בסיכון גבוה יותר לשאת ולהדביק, ומגורים צפופים מגבירים זאת. החיסון בגיל הזה מגן עליהם ועל סביבתם." },
+      { q:"איך מזהים את זה בזמן?", a:"הסימנים יכולים להידמות לשפעת בהתחלה ואז להחמיר מהר. החיסון חוסך את ההימור הזה — הוא מונע מראש." },
+    ],
+    benefits:["מונע מחלה אלימה שמתדרדרת תוך שעות","מכסה את הזנים השכיחים (ACWY)","מפחית נשאות והדבקה בקרב מתבגרים"],
+    research:"מדינות שהכניסו חיסון שגרתי ראו ירידה ניכרת בתחלואה המנינגוקוקית.",
+    sideEffects:["כאב ואדמומיות במקום הזריקה","לעיתים חום קל או כאב ראש חולפים"],
+    h2h:[
+      { cat:"אלח דם מהיר", sick:"מסכן חיים תוך שעות", vax:"נמנע" },
+      { cat:"נזק קבוע (קטיעות, שמיעה)", sick:"אצל חלק מהשורדים", vax:"נמנע" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי או חום קל" },
+    ] },
+];
+
+const SCHEDULE = [
+  { key:"birth",  label:"לידה",       vax:["Hep B"] },
+  { key:"2m",     label:"חודשיים",    vax:["DTaP","IPV","Hib","PCV","Rotavirus"] },
+  { key:"4m",     label:"4 חודשים",   vax:["DTaP","IPV","Hib","PCV","Rotavirus"] },
+  { key:"6m",     label:"6 חודשים",   vax:["DTaP","IPV","Hib","PCV","Hep B"] },
+  { key:"1y",     label:"גיל שנה",    vax:["MMRV","PCV","Hep A"] },
+  { key:"2y",     label:"גיל שנתיים", vax:["Hep A","MMRV"] },
+  { key:"grade1", label:"כיתה א׳",    vax:["MMRV","DTaP","IPV"] },
+  { key:"grade8", label:"כיתה ח׳",    vax:["HPV","ACWY"] },
+  { key:"winter", label:"כל חורף",    vax:["שפעת"] },
+];
+
+const EFF = { measles:97, mumps:88, rubella:97, varicella:90, polio:99, rotavirus:85, hepB:95, hepA:95, hpv:90, influenza:60, pertussis:85, diphtheria:97, tetanus:99, hib:95, pneumococcus:90, meningococcus:90 };
+const STUDIED = { measles:1200000, mumps:1100000, rubella:900000, varicella:700000, polio:1000000, rotavirus:700000, hepB:1000000, hepA:500000, hpv:1000000, influenza:2000000, pertussis:800000, diphtheria:600000, tetanus:600000, hib:600000, pneumococcus:900000, meningococcus:400000 };
+
+const SOURCES = [
+  { icon:"book",  title:"מחקרים שעברו ביקורת עמיתים", who:"מאות מחקרים שפורסמו וניתנים לבדיקה" },
+  { icon:"users", title:"מעקב אחר מיליוני ילדים",     who:"לאורך עשורים, ברחבי העולם" },
+  { icon:"globe", title:"ניטור בטיחות שוטף",          who:"מערכות מעקב לאומיות ובינלאומיות" },
+];
+
+const VAX_MYTHS = [
+  { myth:"יש בו אלומיניום או חומרים 'רעילים'", truth:"הכמויות זעירות ובטוחות, ונבדקו במיליוני ילדים. תינוק סופג יותר אלומיניום מהמזון הרגיל לאורך חצי שנה מאשר מכלל החיסונים." },
+  { myth:"יותר מדי חיסונים בבת אחת מעמיסים על מערכת החיסון", truth:"מערכת החיסון של תינוק פוגשת אלפי גירויים מדי יום. מספר החיסונים זניח לעומת זאת — היא בנויה בדיוק לזה." },
+  { myth:"עדיף לפזר את החיסונים על פני זמן", truth:"פיזור משאיר את הילד חשוף יותר זמן, בלי יתרון בטיחותי מוכח. הלוח בנוי במדויק לגיל המסוכן ביותר." },
+];
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { filter:"all", vaccine:"all", age:"all", q:"", aSel:"measles", txt:"measles", prevMascot:null, swap:0, txtFade:"in", transitioning:false, detailTab:"disease", openFaq:null, railOpen:false };
+  }
+
+  componentDidMount(){
+    // deep-link: open a specific pathogen from the hub (e.g. …#measles)
+    try {
+      const h = (location.hash || "").replace("#", "");
+      if(h && DATA.some((p)=>p.name === h)) this.setState({ aSel:h, txt:h });
+    } catch(e){}
+    this._mx = window.innerWidth/2; this._my = window.innerHeight/2; this._raf = null;
+    this._onMove = (e)=>{
+      if(this.props.eyeTracking === false) return;
+      this._mx = e.clientX; this._my = e.clientY;
+      if(!this._raf) this._raf = requestAnimationFrame(this._tick);
+    };
+    this._tick = ()=>{
+      this._raf = null;
+      if(this.props.eyeTracking === false) return;
+      if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const root = document.querySelector(".z-lib"); if(!root) return;
+      const M = 2.1;
+      const move = (el)=>{
+        const b = el.getBoundingClientRect();
+        const cx = b.left + b.width/2, cy = b.top + b.height/2;
+        const dx = this._mx - cx, dy = this._my - cy, d = Math.hypot(dx,dy) || 1;
+        el.style.transform = "translate(" + (dx/d*M).toFixed(2) + "px," + (dy/d*M).toFixed(2) + "px)";
+      };
+      root.querySelectorAll("svg").forEach((svg)=>{
+        if(svg.closest(".z-no-track")) return; // decorative shifty eyes animate on their own
+        svg.querySelectorAll("circle").forEach((c)=>{
+          const f = (c.getAttribute("fill")||"").toLowerCase();
+          const r = parseFloat(c.getAttribute("r")||"0");
+          if(f === "#15235c" && r >= 2.2 && r <= 5) move(c);
+        });
+        // dizzy-spiral eyes (Hib, meningococcus): thin ink stroked paths, no fill
+        svg.querySelectorAll("path").forEach((p)=>{
+          const s = (p.getAttribute("stroke")||"").toLowerCase();
+          const fill = (p.getAttribute("fill")||"").toLowerCase();
+          const sw = parseFloat(p.getAttribute("stroke-width")||"0");
+          if(s === "#15235c" && fill === "none" && sw > 0 && sw <= 2.2) move(p);
+        });
+      });
+    };
+    window.addEventListener("mousemove", this._onMove);
+    this._prev = { aSel:this.state.aSel, detailTab:this.state.detailTab, txt:this.state.txt };
+  }
+  componentDidUpdate(){
+    const s = this.state;
+    const prev = this._prev || {};
+    this._prev = { aSel:s.aSel, detailTab:s.detailTab, txt:s.txt };
+    if(prev.aSel === undefined) return; // first update after mount — just record
+    // slide the mascots imperatively (WAAPI) whenever the committed pathogen changes
+    if(prev.aSel !== s.aSel && this._canFade()){
+      const root = document.querySelector(".z-lib");
+      const outEl = root && root.querySelector(".z-mascot-out");
+      const inEl  = root && root.querySelector(".z-mascot-in");
+      if(outEl && outEl.animate) outEl.animate(
+        [{ transform:"translateX(0)", opacity:1 }, { transform:"translateX(-82%)", opacity:0 }],
+        { duration:380, easing:"cubic-bezier(.4,0,.7,.3)", fill:"none" });
+      if(inEl && inEl.animate) inEl.animate(
+        [{ transform:"translateX(82%)", opacity:0 }, { transform:"translateX(0)", opacity:1 }],
+        { duration:440, easing:"cubic-bezier(.22,.61,.36,1)", fill:"none" });
+    }
+    // fade the detail body on tab change
+    if(this.props.fadeTransitions !== false && prev.detailTab !== s.detailTab){
+      const el = document.querySelector(".z-detail-body");
+      if(el){ el.classList.remove("z-anim"); void el.offsetWidth; el.classList.add("z-anim");
+        clearTimeout(this._fadeT); this._fadeT = setTimeout(()=>{ el.classList.remove("z-anim"); }, 460); }
+    }
+    // count-up + ring when the vaccine view becomes visible (or its pathogen changes)
+    const enteredVax = s.detailTab === "vaccine" && (prev.detailTab !== "vaccine" || prev.txt !== s.txt);
+    if(enteredVax) this.animateVaccine();
+  }
+
+  _canFade(){
+    if(this.props.fadeTransitions === false) return false;
+    return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  onPick(name){
+    if(name === this.state.aSel){ this.setState({ railOpen:false }); return; }
+    this.setState({ railOpen:false });
+    if(!this._canFade()){
+      this.setState({ aSel:name, txt:name, detailTab:"disease", openFaq:null });
+      return;
+    }
+    clearTimeout(this._t1); clearTimeout(this._t2);
+    this.setState((st)=>({ aSel:name, prevMascot:st.aSel, transitioning:true, swap:st.swap+1, txtFade:"out" }));
+    this._t1 = setTimeout(()=> this.setState({ txt:name, txtFade:"in", detailTab:"disease", openFaq:null }), 180);
+    this._t2 = setTimeout(()=>{
+      this.setState({ transitioning:false, prevMascot:null });
+      const root = document.querySelector(".z-lib");
+      const inEl = root && root.querySelector(".z-mascot-in");
+      const outEl = root && root.querySelector(".z-mascot-out");
+      if(inEl && inEl.getAnimations) inEl.getAnimations().forEach((a)=>a.cancel());
+      if(outEl && outEl.getAnimations) outEl.getAnimations().forEach((a)=>a.cancel());
+    }, 540);
+  }
+  fmtNum(n){ return Math.round(n).toLocaleString("en-US"); }
+  animateVaccine(){
+    const root = document.querySelector(".z-lib"); if(!root) return;
+    const name = this.state.aSel;
+    const still = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || document.visibilityState !== "visible";
+    const target = STUDIED[name] || 0;
+    const el = root.querySelector(".z-countup");
+    if(el){
+      if(still){ el.textContent = this.fmtNum(target); }
+      else {
+        const dur = 850, t0 = performance.now();
+        const step = (t)=>{ const k = Math.min(1, (t - t0)/dur); const e = 1 - Math.pow(1 - k, 3);
+          el.textContent = this.fmtNum(target * e); if(k < 1) requestAnimationFrame(step); };
+        el.textContent = "0"; requestAnimationFrame(step);
+        clearTimeout(this._cuT); this._cuT = setTimeout(()=>{ el.textContent = this.fmtNum(target); }, dur + 250);
+      }
+    }
+    const ring = root.querySelector(".z-ring-val");
+    if(ring){
+      const C = 263.9, pct = EFF[name] || 0, end = C * (1 - pct/100);
+      if(still){ ring.style.strokeDashoffset = end; }
+      else {
+        ring.style.transition = "none"; ring.style.strokeDashoffset = C; void ring.getBoundingClientRect();
+        ring.style.transition = "stroke-dashoffset .9s cubic-bezier(.22,.61,.36,1)";
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{ ring.style.strokeDashoffset = end; }));
+        clearTimeout(this._ringT); this._ringT = setTimeout(()=>{ ring.style.strokeDashoffset = end; }, 250);
+      }
+    }
+  }
+  componentWillUnmount2(){}
+  componentWillUnmount(){
+    window.removeEventListener("mousemove", this._onMove);
+    if(this._raf) cancelAnimationFrame(this._raf);
+  }
+
+  chipStyle(active){
+    return { display:"inline-flex", alignItems:"center", cursor:"pointer", fontFamily:"var(--font-sans)",
+      fontWeight:700, fontSize:"14px", borderRadius:"9999px", padding:"8px 16px", transition:"all .15s ease",
+      border: active ? "1px solid var(--color-primary)" : "1px solid rgba(21,35,92,0.14)",
+      background: active ? "var(--color-primary-pale)" : "var(--color-canvas)",
+      color: active ? "var(--color-ink-deep)" : "var(--color-ink)" };
+  }
+  segStyle(active){
+    return { flex:"1 1 0", cursor:"pointer", border:"none", borderRadius:"9999px", padding:"9px 10px",
+      fontFamily:"var(--font-sans)", fontWeight:700, fontSize:"14.5px", transition:"all .15s ease",
+      background: active ? "var(--color-primary)" : "transparent",
+      color: active ? "var(--color-on-primary)" : "var(--color-ink)" };
+  }
+  rowStyle(sel){
+    return { width:"100%", display:"flex", alignItems:"center", gap:"11px", cursor:"pointer", textAlign:"start",
+      border:"none", borderRadius:"10px", padding:"8px 10px",
+      background: sel ? "var(--color-primary-pale)" : "transparent" };
+  }
+  railStyle(p, sel){
+    return { position:"relative", display:"flex", flexDirection:"column", alignItems:"center", gap:"6px",
+      padding:"12px 8px", borderRadius:"16px", cursor:"pointer", transition:"transform .15s ease, box-shadow .15s ease",
+      border: sel ? ("2px solid " + p.color) : "1px solid rgba(21,35,92,0.08)",
+      background: sel ? "var(--color-primary-pale)" : "var(--color-canvas)",
+      boxShadow: sel ? "0 8px 20px rgba(15,35,92,0.10)" : "none" };
+  }
+  faqIconStyle(open){
+    return { flex:"0 0 auto", display:"inline-flex", transition:"transform .2s ease",
+      transform: open ? "rotate(180deg)" : "none" };
+  }
+  selectStyle(active){
+    return { appearance:"none", WebkitAppearance:"none", cursor:"pointer", background:"var(--color-canvas)",
+      borderRadius:"12px", padding:"9px 36px 9px 14px", fontSize:"14px", fontWeight:700,
+      border: active ? "1px solid var(--color-primary)" : "1px solid rgba(21,35,92,0.16)",
+      color: active ? "var(--color-ink-deep)" : "var(--color-ink)",
+      backgroundImage:"url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2214%22 fill=%22none%22 stroke=%22%2315235c%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m6 9 6 6 6-6%22/></svg>')",
+      backgroundRepeat:"no-repeat", backgroundPosition:"left 12px center" };
+  }
+  tlLabelStyle(sel){
+    return { fontFamily:"var(--font-display)", fontWeight:700, fontSize:"13.5px", whiteSpace:"nowrap",
+      transition:"color .35s ease", color: sel ? "#0b5a55" : "#8089a0" };
+  }
+  tlDotStyle(sel){
+    return { position:"relative", zIndex:1, width: sel ? "16px" : "11px", height: sel ? "16px" : "11px",
+      borderRadius:"9999px", transition:"all .35s cubic-bezier(.22,.61,.36,1)",
+      background: sel ? "#2bc4ba" : "#ffffff",
+      border: sel ? "3px solid #2bc4ba" : "2.5px solid rgba(21,35,92,0.22)",
+      boxShadow: sel ? "0 0 0 5px rgba(43,196,186,0.18)" : "none" };
+  }
+  tlChipStyle(hl){
+    return { cursor:"pointer", border:"none", borderRadius:"8px", padding:"4px 9px", fontFamily:"var(--font-sans)",
+      fontWeight:700, fontSize:"11.5px", whiteSpace:"nowrap", transition:"all .35s cubic-bezier(.22,.61,.36,1)",
+      background: hl ? "#2bc4ba" : "#eef3f7",
+      color: hl ? "#04302e" : "#44506b",
+      transform: hl ? "translateY(-1px)" : "none",
+      boxShadow: hl ? "0 6px 14px rgba(43,196,186,0.30)" : "none" };
+  }
+  txtClass(){ return this.state.txtFade === "out" ? "z-txt z-txt-out" : "z-txt"; }
+
+  _kindHe(k){ return k === "virus" ? "נגיף" : "חיידק"; }
+  _find(name){ return DATA.find((x)=>x.name === name) || null; }
+
+  selectAge(key){ this.setState((s)=>({ age: s.age === key ? "all" : key, vaccine:"all" })); }
+  selectVaccine(v){ this.setState((s)=>({ vaccine: s.vaccine === v ? "all" : v, age:"all" })); }
+
+  renderVals(){
+    const { filter, vaccine, age, q, aSel, txt, prevMascot, transitioning, detailTab, openFaq, railOpen } = this.state;
+    const qq = (q||"").trim();
+    const ageStage = age === "all" ? null : SCHEDULE.find((s)=>s.key === age);
+    const ageVax = ageStage ? ageStage.vax : null;
+
+    const list = DATA.filter((p)=>{
+      const okKind = filter === "all" || p.kind === filter;
+      const okVax = vaccine === "all" || p.vaccine === vaccine;
+      const okAge = age === "all" || (ageVax && ageVax.indexOf(p.vaccine) >= 0);
+      const okQ = !qq || (p.he + " " + p.tag + " " + p.vaccine).indexOf(qq) >= 0;
+      return okKind && okVax && okAge && okQ;
+    }).map((p)=>({
+      ...p, vaccineHe:VAX_HE[p.vaccine] || p.vaccine, kindHe:this._kindHe(p.kind), svg:{ name:p.name, size:60 }, svgSm:{ name:p.name, size:30 },
+      railStyle:this.railStyle(p, p.name === aSel),
+      rowStyle:this.rowStyle(p.name === aSel),
+      onPick:()=>this.onPick(p.name),
+    }));
+
+    const filters = [["all","הכול"],["virus","נגיפים"],["bact","חיידקים"]].map(([key,label])=>({
+      key, label, onClick:()=>this.setState({ filter:key }), style:this.chipStyle(filter === key),
+    }));
+
+    const seen = {};
+    DATA.forEach((p)=>{ seen[p.vaccine] = (seen[p.vaccine]||0) + 1; });
+    const vaccineOptions = [{ key:"all", label:"בחר חיסון" }];
+    Object.keys(seen).forEach((v)=>{ vaccineOptions.push({ key:v, label:(VAX_HE[v]||v) + " · " + seen[v] + " מחלות" }); });
+    const ageOptions = [{ key:"all", label:"לפי גיל הילד" }].concat(SCHEDULE.map((s)=>({ key:s.key, label:s.label })));
+
+    // timeline
+    const timeline = SCHEDULE.map((st, i)=>{
+      const stageSel = (age !== "all" && st.key === age) || (vaccine !== "all" && st.vax.indexOf(vaccine) >= 0);
+      const isRecur = st.key === "winter";
+      const nextRecur = SCHEDULE[i+1] && SCHEDULE[i+1].key === "winter";
+      return {
+        key:st.key, label:st.label, isFirst:i === 0, isLast:i === SCHEDULE.length - 1,
+        notFirst:(i !== 0) && !isRecur, notLast:(i !== SCHEDULE.length - 1) && !nextRecur,
+        recurring:isRecur, notRecurring:!isRecur, recurColor: stageSel ? "#2bc4ba" : "#8089a0",
+        labelStyle:this.tlLabelStyle(stageSel), dotStyle:this.tlDotStyle(stageSel),
+        onClick:()=>this.selectAge(st.key),
+        chips: st.vax.map((v)=>{
+          const hl = (age !== "all" && st.key === age) || (vaccine !== "all" && v === vaccine);
+          return { v, short:VAX_HE[v] || v, style:this.tlChipStyle(hl), onClick:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.selectVaccine(v); } };
+        }),
+      };
+    });
+
+    const base = this._find(txt) || DATA[0];
+    const eff = EFF[base.name] || 0;
+    const aDetail = Object.assign({}, base, {
+      kindHe:this._kindHe(base.kind), vaccineHe:VAX_HE[base.vaccine] || base.vaccine,
+      eff, ringOffset: 263.9 * (1 - eff/100), studiedDisplay:this.fmtNum(STUDIED[base.name] || 0),
+      faqs: base.faqs.map((f, i)=>({
+        q:f.q, a:f.a, open: openFaq === i, iconStyle:this.faqIconStyle(openFaq === i),
+        onToggle:()=>this.setState((s)=>({ openFaq: s.openFaq === i ? null : i })),
+      })),
+    });
+    // mascot follows the committed selection (slides); text follows txt (fades)
+    const inDetail = this._find(aSel) || DATA[0];
+    const mascotSvg = { name:inDetail.name, size:102 };
+    const outSvg = { name: (transitioning && prevMascot) ? prevMascot : inDetail.name, size:102 };
+    const mascotBorder = inDetail.color;
+
+    const vaccineMyths = VAX_MYTHS;
+    const sources = SOURCES;
+
+    const railTitle = age !== "all" ? (ageStage ? ageStage.label : "") : (vaccine !== "all" ? (VAX_HE[vaccine] || vaccine) : "כל הפתוגנים");
+
+    return {
+      filters, vaccineOptions, ageOptions, vaccine, age,
+      onVaccine:(e)=>this.setState({ vaccine:e.target.value, age:"all" }),
+      onAge:(e)=>this.setState({ age:e.target.value, vaccine:"all" }),
+      vaccineSelectStyle:this.selectStyle(vaccine !== "all"),
+      ageSelectStyle:this.selectStyle(age !== "all"),
+      timeline,
+      q, onSearch:(e)=>this.setState({ q:e.target.value }),
+      list, count:list.length, hasResults:list.length > 0, noResults:list.length === 0,
+      clearFilters:()=>this.setState({ filter:"all", vaccine:"all", age:"all", q:"" }),
+      railTitle,
+      railOpen, toggleRail:()=>this.setState((s)=>({ railOpen:!s.railOpen })),
+      railChevron: railOpen ? "transform:rotate(180deg);" : "",
+      railSel:{ he:inDetail.he, vaccine:inDetail.vaccine, vaccineHe:VAX_HE[inDetail.vaccine] || inDetail.vaccine, kindHe:this._kindHe(inDetail.kind), svg:{ name:inDetail.name, size:40 } },
+      aDetail, mascotSvg, outSvg, mascotBorder, transitioning,
+      txtClass:this.txtClass(),
+      vaccineMyths, sources,
+      isDisease: detailTab === "disease", isVaccine: detailTab === "vaccine",
+      showDisease:()=>this.setState({ detailTab:"disease" }),
+      showVaccine:()=>this.setState({ detailTab:"vaccine" }),
+      tabDisease:this.segStyle(detailTab === "disease"),
+      tabVaccine:this.segStyle(detailTab === "vaccine"),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* Zrikademia — Color tokens
+   Navy + teal brand derived from Zriki (the blue ampoule-wizard) and the logo.
+   Teal is the single CTA accent; navy is ink; cool sky-tint is the page canvas.
+   Token NAMES are kept stable so every component + card re-themes automatically. */
+:root {
+  /* Brand & accent — teal is the sole CTA color (Zriki's star / potion) */
+  --color-primary: #2bc4ba;          /* Teal — every primary CTA */
+  --color-primary-active: #4dd8cf;   /* lighter teal, hover/active */
+  --color-primary-neutral: #bfe9e5;  /* mid teal, neutral active fill */
+  --color-primary-pale: #d6f3f0;     /* palest teal — soft surface / badge / eyebrow bg */
+  --color-on-primary: #04302e;       /* deep teal ink used on the teal CTA */
+
+  /* Surface */
+  --color-canvas: #ffffff;           /* white — card interiors */
+  --color-canvas-soft: #eaf1f6;      /* cool sky-tinted page background */
+
+  /* Text */
+  --color-ink: #15235c;              /* navy — default text + headings (Zriki's cape) */
+  --color-ink-deep: #0b5a55;         /* deep teal — used on positive surfaces / eyebrows */
+  --color-body: #44506b;             /* secondary body text (navy-grey) */
+  --color-mute: #8089a0;             /* captions, placeholder, fine print */
+
+  /* Brand accent — gold (Zriki's stars) — decorative use ONLY, never a CTA */
+  --color-accent-gold: #ffd166;
+
+  /* Semantic — positive */
+  --color-positive: #2ead4b;
+  --color-positive-deep: #054d28;
+
+  /* Semantic — warning */
+  --color-warning: #ffd11a;
+  --color-warning-deep: #b86700;
+  --color-warning-content: #4a3b1c;
+
+  /* Semantic — negative */
+  --color-negative: #d03238;
+  --color-negative-deep: #a72027;
+  --color-negative-darkest: #a7000d;
+  --color-negative-bg: #2a0a0a;
+
+  /* Tertiary illustration accents (germs / pathogens — never brand surfaces) */
+  --color-accent-orange: #ffc091;
+  --color-accent-cyan: #38c8ff;
+
+  /* Convenience aliases */
+  --surface-page: var(--color-canvas-soft);
+  --surface-card: var(--color-canvas);
+  --text-default: var(--color-ink);
+  --text-secondary: var(--color-body);
+  --text-muted: var(--color-mute);
+  --border-ink: var(--color-ink);
+}

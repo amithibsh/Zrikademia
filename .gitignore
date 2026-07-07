@@ -1,0 +1,8 @@
+# dependencies / OS cruft
+.DS_Store
+Thumbs.db
+
+# working files that should NOT go into the live demo
+uploads/
+screenshots/
+site-share/

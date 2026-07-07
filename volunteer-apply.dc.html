@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#15235c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#15235c"/>
+    <circle cx="600" cy="360" r="150" fill="#2bc4ba"/>
+    <text x="600" y="600" font-family="Rubik, sans-serif" font-weight="900" font-size="120" fill="#ffffff" text-anchor="middle">ז</text>
+  </svg>
+</template>
+
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/styles.css">
+<script src="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/_ds_bundle.js"></script>
+<script src="site-footer.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--color-canvas-soft);font-family:var(--font-sans,"Heebo",sans-serif);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .va-input:focus,.va-ta:focus{outline:none;border-color:var(--color-primary) !important;}
+  .va-chip{transition:all .14s ease;}
+  @media (max-width: 760px){ .va-grid{ grid-template-columns:1fr !important; } .va-two{ grid-template-columns:1fr !important; } }
+</style>
+</helmet>
+
+<div dir="rtl" class="va" style="min-height:100%;background:var(--color-canvas-soft);color:var(--color-ink);font-family:var(--font-sans);">
+
+  <header style="position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--color-ink);padding:13px 26px;border-bottom:1px solid rgba(255,255,255,0.10);">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <a href="landing.html" style="display:flex;text-decoration:none;"><img src="assets/logo-zriki-navy.svg" alt="זריקדמיה — לעמוד הבית" style="height:34px;width:auto;display:block;"></a>
+      <span style="font-size:13px;font-weight:600;color:rgba(234,241,246,0.6);">הצטרפות כמלווה</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <a href="volunteer-hub.dc.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--color-primary);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        כבר מתנדבים? כניסה
+      </a>
+      <a href="volunteers.dc.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:rgba(234,241,246,0.82);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+        המלווים שלנו
+      </a>
+    </div>
+  </header>
+
+  <section style="padding:44px 26px 8px;">
+    <div style="max-width:720px;margin:0 auto;text-align:center;">
+      <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 14px;border-radius:9999px;margin-bottom:16px;">תודה שאתם כאן</span>
+      <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-1.2px;margin:0;">הצטרפו כמלווים</h1>
+      <p style="font-size:clamp(16px,2.2vw,18px);line-height:1.6;color:var(--color-body);margin:14px auto 0;max-width:540px;">רופאים, סטודנטים לרפואה, אפידמיולוגים ואנשי בריאות הציבור — הזמן שלכם יכול להרגיע הורה מתלבט. השאירו פרטים, ונחזור אליכם עם הצעדים הבאים.</p>
+    </div>
+  </section>
+
+  <main class="va-grid" style="max-width:900px;margin:0 auto;padding:22px 26px 60px;display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start;">
+
+    <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:24px;padding:clamp(22px,3vw,30px);">
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div>
+            <h2 style="font-family:var(--font-display);font-weight:700;font-size:21px;margin:0 0 4px;color:var(--color-ink);">טופס הצטרפות</h2>
+            <p style="margin:0;font-size:14px;color:var(--color-mute);">שדות עם כוכבית נדרשים. הפרטים נשמרים אצלנו בלבד.</p>
+          </div>
+
+          <div class="va-two" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <label style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:14px;font-weight:700;color:var(--color-ink);">שם מלא *</span>
+              <input class="va-input" value="{{ name }}" onInput="{{ onName }}" placeholder="שם ושם משפחה" style="font-family:var(--font-sans);font-size:16px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:14px;font-weight:700;color:var(--color-ink);">אימייל *</span>
+              <input class="va-input" value="{{ email }}" onInput="{{ onEmail }}" placeholder="name@example.com" style="font-family:var(--font-sans);font-size:16px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            </label>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:14px;font-weight:700;color:var(--color-ink);margin-bottom:7px;">תפקיד / התמחות *</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
+                <button onClick="{{ r.onClick }}" class="va-chip" style="{{ r.style }}">{{ r.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div class="va-two" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <label style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:14px;font-weight:700;color:var(--color-ink);">שנות ניסיון</span>
+              <input class="va-input" value="{{ years }}" onInput="{{ onYears }}" placeholder="למשל: 8" style="font-family:var(--font-sans);font-size:16px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:14px;font-weight:700;color:var(--color-ink);">זמינות משוערת</span>
+              <input class="va-input" value="{{ avail }}" onInput="{{ onAvail }}" placeholder="למשל: שעה בשבוע" style="font-family:var(--font-sans);font-size:16px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            </label>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:14px;font-weight:700;color:var(--color-ink);margin-bottom:7px;">שפות שאתם יכולים ללוות בהן</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <sc-for list="{{ langs }}" as="l" hint-placeholder-count="4">
+                <button onClick="{{ l.onClick }}" class="va-chip" style="{{ l.style }}">{{ l.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <label style="display:flex;flex-direction:column;gap:6px;">
+            <span style="font-size:14px;font-weight:700;color:var(--color-ink);">כמה מילים על עצמכם (רשות)</span>
+            <textarea class="va-ta" value="{{ about }}" onInput="{{ onAbout }}" placeholder="מה מביא אתכם להתנדב, ואיך תרצו שנציג אתכם…" rows="3" style="font-family:var(--font-sans);font-size:16px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;resize:vertical;"></textarea>
+          </label>
+
+          <label onClick="{{ toggleCharter }}" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+            <span style="{{ charterBox }}">
+              <sc-if value="{{ agreed }}" hint-placeholder-val="{{ false }}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              </sc-if>
+            </span>
+            <span style="font-size:14px;line-height:1.55;color:var(--color-ink);">אני מתחייב/ת ל<a href="charter.dc.html" onClick="{{ stopProp }}" style="font-weight:700;color:var(--color-ink-deep);">אמנת המתנדבים</a> — צניעות, כבוד הדדי, אמפתיה ואפס שיפוט — ומאשר/ת את <a href="terms.dc.html" onClick="{{ stopProp }}" style="font-weight:700;color:var(--color-ink-deep);">תנאי השימוש</a>.</span>
+          </label>
+
+          <button onClick="{{ submit }}" style="{{ submitStyle }}">
+            שליחת הצטרפות
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 21 12l-6.5 7.5"></path><path d="M21 12H3"></path></svg>
+          </button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:20px 6px;display:flex;flex-direction:column;gap:12px;align-items:center;">
+          <span style="width:58px;height:58px;border-radius:9999px;background:var(--color-primary);color:var(--color-on-primary);display:flex;align-items:center;justify-content:center;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          <div style="font-family:var(--font-display);font-weight:900;font-size:24px;color:var(--color-ink);">קיבלנו, תודה שאתם איתנו!</div>
+          <p style="margin:0;font-size:15.5px;line-height:1.7;color:var(--color-body);max-width:360px;">נעבור על הפרטים ונחזור אליכם במייל עם הצעדים הבאים ותיאום היכרות קצר.</p>
+          <button onClick="{{ reset }}" style="margin-top:4px;cursor:pointer;border:1px solid rgba(21,35,92,0.16);background:var(--color-canvas);border-radius:9999px;padding:10px 20px;font-size:14px;font-weight:700;color:var(--color-ink);">שליחה נוספת</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div style="background:var(--color-ink);border-radius:20px;padding:22px;">
+        <span style="font-size:12.5px;font-weight:700;letter-spacing:0.5px;color:var(--color-primary);">כל מתנדב חותם עליה</span>
+        <h2 style="font-family:var(--font-display);font-weight:900;font-size:22px;margin:6px 0 6px;color:var(--color-primary);">אמנת המתנדב</h2>
+        <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--color-canvas-soft);opacity:0.82;">לא ניסוח משפטי — הדרך שבה אנחנו נכנסים לשיחה עם משפחה מתלבטת.</p>
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <sc-for list="{{ charter }}" as="c" hint-placeholder-count="4">
+            <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(43,196,186,0.25);border-radius:14px;padding:14px 16px;">
+              <div style="font-family:var(--font-display);font-weight:700;font-size:15.5px;color:var(--color-primary);margin-bottom:4px;">{{ c.title }}</div>
+              <div style="font-size:13.5px;line-height:1.55;color:var(--color-canvas-soft);opacity:0.82;white-space:pre-line;">{{ c.body }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--color-canvas-soft);opacity:0.6;">* נוסח מקוצר. <a href="charter.dc.html" style="color:var(--color-primary);font-weight:700;">לנוסח המלא והרשמי</a>.</p>
+      </div>
+      <div style="background:var(--color-primary-pale);border-radius:20px;padding:18px 20px;">
+        <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--color-ink-deep); text-align: center">אין צורך בהתחייבות. גם שעה אחת עושה הבדל אמיתי למשפחה מתלבטת.</p>
+      </div>
+    </div>
+  </main>
+
+</div>
+<site-footer></site-footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const ROLES = ["רופא/ה","סטודנט/ית לרפואה","אפידמיולוג/ית","אימונולוג/ית","בריאות הציבור","אחר"];
+const LANGS = ["עברית","ערבית","אנגלית","רוסית","אמהרית","צרפתית"];
+const CHARTER = [
+  { title:"צניעות", body:"אנחנו לא יודעי-כול. אנחנו מלווים.\nמבטיחים תמיד לחזור עם תשובה עם מקור ברור, אמין ומדעי." },
+  { title:"כבוד הדדי", body:"ההורה הוא שותף, וברור לנו שרוצה בטובת ילדיו, בדיוק כמונו." },
+  { title:"אמפתיה", body:"הפחד אמיתי — מתחילים ממנו ומפרקים אותו, חשש אחר חשש." },
+  { title:"אפס שיפוטיות", body:"אין שאלה טיפשית, באמת.\nנסו אותנו." },
+];
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { name:"", email:"", role:null, years:"", avail:"", langs:["עברית"], about:"", agreed:false, sent:false };
+  }
+  chip(active){
+    return { cursor:"pointer", fontFamily:"var(--font-sans)", fontWeight:700, fontSize:"13.5px", borderRadius:"9999px",
+      padding:"8px 15px", border: active ? "1px solid var(--color-primary)" : "1px solid rgba(21,35,92,0.16)",
+      background: active ? "var(--color-primary-pale)" : "var(--color-canvas)",
+      color: active ? "var(--color-ink-deep)" : "var(--color-ink)" };
+  }
+  boxStyle(on){
+    return { flex:"0 0 auto", width:"24px", height:"24px", borderRadius:"7px", marginTop:"1px",
+      display:"flex", alignItems:"center", justifyContent:"center", transition:"all .15s ease",
+      border: on ? "1px solid var(--color-primary)" : "1.5px solid rgba(21,35,92,0.28)",
+      background: on ? "var(--color-primary)" : "var(--color-canvas)" };
+  }
+  submitStyleObj(ok){
+    return { display:"inline-flex", alignItems:"center", justifyContent:"center", gap:"8px", border:"none",
+      borderRadius:"9999px", padding:"14px 22px", fontFamily:"var(--font-sans)", fontSize:"15.5px", fontWeight:"700",
+      cursor: ok ? "pointer" : "not-allowed",
+      background: ok ? "var(--color-primary)" : "var(--color-canvas-soft)",
+      color: ok ? "var(--color-on-primary)" : "var(--color-mute)" };
+  }
+  toggleLang(l){
+    this.setState((s)=>{ const has = s.langs.indexOf(l) >= 0; return { langs: has ? s.langs.filter((x)=>x!==l) : s.langs.concat([l]) }; });
+  }
+  submit(){
+    const s = this.state;
+    if(!(s.name.trim() && s.email.trim() && s.role && s.agreed)) return;
+    // TODO(zrikademia): POST payload to a Google Apps Script webhook → Google Sheet.
+    // const payload = { name:s.name, email:s.email, role:s.role, years:s.years, avail:s.avail, langs:s.langs, about:s.about, at:new Date().toISOString() };
+    // fetch(WEBHOOK_URL, { method:"POST", body:JSON.stringify(payload) });
+    this.setState({ sent:true });
+  }
+  renderVals(){
+    const { name, email, role, years, avail, langs, about, agreed, sent } = this.state;
+    const ok = !!(name.trim() && email.trim() && role && agreed);
+    return {
+      roles: ROLES.map((r)=>({ label:r, style:this.chip(role===r), onClick:()=>this.setState({ role:r }) })),
+      langs: LANGS.map((l)=>({ label:l, style:this.chip(langs.indexOf(l)>=0), onClick:()=>this.toggleLang(l) })),
+      charter: CHARTER,
+      name, email, years, avail, about, agreed, sent, notSent: !sent,
+      onName:(e)=>this.setState({ name:e.target.value }),
+      onEmail:(e)=>this.setState({ email:e.target.value }),
+      onYears:(e)=>this.setState({ years:e.target.value }),
+      onAvail:(e)=>this.setState({ avail:e.target.value }),
+      onAbout:(e)=>this.setState({ about:e.target.value }),
+      toggleCharter:()=>this.setState((st)=>({ agreed:!st.agreed })),
+      stopProp:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); },
+      charterBox:this.boxStyle(agreed),
+      submitStyle:this.submitStyleObj(ok),
+      submit:()=>this.submit(),
+      reset:()=>this.setState({ name:"", email:"", role:null, years:"", avail:"", langs:["עברית"], about:"", agreed:false, sent:false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

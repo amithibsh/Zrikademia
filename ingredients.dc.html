@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#15235c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#15235c"/>
+    <circle cx="600" cy="360" r="150" fill="#2bc4ba"/>
+    <text x="600" y="600" font-family="Rubik, sans-serif" font-weight="900" font-size="120" fill="#ffffff" text-anchor="middle">ז</text>
+  </svg>
+</template>
+
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/styles.css">
+<script src="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/_ds_bundle.js"></script>
+<script src="site-footer.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--color-canvas-soft);font-family:var(--font-sans,"Heebo",sans-serif);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  @keyframes ingFade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  @keyframes ingSwap{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+  .ing-anim{animation:ingFade .42s cubic-bezier(.22,.61,.36,1);}
+  .ing-chip-card{transition:box-shadow .16s ease, border-color .16s ease, transform .16s ease;}
+  .ing-chip:hover .ing-chip-card{box-shadow:0 14px 30px rgba(15,35,92,0.16);border-color:var(--color-primary);transform:scale(1.04);}
+  .ing-backdrop{transition:opacity .28s ease;}
+  .ing-panel{transition:transform .34s cubic-bezier(.22,.61,.36,1);}
+  .ing-row{transition:background .14s ease;}
+  .ing-row.clickable{cursor:pointer;}
+  .ing-row.clickable:hover{background:var(--color-primary-pale) !important;}
+  @media (prefers-reduced-motion: reduce){ .ing-anim,.ing-chip-card{animation:none;} .ing-chip-card,.ing-panel,.ing-backdrop,.ing-row{transition:none;} }
+  @media (max-width: 880px){
+    .ing-stage{ height:472px !important; }
+    .ing-syringe{ transform:translate(-50%,-50%) scale(0.66) !important; }
+    .ing-chip{ width:41% !important; max-width:168px !important; }
+    .ing-chip-card{ padding:8px 11px !important; }
+  }
+  @media (max-width: 430px){
+    .ing-stage{ height:452px !important; }
+    .ing-syringe{ transform:translate(-50%,-50%) scale(0.56) !important; }
+    .ing-chip{ width:43% !important; }
+    .ing-chip .ing-role{ display:none !important; }
+  }
+</style>
+</helmet>
+
+<div dir="rtl" class="ing" style="min-height:100%;background:var(--color-canvas-soft);color:var(--color-ink);font-family:var(--font-sans);">
+
+  <header style="position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--color-ink);padding:13px 26px;border-bottom:1px solid rgba(255,255,255,0.10);">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <img src="assets/logo-zriki-navy.svg" alt="זריקדמיה" style="height:34px;width:auto;display:block;">
+      <span style="font-size:13px;font-weight:600;color:rgba(234,241,246,0.6);">מרכז המידע · מרכיבי החיסון</span>
+    </div>
+    <a href="Pathogen Library.dc.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:rgba(234,241,246,0.82);">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      חזרה לספרייה
+    </a>
+  </header>
+
+  <section style="padding:36px 26px 4px;">
+    <div style="max-width:720px;margin:0 auto;text-align:center;">
+      <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 14px;border-radius:9999px;margin-bottom:16px;">שקוף לגמרי · כל רכיב מוסבר</span>
+      <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,5vw,48px);line-height:1.05;letter-spacing:-1.2px;margin:0;">מה באמת יש בתוך המזרק?</h1>
+      <p style="font-size:clamp(15px,2.2vw,18px);line-height:1.6;color:var(--color-body);margin:13px auto 0;max-width:520px;">בחרו חיסון וראו מה מרכיב אותו. לחצו על כל רכיב כדי להבין למה הוא שם — עם המקורות.</p>
+    </div>
+  </section>
+
+  <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px 26px 0;">
+    <span style="font-size:13.5px;font-weight:700;color:var(--color-mute);">בחרו חיסון:</span>
+    <select value="{{ vaccine }}" onChange="{{ onVaccine }}" style="appearance:none;-webkit-appearance:none;cursor:pointer;background:var(--color-canvas);border:1px solid var(--color-primary);border-radius:12px;padding:10px 40px 10px 16px;font-size:15px;font-weight:700;color:var(--color-ink-deep);background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2214%22 fill=%22none%22 stroke=%22%230b5a55%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m6 9 6 6 6-6%22/></svg>');background-repeat:no-repeat;background-position:left 14px center;">
+      <sc-for list="{{ vaxOptions }}" as="o" hint-placeholder-count="11">
+        <option value="{{ o.key }}">{{ o.label }}</option>
+      </sc-for>
+    </select>
+  </div>
+
+  <main style="max-width:1080px;margin:0 auto;padding:6px 22px 56px;">
+    <div class="ing-stage" ref="{{ stageRef }}" style="position:relative;height:560px;max-width:720px;margin:0 auto;">
+
+      <svg class="ing-lines" ref="{{ svgRef }}" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible;">
+        <sc-for list="{{ curIngs }}" as="g" hint-placeholder-count="4">
+          <line class="ing-lead" data-k="{{ g.key }}" stroke="{{ g.leadStroke }}" stroke-width="{{ g.leadWidth }}" stroke-dasharray="5 6" stroke-linecap="round"></line>
+        </sc-for>
+        <sc-for list="{{ curIngs }}" as="g" hint-placeholder-count="4">
+          <circle class="ing-ring" data-k="{{ g.key }}" r="5.4" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.6"></circle>
+        </sc-for>
+        <sc-for list="{{ curIngs }}" as="g" hint-placeholder-count="4">
+          <circle class="ing-core" data-k="{{ g.key }}" r="2" fill="#ffffff"></circle>
+        </sc-for>
+      </svg>
+
+      <!-- syringe -->
+      <div class="ing-syringe" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center;z-index:2;width:132px;">
+        <div style="width:132px;margin:0 auto;">
+          <div style="width:56px;height:12px;border-radius:8px;background:linear-gradient(#1b2d70,#15235c);margin:0 auto;"></div>
+          <div style="width:9px;height:44px;background:linear-gradient(90deg,#20306e,#4260a0,#20306e);margin:0 auto;border-radius:3px;"></div>
+          <div style="width:120px;height:10px;border-radius:6px 6px 3px 3px;background:linear-gradient(#2b3f86,#1b2d70);margin:0 auto;"></div>
+        </div>
+        <div class="ing-barrel" ref="{{ barrelRef }}" style="position:relative;width:132px;height:290px;margin:0 auto;border:3px solid var(--color-ink);border-radius:6px 6px 16px 16px;background:#fff;overflow:hidden;box-shadow:0 18px 40px rgba(15,35,92,0.14);touch-action:none;">
+          <canvas ref="{{ canvasRef }}" width="264" height="580" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+          <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(21,35,92,0.06) 100%);"></div>
+          <div style="position:absolute;top:9px;bottom:9px;right:16px;width:9px;border-radius:9999px;pointer-events:none;background:linear-gradient(rgba(255,255,255,0.6),rgba(255,255,255,0.06));"></div>
+          <div style="position:absolute;top:0;left:9px;height:100%;display:flex;flex-direction:column;justify-content:space-evenly;pointer-events:none;">
+            <div style="width:15px;height:2px;background:rgba(21,35,92,0.22);border-radius:2px;"></div>
+            <div style="width:9px;height:2px;background:rgba(21,35,92,0.16);border-radius:2px;"></div>
+            <div style="width:15px;height:2px;background:rgba(21,35,92,0.22);border-radius:2px;"></div>
+            <div style="width:9px;height:2px;background:rgba(21,35,92,0.16);border-radius:2px;"></div>
+            <div style="width:15px;height:2px;background:rgba(21,35,92,0.22);border-radius:2px;"></div>
+            <div style="width:9px;height:2px;background:rgba(21,35,92,0.16);border-radius:2px;"></div>
+          </div>
+        </div>
+        <svg width="132" height="128" viewBox="0 0 132 128" style="display:block;margin:-1px auto 0;">
+          <path d="M8 0 H124 L82 22 Q76 26 76 34 V40 H56 V34 Q56 26 50 22 Z" fill="#15235c"/>
+          <rect x="57" y="39" width="18" height="9" rx="1.5" fill="#15235c"/>
+          <rect x="63.6" y="47" width="4.8" height="72" rx="1" fill="url(#ingSteel)"/>
+          <path d="M63.6 119 L68.4 110 L68.4 119 Z" fill="#8794ad"/>
+          <defs><linearGradient id="ingSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa6bd"/><stop offset="0.5" stop-color="#eef1f7"/><stop offset="1" stop-color="#9aa6bd"/></linearGradient></defs>
+        </svg>
+        <sc-if value="{{ showMotionBtn }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ enableMotion }}" style="display:flex;align-items:center;gap:7px;margin:12px auto 0;cursor:pointer;border:1px solid rgba(21,35,92,0.16);background:var(--color-canvas);border-radius:9999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--color-ink);white-space:nowrap;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            נערו את הטלפון
+          </button>
+        </sc-if>
+      </div>
+
+      <!-- ingredient chips: alternating sides, staggered down -->
+      <sc-for list="{{ curIngs }}" as="g" hint-placeholder-count="4">
+        <button class="ing-chip" data-k="{{ g.key }}" onClick="{{ g.onOpen }}" onMouseEnter="{{ g.onEnter }}" onMouseLeave="{{ g.onLeave }}" style="{{ g.chipStyle }}">
+          <span class="ing-chip-card" style="{{ g.cardStyle }}">
+            <span style="flex:0 0 auto;width:12px;height:12px;border-radius:9999px;background:{{ g.color }};"></span>
+            <span style="min-width:0;text-align:start;">
+              <span style="display:block;font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1.12;color:var(--color-ink);white-space:nowrap;">{{ g.he }}</span>
+              <span class="ing-role" style="display:block;font-size:11px;color:var(--color-mute);margin-top:2px;white-space:nowrap;">{{ g.role }}</span>
+            </span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+
+    <!-- full formulary list -->
+    <div style="max-width:640px;margin:22px auto 0;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:22px;padding:22px 22px 10px;">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:4px;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h2"/></svg>
+        <h2 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--color-ink);">רשימת התרכיב המלאה</h2>
+      </div>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--color-mute);">לפי העלון לצרכן · לחצו על רכיב מודגש להסבר מלא</p>
+      <div>
+        <sc-for list="{{ fullList }}" as="r" hint-placeholder-count="5">
+          <div class="ing-row {{ r.cls }}" onClick="{{ r.onClick }}" style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;border-bottom:1px solid rgba(21,35,92,0.06);">
+            <span style="flex:0 0 auto;width:10px;height:10px;border-radius:9999px;background:{{ r.dot }};"></span>
+            <span style="flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--color-ink);">{{ r.he }}</span>
+            <span style="flex:0 0 auto;font-size:12.5px;color:var(--color-mute);">{{ r.role }}</span>
+            <sc-if value="{{ r.hasDetail }}" hint-placeholder-val="{{ false }}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M15 18l-6-6 6-6"/></svg>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <a href="https://israeldrugs.health.gov.il/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:13px 14px;text-decoration:none;border-top:1px solid rgba(21,35,92,0.06);">
+        <span style="display:flex;align-items:center;gap:9px;min-width:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+          <span style="min-width:0;">
+            <span style="display:block;font-size:14.5px;font-weight:700;color:var(--color-ink-deep);">העלון לצרכן המלא של היצרן</span>
+            <span style="display:block;font-size:12px;color:var(--color-mute);">רשימת הרכיבים המלאה והמחייבת · אתר משרד הבריאות</span>
+          </span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M17 7H7v10"/><path d="M17 17 7 7"/></svg>
+      </a>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:10px;">
+      <img src="assets/zriki-scientist.png" alt="זריקי המדען בוחן תרכיב" style="width:min(300px,66vw);height:auto;display:block;">
+    </div>
+  </main>
+
+  <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="ing-backdrop" onClick="{{ close }}" style="position:fixed;inset:0;z-index:50;background:rgba(11,17,40,0.42);"></div>
+    <div class="ing-panel" style="position:fixed;inset:0 0 0 auto;z-index:51;width:min(440px,92vw);background:var(--color-canvas);box-shadow:-16px 0 44px rgba(15,35,92,0.18);overflow-y:auto;">
+      <div class="ing-anim" style="padding:26px 26px 40px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--color-canvas-soft);">
+              <span style="width:16px;height:16px;border-radius:9999px;background:{{ active.color }};"></span>
+            </span>
+            <div>
+              <div style="font-family:var(--font-display);font-weight:900;font-size:24px;line-height:1.05;color:var(--color-ink);">{{ active.he }}</div>
+              <div style="font-size:13px;color:var(--color-mute);">{{ active.en }} · {{ active.role }}</div>
+            </div>
+          </div>
+          <button onClick="{{ close }}" style="flex:0 0 auto;cursor:pointer;border:none;background:var(--color-canvas-soft);border-radius:9999px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--color-ink);">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div style="margin-top:24px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;margin:0;color:var(--color-ink);">למה זה בחיסון?</h3>
+          </div>
+          <p style="margin:0;font-size:15.5px;line-height:1.7;color:var(--color-body);">{{ active.why }}</p>
+        </div>
+
+        <div style="margin-top:20px;background:var(--color-primary-pale);border-radius:18px;padding:18px 20px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;margin:0;color:var(--color-ink-deep);">האם זה בטוח?</h3>
+          </div>
+          <div style="font-family:var(--font-display);font-weight:900;font-size:19px;line-height:1.2;color:var(--color-ink-deep);margin-bottom:6px;">{{ active.stat }}</div>
+          <p style="margin:0;font-size:15px;line-height:1.7;color:var(--color-ink-deep);">{{ active.safe }}</p>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.4px;color:var(--color-mute);margin-bottom:9px;">מקורות</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <sc-for list="{{ active.sources }}" as="s" hint-placeholder-count="3">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--color-ink);background:var(--color-canvas-soft);border-radius:9999px;padding:7px 13px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                {{ s }}
+              </span>
+            </sc-for>
+          </div>
+          <p style="margin:10px 0 0;font-size:12px;color:var(--color-mute);line-height:1.5;">שמות הגופים להמחשה. הקישורים המדויקים יתווספו כשנחבר את מאגר המקורות.</p>
+        </div>
+
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;background:var(--color-canvas-soft);border-radius:18px;padding:18px 20px;">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);">נשאר ספק לגבי רכיב?</div>
+          <div style="font-size:14px;color:var(--color-body);">מלווה רפואי מתנדב יסביר לכם אישית, בלי שיפוט.</div>
+          <button onclick="window.location.href='find-mentor.dc.html'" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:11px 20px;font-size:14.5px;font-weight:700;">
+            מצאו מלווה
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+<site-footer></site-footer></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1080,&quot;height&quot;:900}}">
+const MASTER = {
+  aluminum:{ he:"מלחי אלומיניום", en:"Aluminum salts", color:"#38b6cc", role:"מגביר תגובה",
+    why:"מלח אלומיניום (אדג'ובנט) עוזר למערכת החיסון להגיב חזק יותר למנה קטנה — כך צריך פחות חומר פעיל, וההגנה נמשכת זמן רב יותר. בשימוש עשרות שנים.",
+    stat:"פחות מהמזון היומיומי", safe:"תינוק סופג יותר אלומיניום מחלב אם ומתמ״ל לאורך חצי שנה מאשר מכלל החיסונים בלוח יחד. הכמות זעירה ומופרשת מהגוף.",
+    sources:["FDA","CDC","משרד הבריאות"] },
+  formaldehyde:{ he:"פורמלדהיד", en:"Formaldehyde", color:"#6a86d6", role:"מנטרל רעלנים",
+    why:"משמש בייצור כדי לנטרל נגיפים ורעלנים, כך שהחיסון מאמן את הגוף בלי לגרום למחלה. רובו מסולק ונותרים עקבות זעירים בלבד.",
+    stat:"פחות מפי כמה מבגופנו", safe:"הגוף מייצר פורמלדהיד באופן טבעי כחלק מחילוף החומרים — בדם של תינוק יש יותר ממה שיש בכל מנת חיסון.",
+    sources:["FDA","CDC"] },
+  polysorbate:{ he:"פוליסורבט 80", en:"Polysorbate 80", color:"#2bc4ba", role:"מתחלב",
+    why:"מפזר באופן אחיד את הרכיבים בנוזל כדי שהמנה תהיה עקבית. מרכיב נפוץ מאוד גם בגלידה, ברטבים ובתרופות.",
+    stat:"מרכיב מזון מוכר", safe:"בשימוש רחב במזון ובתרופות. הכמות בחיסון זעירה, ותגובה אליו נדירה מאוד.",
+    sources:["FDA","EMA"] },
+  gelatin:{ he:"ג'לטין", en:"Gelatin", color:"#e0a93f", role:"מייצב",
+    why:"מייצב את החיסון מול שינויי טמפרטורה וייבוש. אותו ג'לטין המוכר ממזון — כאן בכמות מזוקקת וזעירה.",
+    stat:"כמות זעירה מאוד", safe:"תגובה אלרגית אפשרית אך נדירה מאוד. מי שרגיש לג'לטין יידע את הצוות המחסן מראש.",
+    sources:["CDC","WHO"] },
+  neomycin:{ he:"ניאומיצין", en:"Neomycin", color:"#9b6dd6", role:"מונע זיהום",
+    why:"אנטיביוטיקה בעקבות זעירים, שמונעת גדילת חיידקים בזמן הייצור. מוסרת כמעט לגמרי לפני האריזה.",
+    stat:"עקבות בלבד", safe:"הכמות זעירה מכדי לטפל בזיהום. רגישות אליה נדירה, ומי שיודע שהוא רגיש יעדכן מראש.",
+    sources:["CDC"] },
+  yeast:{ he:"חלבון שמרים", en:"Yeast protein", color:"#0e9e95", role:"נשא לחיסון",
+    why:"חיסונים מסוימים (כמו צהבת B ו-HPV) מיוצרים בשמרי אפייה, ולכן נותרים עקבות של חלבון שמרים — אותם שמרים שבלחם.",
+    stat:"אותם שמרים שבלחם", safe:"בטוח לרוב המוחלט. מי שאלרגי לשמרים באופן חמור יתייעץ עם הצוות המחסן.",
+    sources:["FDA","EMA"] },
+  squalene:{ he:"סקוולן", en:"Squalene", color:"#d98a4a", role:"מגביר תגובה",
+    why:"שמן טבעי (נמצא גם בגופנו ובשמן זית) המשמש כאדג'ובנט בחלק מחיסוני השפעת, כדי לחזק את התגובה במנה קטנה.",
+    stat:"מיליוני מנות מתועדות", safe:"ניתן בעשרות מיליוני מנות של חיסון שפעת עם מעקב בטיחות נרחב, בלי אות אזהרה משמעותי.",
+    sources:["WHO","EMA"] },
+  sucrose:{ he:"סוכרוז", en:"Sucrose", color:"#c98fb0", role:"מייצב",
+    why:"סוכר פשוט שמגן על הרכיב הפעיל בזמן הקפאה או ייבוש, כדי שהחיסון יישאר יציב עד ההזרקה.",
+    stat:"פחות מגרגר סוכר", safe:"בטוח לחלוטין — כמות זעירה של אותו סוכר שבמטבח.",
+    sources:["FDA"] },
+};
+
+// non-detailed excipients shown in the full list only
+const PLAIN = {
+  antigen_mmrv:{ he:"נגיפים מוחלשים (חצבת, חזרת, אדמת, אבעבועות)", role:"הרכיב הפעיל" },
+  antigen_dtap:{ he:"אנטיגנים (דיפתריה, טטנוס, שעלת)", role:"הרכיב הפעיל" },
+  antigen_ipv:{ he:"נגיפי פוליו מומתים (סוגים 1,2,3)", role:"הרכיב הפעיל" },
+  antigen_hib:{ he:"סוכר-חלבון של החיידק Hib", role:"הרכיב הפעיל" },
+  antigen_pcv:{ he:"סוכרי חיידק פנאומוקוק (מצומדים)", role:"הרכיב הפעיל" },
+  antigen_rota:{ he:"נגיף רוטה מוחלש", role:"הרכיב הפעיל" },
+  antigen_hepb:{ he:"חלבון פני נגיף צהבת B", role:"הרכיב הפעיל" },
+  antigen_hepa:{ he:"נגיף צהבת A מומת", role:"הרכיב הפעיל" },
+  antigen_hpv:{ he:"חלבוני מעטפת HPV (VLP)", role:"הרכיב הפעיל" },
+  antigen_flu:{ he:"חלבוני שפעת מפורקים (זני העונה)", role:"הרכיב הפעיל" },
+  antigen_acwy:{ he:"סוכרי מנינגוקוק A,C,W,Y (מצומדים)", role:"הרכיב הפעיל" },
+  albumin:{ he:"אלבומין אנושי", role:"מייצב" },
+  sorbitol:{ he:"סורביטול", role:"מייצב" },
+  phenoxyethanol:{ he:"2-פנוקסיאתנול", role:"חומר משמר" },
+  salts:{ he:"מלחים מאזנים (נתרן/אשלגן)", role:"איזון חומציות" },
+  water:{ he:"מים לזריקה", role:"ממס" },
+};
+
+const VACCINES = [
+  { key:"MMRV",  label:"המרובע · MMRV",     liquid:["#4fd6cb","#1fa79d"], ings:["gelatin","neomycin","sucrose"],
+    full:["antigen_mmrv","gelatin","sorbitol","neomycin","albumin","salts","water"] },
+  { key:"DTaP",  label:"המחומש · DTaP",     liquid:["#6f9be8","#3f63b8"], ings:["aluminum","formaldehyde","polysorbate"],
+    full:["antigen_dtap","aluminum","formaldehyde","polysorbate","salts","water"] },
+  { key:"IPV",   label:"פוליו · IPV",       liquid:["#57c4c9","#2b8f9a"], ings:["formaldehyde","neomycin"],
+    full:["antigen_ipv","formaldehyde","neomycin","phenoxyethanol","salts","water"] },
+  { key:"Hib",   label:"Hib",               liquid:["#e2a15a","#c9782f"], ings:["aluminum","sucrose"],
+    full:["antigen_hib","aluminum","sucrose","salts","water"] },
+  { key:"PCV",   label:"פנאומוקוק · PCV",   liquid:["#dd8a6f","#b45640"], ings:["aluminum","polysorbate"],
+    full:["antigen_pcv","aluminum","polysorbate","salts","water"] },
+  { key:"Rota",  label:"רוטה-וירוס",        liquid:["#c69a6a","#9c6b3e"], ings:["sucrose","polysorbate"],
+    full:["antigen_rota","sucrose","polysorbate","salts","water"] },
+  { key:"hepB",  label:"צהבת B",            liquid:["#67c99a","#2f9e6f"], ings:["aluminum","yeast"],
+    full:["antigen_hepb","aluminum","yeast","salts","water"] },
+  { key:"hepA",  label:"צהבת A",            liquid:["#e6b45a","#cf8a2f"], ings:["aluminum","formaldehyde"],
+    full:["antigen_hepa","aluminum","formaldehyde","polysorbate","salts","water"] },
+  { key:"HPV",   label:"HPV",               liquid:["#b58fe0","#8a5fc0"], ings:["aluminum","polysorbate","yeast"],
+    full:["antigen_hpv","aluminum","polysorbate","yeast","salts","water"] },
+  { key:"flu",   label:"שפעת",              liquid:["#f0c96a","#d79b3a"], ings:["formaldehyde","squalene","polysorbate","sucrose"],
+    full:["antigen_flu","formaldehyde","squalene","polysorbate","sucrose","salts","water"] },
+  { key:"ACWY",  label:"מנינגוקוק · ACWY",  liquid:["#c76f86","#9a1f3a"], ings:["sucrose"],
+    full:["antigen_acwy","sucrose","salts","water"] },
+];
+
+const SPOTS = [ {fx:0.34,fy:0.50}, {fx:0.66,fy:0.58}, {fx:0.30,fy:0.76}, {fx:0.68,fy:0.84}, {fx:0.50,fy:0.66} ];
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { vaccine:"MMRV", activeKey:null, hoverKey:null, showMotionBtn:false };
+    this._targetTilt = 0; this._dispTilt = 0; this._t = 0; this._impulse = 0;
+    this._liquid = VACCINES[0].liquid;
+  }
+
+  componentDidMount(){
+    const needsPermission = typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function";
+    if(needsPermission) this.setState({ showMotionBtn:true });
+    else if(window.DeviceOrientationEvent) this._attachOrientation();
+
+    this._onMove = (e)=>{
+      const st = this._stage; if(!st) return;
+      const r = st.getBoundingClientRect();
+      const nx = (e.clientX - (r.left + r.width/2)) / (r.width/2);
+      this._targetTilt = Math.max(-1, Math.min(1, nx)) * 0.55;
+    };
+    window.addEventListener("mousemove", this._onMove);
+
+    this._onTouch = (e)=>{
+      const t = e.touches && e.touches[0]; if(!t) return;
+      const st = this._stage; if(!st) return;
+      const r = st.getBoundingClientRect();
+      const nx = (t.clientX - (r.left + r.width/2)) / (r.width/2);
+      this._targetTilt = Math.max(-1, Math.min(1, nx)) * 0.75;
+    };
+    window.addEventListener("touchmove", this._onTouch, { passive:true });
+
+    this._onResize = ()=>this._layout();
+    window.addEventListener("resize", this._onResize);
+    if(window.ResizeObserver && this._stage){ this._ro = new ResizeObserver(()=>this._layout()); this._ro.observe(this._stage); }
+
+    this._startCanvas();
+    requestAnimationFrame(()=>this._layout());
+    setTimeout(()=>this._layout(), 120);
+    setTimeout(()=>this._layout(), 400);
+    this._prevVax = this.state.vaccine;
+  }
+  componentDidUpdate(){
+    if(this._prevVax !== this.state.vaccine){
+      this._prevVax = this.state.vaccine;
+      const v = VACCINES.find((x)=>x.key===this.state.vaccine) || VACCINES[0];
+      this._liquid = v.liquid;
+      this._impulse = 0.9;
+      // gentle swap animation on the chips
+      const st = this._stage;
+      if(st){ st.querySelectorAll(".ing-chip-card").forEach((c)=>{ c.style.animation="none"; void c.offsetWidth; c.style.animation="ingSwap .42s cubic-bezier(.22,.61,.36,1)"; }); }
+    }
+    this._layout();
+  }
+  componentWillUnmount(){
+    window.removeEventListener("mousemove", this._onMove);
+    window.removeEventListener("touchmove", this._onTouch);
+    window.removeEventListener("resize", this._onResize);
+    if(this._orient) window.removeEventListener("deviceorientation", this._orient);
+    if(this._ro) this._ro.disconnect();
+    cancelAnimationFrame(this._raf);
+  }
+
+  _attachOrientation(){
+    this._orient = (e)=>{ const g = (e.gamma || 0); this._targetTilt = Math.max(-1, Math.min(1, g/32)); };
+    window.addEventListener("deviceorientation", this._orient);
+  }
+  enableMotion(){
+    try {
+      DeviceOrientationEvent.requestPermission().then((res)=>{
+        if(res === "granted"){ this._attachOrientation(); this.setState({ showMotionBtn:false }); }
+      }).catch(()=>{});
+    } catch(e){}
+  }
+
+  _curVax(){ return VACCINES.find((x)=>x.key===this.state.vaccine) || VACCINES[0]; }
+  _curList(){ return this._curVax().ings.map((k)=>Object.assign({ key:k }, MASTER[k])); }
+
+  _layout(){
+    const stage = this._stage, barrel = this._barrel, svg = this._svg;
+    if(!stage || !barrel || !svg) return;
+    const sr = stage.getBoundingClientRect(), br = barrel.getBoundingClientRect();
+    const list = this._curList();
+    list.forEach((g, i)=>{
+      const chip = stage.querySelector('.ing-chip[data-k="'+g.key+'"]');
+      const lead = svg.querySelector('line.ing-lead[data-k="'+g.key+'"]');
+      const ring = svg.querySelector('circle.ing-ring[data-k="'+g.key+'"]');
+      const core = svg.querySelector('circle.ing-core[data-k="'+g.key+'"]');
+      if(!chip || !lead || !ring || !core) return;
+      const cr = chip.getBoundingClientRect();
+      const centerX = sr.width/2;
+      const chipCX = (cr.left + cr.width/2) - sr.left;
+      const edgeX = (chipCX < centerX) ? (cr.right - sr.left) : (cr.left - sr.left);
+      const chipY = (cr.top + cr.height/2) - sr.top;
+      const spot = SPOTS[i % SPOTS.length];
+      const mx = (br.left - sr.left) + spot.fx * br.width;
+      const my = (br.top - sr.top) + spot.fy * br.height;
+      lead.setAttribute("x1", edgeX.toFixed(1)); lead.setAttribute("y1", chipY.toFixed(1));
+      lead.setAttribute("x2", mx.toFixed(1));   lead.setAttribute("y2", my.toFixed(1));
+      ring.setAttribute("cx", mx.toFixed(1)); ring.setAttribute("cy", my.toFixed(1));
+      core.setAttribute("cx", mx.toFixed(1)); core.setAttribute("cy", my.toFixed(1));
+    });
+  }
+
+  _startCanvas(){
+    const cv = this._canvas; if(!cv) return;
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const draw = ()=>{
+      this._raf = requestAnimationFrame(draw);
+      this._t += reduce ? 0 : 0.014;
+      this._dispTilt += (this._targetTilt - this._dispTilt) * 0.08;
+      this._impulse *= 0.94;
+      const tilt = this._dispTilt;
+      ctx.clearRect(0,0,W,H);
+      const base = H * 0.28;
+      const amp = 3 + Math.abs(tilt) * 40 + this._impulse * 40;
+      const slope = tilt * 92;
+      const [c0, c1] = this._liquid;
+      const grad = ctx.createLinearGradient(0, base-50, 0, H);
+      grad.addColorStop(0, c0); grad.addColorStop(1, c1);
+      ctx.fillStyle = grad;
+      const steps = 26;
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for(let i=0;i<=steps;i++){
+        const x=(W/steps)*i, p=i/steps;
+        const wave = Math.sin(this._t*1.3 + p*6.4)*amp*0.5 + Math.sin(this._t*1.9 - p*3.1)*amp*0.18;
+        const y = base + (p-0.5)*slope + wave;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      for(let i=0;i<=steps;i++){
+        const x=(W/steps)*i, p=i/steps;
+        const wave = Math.sin(this._t*1.3 + p*6.4)*amp*0.5 + Math.sin(this._t*1.9 - p*3.1)*amp*0.18;
+        const y = base + (p-0.5)*slope + wave;
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+      if(!reduce){
+        ctx.fillStyle = "rgba(255,255,255,0.32)";
+        for(let b=0;b<6;b++){
+          const bx = W*(0.16+0.13*b) + Math.sin(this._t*0.8+b)*11;
+          const by = H - ((this._t*26 + b*64) % (H-base));
+          ctx.beginPath(); ctx.arc(bx, by, 2.4+(b%3), 0, Math.PI*2); ctx.fill();
+        }
+      }
+    };
+    draw();
+  }
+
+  chipStyle(side, topPct){
+    const s = { position:"absolute", top:topPct+"%", transform:"translateY(-50%)", maxWidth:"200px",
+      background:"none", border:"none", padding:0, cursor:"pointer", zIndex:4 };
+    if(side==="right") s.right="0"; else s.left="0";
+    return s;
+  }
+  cardStyle(side, active){
+    return { display:"inline-flex", flexDirection:"row", alignItems:"center", gap:"10px",
+      width:"auto", background:"var(--color-canvas)", border: active ? "1px solid var(--color-primary)" : "1px solid rgba(21,35,92,0.10)",
+      borderRadius:"15px", padding:"11px 14px",
+      boxShadow: active ? "0 14px 30px rgba(15,35,92,0.16)" : "0 6px 16px rgba(15,35,92,0.07)" };
+  }
+
+  renderVals(){
+    const { vaccine, activeKey, hoverKey, showMotionBtn } = this.state;
+    const list = this._curList();
+    const n = list.length;
+    const curIngs = list.map((g, i)=>{
+      const side = (i % 2 === 0) ? "left" : "right";
+      const topPct = n<=1 ? 46 : (8 + ((i + 0.5)/n) * 80);
+      const active = (activeKey===g.key || hoverKey===g.key);
+      return Object.assign({}, g, {
+        side, chipStyle:this.chipStyle(side, topPct), cardStyle:this.cardStyle(side, active),
+        leadStroke: (hoverKey===g.key) ? g.color : "rgba(21,35,92,0.22)",
+        leadWidth: (hoverKey===g.key) ? 2.2 : 1.3,
+        onOpen:()=>this.setState({ activeKey:g.key }),
+        onEnter:()=>this.setState({ hoverKey:g.key }),
+        onLeave:()=>this.setState({ hoverKey:null }),
+      });
+    });
+
+    const fullList = this._curVax().full.map((k)=>{
+      const m = MASTER[k];
+      if(m){ return { he:m.he, role:m.role, dot:m.color, hasDetail:true, cls:"clickable", onClick:()=>this.setState({ activeKey:k }) }; }
+      const p = PLAIN[k] || { he:k, role:"" };
+      const isActive = /^antigen_/.test(k);
+      return { he:p.he, role:p.role, dot: isActive ? "#15235c" : "rgba(21,35,92,0.22)", hasDetail:false, cls:"", onClick:()=>{} };
+    });
+
+    const active = activeKey ? Object.assign({ key:activeKey }, MASTER[activeKey]) : null;
+    return {
+      vaccine,
+      vaxOptions: VACCINES.map((v)=>({ key:v.key, label:v.label })),
+      onVaccine:(e)=>this.setState({ vaccine:e.target.value, activeKey:null, hoverKey:null }),
+      curIngs, fullList,
+      stageRef:(el)=>{ this._stage = el; },
+      barrelRef:(el)=>{ this._barrel = el; },
+      canvasRef:(el)=>{ this._canvas = el; },
+      svgRef:(el)=>{ this._svg = el; },
+      showMotionBtn, enableMotion:()=>this.enableMotion(),
+      isOpen: !!active, active,
+      close:()=>this.setState({ activeKey:null }),
+    };
+  }
+}
+</script>
+</body>
+</html>

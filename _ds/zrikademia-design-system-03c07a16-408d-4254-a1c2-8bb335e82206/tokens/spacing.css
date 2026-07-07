@@ -1,0 +1,23 @@
+/* Zrikademia — Spacing (4px base) + radius scale */
+:root {
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+
+  /* Border radius — 24px is the brand's canonical button + card radius */
+  --rounded-none: 0px;
+  --rounded-sm: 8px;
+  --rounded-md: 12px;
+  --rounded-lg: 16px;
+  --rounded-xl: 24px;      /* signature */
+  --rounded-pill: 9999px;
+  --rounded-full: 9999px;
+
+  /* Container */
+  --container-max: 1200px;
+}

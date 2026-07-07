@@ -1,0 +1,25 @@
+/* Zrikademia — Typography tokens
+   Two-face system: Rubik (heavy, weight 900, hero displays) + Heebo (body + sub-display).
+   Both are open Hebrew/Latin faces loaded from Google Fonts (see fonts.css). */
+:root {
+  --font-display: "Rubik", system-ui, sans-serif; /* hero — Rubik Black 900 */
+  --font-sans: "Heebo", system-ui, sans-serif;     /* body + sub-display */
+
+  /* Display scale — Rubik Black weight 900 (the hero voice) */
+  --display-mega-size: 126px;  --display-mega-line: 107.1px; --display-mega-weight: 900;
+  --display-xxl-size: 96px;    --display-xxl-line: 81.6px;   --display-xxl-weight: 900;
+  --display-xl-size: 64px;     --display-xl-line: 54.4px;    --display-xl-weight: 900;
+  --display-lg-size: 47px;     --display-lg-line: 70.5px;    --display-lg-weight: 400; --display-lg-spacing: -0.108px;
+  --display-md-size: 40px;     --display-md-line: 34px;      --display-md-weight: 900;
+  --display-sm-size: 32px;     --display-sm-line: 38.4px;    --display-sm-weight: 600; --display-sm-spacing: -0.96px;
+  --display-xs-size: 24px;     --display-xs-line: 31.2px;    --display-xs-weight: 600; --display-xs-spacing: -0.48px;
+
+  /* Body scale — Inter */
+  --body-lg-size: 20px;        --body-lg-line: 30px;         --body-lg-weight: 400;
+  --body-md-size: 16px;        --body-md-line: 24px;         --body-md-weight: 400;
+  --body-md-strong-weight: 600;
+  --body-sm-size: 14px;        --body-sm-line: 20px;         --body-sm-weight: 400;
+  --body-sm-strong-weight: 600;
+  --caption-size: 12px;        --caption-line: 16px;         --caption-weight: 400;
+  --button-md-size: 16px;      --button-md-line: 24px;       --button-md-weight: 600;
+}

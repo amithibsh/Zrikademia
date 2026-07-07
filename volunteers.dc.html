@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#15235c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#15235c"/>
+    <circle cx="600" cy="360" r="150" fill="#2bc4ba"/>
+    <text x="600" y="600" font-family="Rubik, sans-serif" font-weight="900" font-size="120" fill="#ffffff" text-anchor="middle">ז</text>
+  </svg>
+</template>
+
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/styles.css">
+<script src="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/_ds_bundle.js"></script>
+<script src="site-footer.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--color-canvas-soft);font-family:var(--font-sans,"Heebo",sans-serif);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .vol-card{transition:transform .16s ease, box-shadow .16s ease;}
+  .vol-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,35,92,0.12);}
+  @media (prefers-reduced-motion: reduce){ .vol-card{transition:none;} }
+</style>
+</helmet>
+
+<div dir="rtl" style="min-height:100%;background:var(--color-canvas-soft);color:var(--color-ink);font-family:var(--font-sans);">
+
+  <header style="position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--color-ink);padding:13px 26px;border-bottom:1px solid rgba(255,255,255,0.10);">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <a href="landing.html" style="display:flex;text-decoration:none;"><img src="assets/logo-zriki-navy.svg" alt="זריקדמיה — לעמוד הבית" style="height:34px;width:auto;display:block;"></a>
+      <span style="font-size:13px;font-weight:600;color:rgba(234,241,246,0.6);">המלווים שלנו</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <a href="volunteer-hub.dc.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:8px 16px;font-size:13.5px;font-weight:700;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        כניסת מתנדבים
+      </a>
+      <a href="landing.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:rgba(234,241,246,0.82);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        חזרה לעמוד הבית
+      </a>
+    </div>
+  </header>
+
+  <section style="padding:44px 26px 8px;">
+    <div style="max-width:720px;margin:0 auto;text-align:center;">
+      <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 14px;border-radius:9999px;margin-bottom:16px;">אנשים אמיתיים · מתנדבים אמיתיים</span>
+      <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-1.2px;margin:0;">הכירו את המלווים</h1>
+      <p style="font-size:clamp(16px,2.2vw,18px);line-height:1.6;color:var(--color-body);margin:14px auto 0;max-width:540px;">רופאים, סטודנטים לרפואה, אפידמיולוגים ומומחי בריאות הציבור — שבחרו להתנדב וללוות אתכם. שמחים לתת לכם הצצה לנבחרת המצויינת שלנו:</p>
+    </div>
+  </section>
+
+  <main style="max-width:1120px;margin:0 auto;padding:26px 26px 40px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;">
+      <sc-for list="{{ mentors }}" as="m" hint-placeholder-count="6">
+        <div class="vol-card" style="display:flex;flex-direction:column;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.06);border-radius:24px;padding:24px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span style="flex:0 0 auto;width:60px;height:60px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:24px;color:#fff;background:{{ m.color }};">{{ m.initial }}</span>
+            <div style="min-width:0;">
+              <div style="font-family:var(--font-display);font-weight:700;font-size:19px;line-height:1.1;color:var(--color-ink);">{{ m.name }}</div>
+              <div style="font-size:13.5px;color:var(--color-body);margin-top:3px;">{{ m.role }}</div>
+            </div>
+          </div>
+          <p style="margin:16px 0 0;font-size:15.5px;line-height:1.7;color:var(--color-ink-deep);flex:1;">״{{ m.line }}״</p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:16px;">
+            <sc-for list="{{ m.tags }}" as="t" hint-placeholder-count="2">
+              <span style="font-size:12px;font-weight:700;color:var(--color-ink-deep);background:var(--color-primary-pale);border-radius:9999px;padding:4px 11px;">{{ t }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- join banner -->
+    <div style="margin-top:24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:var(--color-ink);border-radius:24px;padding:28px 30px;">
+      <div style="flex:1 1 320px;">
+        <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(22px,3vw,28px);line-height:1.15;color:#fff;">גם אתם רוצים להופיע כאן?</div>
+        <p style="margin:8px 0 0;font-size:15.5px;line-height:1.6;color:rgba(234,241,246,0.82);max-width:520px;">נשמח שתצטרפו לקהילת המלווים ותוכלו להופיע כאן עם כמה מילים משלכם.</p>
+      </div>
+      <a href="volunteer-apply.dc.html" style="text-decoration:none;flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:13px 24px;font-size:15.5px;font-weight:700;">
+        בואו להתנדב
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      </a>
+    </div>
+
+  </main>
+</div>
+
+<site-footer></site-footer></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const MENTORS = [
+  { name:"ד״ר נועה לביא", role:"רופאת ילדים · 12 שנות ניסיון", color:"#2bc4ba", initial:"נ",
+    line:"אמא בעצמי. אני מבינה את ההתלבטות — בואו נדבר עליה ברוגע, בלי לחץ ובלי שיפוט.", tags:["עברית","אנגלית"] },
+  { name:"ד״ר אמיר חדאד", role:"אפידמיולוג · בריאות הציבור", color:"#6a86d6", initial:"א",
+    line:"אני אוהב לפרק מידע מבלבל לחתיכות קטנות והגיוניות, עד שהתמונה מתבהרת.", tags:["עברית","ערבית"] },
+  { name:"מיכל רוזן", role:"סטודנטית שנה ו׳ לרפואה", color:"#9b6dd6", initial:"מ",
+    line:"שאלות זה דבר טוב. אין שאלה טיפשית, באמת — אני כאן כדי להקשיב ולהסביר.", tags:["עברית","רוסית"] },
+  { name:"ד״ר יונתן שגב", role:"אימונולוג · מכון מחקר", color:"#0e9e95", initial:"י",
+    line:"מערכת החיסון היא נס. אני נהנה להראות איך היא עובדת, בלי ז׳רגון מפחיד.", tags:["עברית","אנגלית"] },
+  { name:"ד״ר לינה פארס", role:"רופאת משפחה", color:"#e0a93f", initial:"ל",
+    line:"הרבה הורים פשוט רוצים מישהו שיקשיב בלי לגלגל עיניים. זה בדיוק מה שאני עושה.", tags:["עברית","ערבית"] },
+  { name:"תומר בן-דוד", role:"סטודנט שנה ה׳ לרפואה", color:"#d98a4a", initial:"ת",
+    line:"עברתי את זה עם אחותי הקטנה. אני יודע כמה שקט אפשר להרוויח מתשובה טובה.", tags:["עברית","אנגלית"] },
+];
+
+class Component extends DCLogic {
+  renderVals(){ return { mentors: MENTORS }; }
+}
+</script>
+</body>
+</html>

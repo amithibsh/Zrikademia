@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#15235c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#15235c"/>
+    <circle cx="600" cy="360" r="150" fill="#2bc4ba"/>
+    <text x="600" y="600" font-family="Rubik, sans-serif" font-weight="900" font-size="120" fill="#ffffff" text-anchor="middle">ז</text>
+  </svg>
+</template>
+
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/styles.css">
+<script src="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/_ds_bundle.js"></script>
+<script src="site-footer.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--color-canvas-soft);font-family:var(--font-sans,"Heebo",sans-serif);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .fd svg circle, .fd svg path{transition:transform .12s ease-out;}
+  @keyframes fdScan{0%{transform:translateY(-6%);}100%{transform:translateY(106%);}}
+  @keyframes fdSpin{to{transform:rotate(360deg);}}
+  @keyframes fdShifty{0%,18%{transform:translateX(-2.2px);}50%,68%{transform:translateX(2.2px);}82%,100%{transform:translateX(-2.2px);}}
+  @keyframes fdFade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  .fd-anim{animation:fdFade .4s cubic-bezier(.22,.61,.36,1);}
+  .fd-scanline{animation:fdScan 1.7s ease-in-out infinite alternate;}
+  .fd-spin{animation:fdSpin 1s linear infinite;}
+  .fd-shifty{animation:fdShifty 3.2s ease-in-out infinite;}
+  .fd-drop{transition:border-color .16s ease, background .16s ease;}
+  @media (prefers-reduced-motion: reduce){ .fd-anim,.fd-scanline,.fd-spin,.fd-shifty{animation:none;} .fd svg circle,.fd svg path{transition:none;} }
+  .fd-peek{ position:absolute; left:-8px; bottom:0; height:290px; width:auto; z-index:0; pointer-events:none; }
+  @media (min-width: 1041px){ .fd-hero{ min-height:326px; } }
+  .fd-peek-mobile{ display:none; }
+  @media (max-width: 1040px){
+    .fd-peek{ display:none !important; }
+    .fd-peek-mobile{ display:block; position:relative; height:150px; width:auto; margin:18px auto 0 0; pointer-events:none; }
+  }
+  @media (max-width: 760px){
+    .fd-peek-mobile{ height:126px; }
+    .fd-main{ padding-left:16px !important; padding-right:16px !important; }
+    .fd-hero{ padding:40px 18px 30px !important; }
+    .fd-steps{ grid-template-columns:1fr !important; }
+    .fd-strip{ flex-direction:column !important; gap:12px !important; }
+    .fd-arrow{ transform:rotate(-90deg); }
+    .fd-result-head{ flex-direction:column !important; align-items:flex-start !important; }
+  }
+</style>
+</helmet>
+
+<div dir="rtl" class="fd" style="min-height:100%;background:var(--color-canvas-soft);color:var(--color-ink);font-family:var(--font-sans);">
+
+  <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--color-ink);padding:13px 26px;border-bottom:1px solid rgba(255,255,255,0.10);">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <img src="assets/logo-zriki-navy.svg" alt="זריקדמיה" style="height:34px;width:auto;display:block;">
+      <span style="font-size:13px;font-weight:600;color:rgba(234,241,246,0.6);">מרכז המידע · מרכז הפייק</span>
+    </div>
+    <a href="info-center.dc.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:rgba(234,241,246,0.82);">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+      חזרה למרכז המידע
+    </a>
+  </header>
+
+  <!-- hero -->
+  <section class="fd-hero" style="position:relative;overflow:hidden;padding:48px 26px 30px;">
+    <img src="assets/zriki-peek.svg" alt="זריקי הבלש מציץ פנימה" class="fd-peek">
+    <div style="position:relative;z-index:1;max-width:820px;margin:0 auto;text-align:center;">
+      <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 14px;border-radius:9999px;margin-bottom:16px;">בשביל הילדים שלנו - אמת בלבד</span>
+      <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-1.2px;margin:0;">מרכז הפייק</h1><p style="font-size:clamp(16px,2.2vw,19px);line-height:1.6;color:var(--color-body);margin:14px auto 0;max-width:600px;">כאן לומדים לזהות מידע כוזב על חיסונים — יחד.<br>מפסיקים לשים את הבריאות של הילדים שלנו בידי שרלטנים באינטרנט!</p>
+      
+    </div>
+  </section>
+
+  <!-- tool -->
+  <main class="fd-main" style="max-width:820px;margin:0 auto;padding:8px 26px 56px;">
+
+    <!-- ===== CHOOSE ===== -->
+    <sc-if value="{{ isChoose }}" hint-placeholder-val="{{ true }}">
+    <div class="fd-anim fd-steps" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <button onClick="{{ goAnalyze }}" style="text-align:start;cursor:pointer;display:flex;flex-direction:column;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.08);border-radius:24px;padding:26px;">
+        <span style="width:56px;height:56px;border-radius:16px;background:var(--color-primary-pale);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        </span>
+        <span style="font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--color-ink);line-height:1.15;">יש לי פוסט לנתח</span>
+        <span style="font-size:15px;line-height:1.6;color:var(--color-body);margin-top:8px;flex:1;">נתקלתם בפוסט מפחיד? העלו צילום מסך או הדביקו טקסט, ונפרק אותו יחד — מה מבוסס, מה מטעה, ומה פשוט שקר.</span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:var(--color-ink-deep);margin-top:16px;">לניתוח פוסט
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+        </span>
+      </button>
+      <button disabled="" aria-disabled="true" style="position:relative;text-align:start;cursor:not-allowed;opacity:0.6;display:flex;flex-direction:column;background:var(--color-canvas-soft);border:1px dashed rgba(21,35,92,0.22);border-radius:24px;padding:26px;">
+        <span style="position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:0.3px;color:#fff;background:var(--color-mute);border-radius:9999px;padding:5px 12px;">בקרוב</span>
+        <span style="width:56px;height:56px;border-radius:16px;background:var(--color-primary-pale);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </span>
+        <span style="font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--color-ink);line-height:1.15;">בחנו את עצמכם</span>
+        <span style="font-size:15px;line-height:1.6;color:var(--color-body);margin-top:8px;flex:1;">פוסטים אמיתיים שנשלחו אלינו. תנחשו — אמין או פייק? — תצליחו לזהות את כל השקרים?</span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:var(--color-mute);margin-top:16px;">בקרוב · בפיתוח</span>
+      </button>
+    </div>
+    <img src="assets/zriki-peek.svg" alt="זריקי הבלש מציץ פנימה" class="fd-peek-mobile">
+    </sc-if>
+    <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ backToChoose }}" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:none;background:transparent;color:var(--color-ink-deep);font-size:14px;font-weight:700;padding:2px 0;margin:0 0 12px;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        חזרה לבחירה
+      </button>
+    </sc-if>
+
+    <!-- ===== QUIZ ===== -->
+    <sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ false }}">
+    <div class="fd-anim">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <button onClick="{{ backToChoose }}" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:none;background:transparent;color:var(--color-ink-deep);font-size:14px;font-weight:700;padding:2px 0;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          חזרה לבחירה
+        </button>
+        <span style="font-size:13.5px;font-weight:700;color:var(--color-mute);">פוסט {{ quizNum }} מתוך {{ quizTotal }} · {{ quizScore }} נכונים</span>
+      </div>
+
+      <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.08);border-radius:22px;padding:clamp(20px,3vw,28px);">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;color:var(--color-mute);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+          <span style="font-size:13px;font-weight:700;">פוסט אמיתי שנשלח אלינו</span>
+        </div>
+        <p style="margin:0;font-size:17px;line-height:1.7;color:var(--color-ink);background:var(--color-canvas-soft);border-radius:14px;padding:18px 20px;">״{{ quizPost.text }}״</p>
+
+        <!-- guess buttons -->
+        <sc-if value="{{ quizUnanswered }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:12px;margin-top:20px;">
+            <button onClick="{{ guessLegit }}" style="flex:1;cursor:pointer;border:1.5px solid rgba(21,35,92,0.16);background:var(--color-canvas);border-radius:14px;padding:15px;font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2ead4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              נראה אמין
+            </button>
+            <button onClick="{{ guessFake }}" style="flex:1;cursor:pointer;border:1.5px solid rgba(21,35,92,0.16);background:var(--color-canvas);border-radius:14px;padding:15px;font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#d03238" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+              נראה פייק
+            </button>
+          </div>
+        </sc-if>
+
+        <!-- feedback -->
+        <sc-if value="{{ quizAnswered }}" hint-placeholder-val="{{ false }}">
+          <div class="fd-anim" style="margin-top:18px;">
+            <div style="{{ quizFeedbackStyle }}">
+              <div style="display:flex;align-items:center;gap:9px;">
+                <span style="display:inline-flex;">{{ quizFeedbackIconEl }}</span>
+                <span style="font-family:var(--font-display);font-weight:900;font-size:18px;color:{{ quizFeedbackColor }};">{{ quizFeedbackTitle }}</span>
+              </div>
+              <p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--color-ink);">{{ quizPost.explanation }}</p>
+              <div style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--color-ink-deep);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                <span style="font-weight:600;">{{ quizPost.source }}</span>
+              </div>
+            </div>
+            <sc-if value="{{ quizHasNext }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ quizNext }}" style="margin-top:16px;width:100%;cursor:pointer;border:none;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:13px;font-size:15.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+                לפוסט הבא
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+              </button>
+            </sc-if>
+            <sc-if value="{{ quizDone }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:16px;background:var(--color-ink);border-radius:18px;padding:22px;text-align:center;">
+                <div style="font-family:var(--font-display);font-weight:900;font-size:22px;color:#fff;">סיימתם! {{ quizScore }}/{{ quizTotal }} נכונים</div>
+                <div style="font-size:14.5px;color:rgba(234,241,246,0.78);margin-top:6px;">{{ quizVerdictLine }}</div>
+                <button onClick="{{ quizRestart }}" style="margin-top:16px;cursor:pointer;border:none;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:11px 22px;font-size:14.5px;font-weight:700;">להתחיל מחדש</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- compact how-it-works strip (idle only) -->
+    <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ true }}">
+      <div class="fd-strip" style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;font-size:13.5px;color:var(--color-mute);">
+        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:var(--color-primary-pale);color:var(--color-ink-deep);font-family:var(--font-display);font-weight:900;font-size:11px;">1</span><span style="font-weight:600;color:var(--color-body);">מעלים פוסט</span></span>
+        <svg class="fd-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-mute)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:var(--color-primary-pale);color:var(--color-ink-deep);font-family:var(--font-display);font-weight:900;font-size:11px;">2</span><span style="font-weight:600;color:var(--color-body);">מפרקים טענה-טענה</span></span>
+        <svg class="fd-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-mute)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:var(--color-primary-pale);color:var(--color-ink-deep);font-family:var(--font-display);font-weight:900;font-size:11px;">3</span><span style="font-weight:600;color:var(--color-body);">מקבלים הסבר עם מקורות</span></span>
+      </div>
+    </sc-if>
+
+    <!-- ===== IDLE ===== -->
+    <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ true }}">
+    <div class="fd-anim" style="background:var(--color-canvas);border-radius:24px;padding:clamp(20px,3vw,30px);border:1px solid rgba(21,35,92,0.06);">
+      <div class="fd-drop" onClick="{{ pickFile }}" onDrop="{{ onDrop }}" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" style="{{ dropStyle }}">
+        <input type="file" accept="image/*" onChange="{{ onFileInput }}" style="display:none;" ref="{{ fileRef }}">
+        <div style="width:60px;height:60px;border-radius:16px;background:var(--color-primary-pale);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v13"></path></svg>
+        </div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--color-ink);">גררו לכאן צילום מסך, או לחצו לבחירה</div>
+        <div style="font-size:14px;color:var(--color-mute);margin-top:6px;">אפשר גם להדביק תמונה (Ctrl+V) · PNG / JPG</div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;margin:18px 0;">
+        <div style="flex:1;height:1px;background:rgba(21,35,92,0.10);"></div>
+        <span style="font-size:13px;font-weight:600;color:var(--color-mute);">או הדביקו טקסט</span>
+        <div style="flex:1;height:1px;background:rgba(21,35,92,0.10);"></div>
+      </div>
+
+      <textarea value="{{ postText }}" onInput="{{ onText }}" placeholder="הדביקו כאן את תוכן הפוסט או ההודעה שקיבלתם…" style="width:100%;min-height:110px;resize:vertical;border:1px solid rgba(21,35,92,0.16);border-radius:14px;padding:14px 16px;font-family:var(--font-sans);font-size:15.5px;line-height:1.6;color:var(--color-ink);outline:none;"></textarea>
+
+      <sc-if value="{{ hasImage }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--color-canvas-soft);border-radius:14px;padding:10px 12px;">
+          {{ imgPreviewEl }}
+          <span style="flex:1;font-size:14px;font-weight:600;color:var(--color-ink);">צילום המסך מוכן לניתוח</span>
+          <button onClick="{{ clearImage }}" style="cursor:pointer;border:none;background:transparent;color:var(--color-mute);display:inline-flex;padding:4px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;align-items:flex-start;gap:10px;background:#fff6e6;border:1.5px solid #f0b429;border-radius:14px;padding:12px 15px;margin-top:18px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a5730a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:1px;"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>
+        <span style="font-size: 13px; line-height: 1.55; color: #5b4708; text-align: center"><strong style="color: rgb(58, 42, 0);">הניתוח מבוסס בינה מלאכותית ועלול לטעות.</strong> <br>כיוונּו אותו להסתמך על מקורות אמינים ומדויקים ככל האפשר, אך אינו אמת מוחלטת ואינו תחליף לייעוץ רפואי.</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;">
+        <button onClick="{{ analyze }}" disabled="{{ analyzeDisabled }}" style="{{ analyzeBtnStyle }}">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          נתחו את זה
+        </button>
+        <button onClick="{{ loadDemo }}" style="cursor:pointer;border:1px solid rgba(21,35,92,0.16);background:var(--color-canvas);border-radius:9999px;padding:11px 20px;font-size:14.5px;font-weight:700;color:var(--color-ink);">נסו דוגמה</button>
+        
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== ANALYZING ===== -->
+    <sc-if value="{{ isAnalyzing }}" hint-placeholder-val="{{ false }}">
+    <div class="fd-anim" style="background:var(--color-ink);border-radius:24px;padding:44px 30px;text-align:center;">
+      <div class="fd-no-track" style="display:inline-flex;position:relative;margin-bottom:8px;">
+        <svg width="88" height="88" viewBox="0 0 60 60">
+          <circle cx="30" cy="34" r="18" fill="#c3b1ef"></circle>
+          <ellipse cx="23" cy="34" rx="8.5" ry="9.5" fill="#fff"></ellipse>
+          <ellipse cx="38" cy="33" rx="7" ry="8" fill="#fff"></ellipse>
+          <g class="fd-shifty">
+            <circle cx="23" cy="34" r="4.2" fill="#15235c"></circle>
+            <circle cx="38" cy="34" r="3.3" fill="#15235c"></circle>
+          </g>
+          <path d="M15.5 25 Q23 21 30 25" fill="none" stroke="#0c1840" stroke-width="2.4" stroke-linecap="round"></path>
+          <path d="M32 26 Q38 23 44 26" fill="none" stroke="#0c1840" stroke-width="2.4" stroke-linecap="round"></path>
+          <line x1="14" y1="43" x2="7" y2="50" stroke="#ffd166" stroke-width="3.8" stroke-linecap="round"></line>
+          <circle cx="23" cy="34" r="10" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="3"></circle>
+        </svg>
+      </div>
+      <div style="font-family:var(--font-display);font-weight:700;font-size:22px;color:#fff;margin-top:6px;">בודק את הפוסט…</div>
+      <div style="font-size:15px;color:rgba(234,241,246,0.72);margin-top:6px;">{{ analyzingNote }}</div>
+      <div style="width:200px;height:6px;border-radius:9999px;background:rgba(255,255,255,0.12);margin:20px auto 0;overflow:hidden;">
+        <div class="fd-spin" style="width:100%;height:100%;background:linear-gradient(90deg,transparent,var(--color-primary),transparent);"></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== RESULT ===== -->
+    <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+    <div class="fd-anim">
+      <!-- AI disclaimer -->
+      <div style="display:flex;align-items:flex-start;gap:12px;background:#fff6e6;border:1.5px solid #f0b429;border-radius:16px;padding:14px 18px;margin-bottom:16px;">
+        <span style="flex:0 0 auto;width:30px;height:30px;border-radius:9999px;background:#f0b429;color:#3a2a00;display:flex;align-items:center;justify-content:center;font-weight:900;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>
+        </span>
+        <span style="font-size:13.5px;line-height:1.6;color:#5b4708;"><strong style="color:#3a2a00;">הניתוח מבוסס בינה מלאכותית ועלול לטעות.</strong> כיוונּו אותו להסתמך על מקורות אמינים ומדויקים ככל האפשר, אך אין להתייחס אליו כאמת מוחלטת. בכל החלטה רפואית התייעצו עם רופא/ה — זה אינו תחליף לייעוץ מקצועי.</span>
+      </div>
+      <!-- verdict -->
+      <div style="{{ verdictCardStyle }}">
+        <div class="fd-result-head" style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span style="{{ verdictIconWrap }}">{{ verdictIconEl }}</span>
+            <div>
+              <div style="font-size:13px;font-weight:700;letter-spacing:0.4px;color:{{ verdictAccent }};">הערכת הבדיקה</div>
+              <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(24px,3.5vw,32px);line-height:1.1;color:#fff;">{{ result.overallLabel }}</div>
+            </div>
+          </div>
+          <div style="text-align:center;flex:0 0 auto;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:30px;line-height:1;color:#fff;">{{ result.confidence }}%</div>
+            <div style="font-size:12px;color:rgba(234,241,246,0.7);margin-top:2px;">רמת ביטחון</div>
+          </div>
+        </div>
+        <p style="margin:16px 0 0;font-size:16px;line-height:1.7;color:var(--color-canvas-soft);">{{ result.summary }}</p>
+      </div>
+
+      <!-- claims -->
+      <div style="margin-top:16px;">
+        <div style="font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--color-ink);margin:0 0 12px;">מה נמצא בפוסט</div>
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <sc-for list="{{ claims }}" as="c" hint-placeholder-count="3">
+            <div style="background:var(--color-canvas);border-radius:16px;padding:16px 18px;border:1px solid rgba(21,35,92,0.06);border-inline-start:4px solid {{ c.color }};">
+              <div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                <span style="{{ c.chipStyle }}">{{ c.status }}</span>
+                <span style="flex:1;min-width:180px;font-size:15.5px;font-weight:700;color:var(--color-ink);line-height:1.5;">״{{ c.text }}״</span>
+              </div>
+              <p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--color-body);">{{ c.explanation }}</p>
+              <sc-if value="{{ c.hasSource }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;align-items:center;gap:7px;margin-top:10px;font-size:13px;color:var(--color-ink-deep);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  <span style="font-weight:600;">{{ c.source }}</span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- sourcing note -->
+      <div style="margin-top:16px;background:var(--color-primary-pale);border-radius:16px;padding:15px 18px;display:flex;gap:11px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:1px;"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <span style="font-size:14px;line-height:1.6;color:var(--color-ink-deep);">הבדיקה מתבססת על מאגר ההפרכות המבוסס-מחקר של זריקדמיה. כשאין לנו תשובה ודאית — נגיד את זה, ולא נמציא.</span>
+      </div>
+
+      <!-- CTA + actions -->
+      <div style="margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.08);border-radius:20px;padding:20px 22px;">
+        <div style="flex:1 1 240px;">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--color-ink);">נשארתם עם ספק?</div>
+          <div style="font-size:14.5px;color:var(--color-body);margin-top:2px;">מלווה רפואי מתנדב יעבור על הפוסט איתכם ויענה אישית — בלי שיפוט.</div>
+        </div>
+        <button onclick="window.location.href='find-mentor.dc.html'" style="display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:12px 22px;font-size:15px;font-weight:700;" style-hover="background:#22a9a0;">
+          מצאו מלווה
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+        </button>
+      </div>
+
+      <button onClick="{{ reset }}" style="margin-top:16px;width:100%;cursor:pointer;border:1px solid rgba(21,35,92,0.16);background:var(--color-canvas);border-radius:9999px;padding:12px 20px;font-size:14.5px;font-weight:700;color:var(--color-ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 3v5h-5"></path></svg>
+        בדקו פוסט נוסף
+      </button>
+
+      <p style="margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--color-mute);text-align:center;">גלאי הפייק נועד לעזור לכם לחשוב — הוא אינו מחליף ייעוץ רפואי אישי. בכל התלבטות, פנו למלווה או לרופא/ה.</p>
+    </div>
+    </sc-if>
+
+    <!-- error -->
+    <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+    <div class="fd-anim" style="background:var(--color-canvas);border-radius:20px;padding:26px;text-align:center;border:1px solid rgba(21,35,92,0.08);">
+      <p style="margin:0 0 14px;font-size:15.5px;color:var(--color-body);">משהו השתבש בבדיקה. אפשר לנסות שוב, או לפנות למלווה.</p>
+      <button onClick="{{ reset }}" style="cursor:pointer;border:none;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:11px 22px;font-size:14.5px;font-weight:700;">חזרה</button>
+    </div>
+    </sc-if>
+
+  </main>
+</div>
+
+<site-footer></site-footer></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const STATUS_COLOR = {
+  "מבוסס":      { color:"#2ead4b", bg:"#e6f6ea", text:"#054d28" },
+  "חסר הקשר":   { color:"#ffb020", bg:"#fff6e0", text:"#8a5a00" },
+  "מטעה":       { color:"#ff8a3d", bg:"#ffefe2", text:"#9a4a12" },
+  "שקר":        { color:"#d03238", bg:"#fbeced", text:"#a72027" },
+};
+
+const VERDICT = {
+  "מבוסס":  { accent:"#7ee0a0", icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7ee0a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' },
+  "מעורב":  { accent:"#ffd166", icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>' },
+  "מטעה":   { accent:"#ffb37a", icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' },
+  "שקר":    { accent:"#ff9ea3", icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff9ea3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' },
+};
+
+const DEMO = {
+  overall:"מטעה", overallLabel:"רובו מטעה", confidence:88,
+  summary:"הפוסט מערבב עובדה אחת נכונה עם כמה הסקות מטעות ומספר שקרי. הליבה שלו — הקישור בין חיסונים לאוטיזם — נבדקה שוב ושוב ונשללה. הנה הפירוק:",
+  claims:[
+    { text:"מחקר מ-1998 קשר בין חיסון ה-MMR לאוטיזם", status:"שקר", explanation:"המחקר ההוא זויף, נמשך מהפרסום ומחברו איבד את רישיונו. מאז נבדקו מיליוני ילדים ולא נמצא שום קשר בין החיסון לאוטיזם.", source:"סקירות על מיליוני ילדים במספר מדינות" },
+    { text:"בחיסון יש רכיבים שנשמעים מפחידים", status:"חסר הקשר", explanation:"חלק מהרכיבים אכן קיימים — אבל בכמויות זעירות ובטוחות שנבדקו לאורך שנים. תינוק סופג יותר מהם מהמזון הרגיל.", source:"נתוני הרכב חיסונים מאומתים" },
+    { text:"מחלות הילדות 'טבעיות' ועדיף לעבור אותן", status:"מטעה", explanation:"המחלות האלה גרמו למאות אלפי מקרי מוות וסיבוכים בשנה לפני החיסונים. 'טבעי' לא אומר בטוח.", source:"נתוני תחלואה היסטוריים" },
+  ],
+};
+
+const NOTES = ["קורא את הטקסט בפוסט…","מזהה את הטענות המרכזיות…","מצליב מול מאגר ההפרכות…","מרכיב לכם תמונה מלאה…"];
+
+const QUIZ = [
+  { text:"הרופאה של הבת שלי אמרה שאין צורך למהר עם חיסון החצבת כי היא מקבלת נוגדנים מההנקה. עדיף לחכות שהיא תתחזק.", fake:true,
+    explanation:"נוגדני האם דרך ההנקה נותנים הגנה חלקית וזמנית בלבד, ודווקא דועכים בגיל שבו התינוק הכי חשוף. דחיית החיסון משאירה חלון מסוכן. זו טעות נפוצה שנשמעת הגיונית — אבל לא מבוססת.",
+    source:"הנחיות חיסון שגרתי" },
+  { text:"לפני שהיו חיסונים, תמותת התינוקות ממחלות כמו חצבת ושעלת הייתה גבוהה בהרבה. החיסונים הם אחת הסיבות המרכזיות לירידה הדרמטית.", fake:false,
+    explanation:"נכון ומבוסס. ירידת התחלואה והתמותה ממחלות אלה מתועדת היטב ומיוחסת במידה רבה לחיסונים (לצד שיפור בתברואה ובתזונה).",
+    source:"נתוני תחלואה היסטוריים" },
+  { text:"מצאו 'נגיף חי' בביוב אז זה אומר שהחיסון הוא זה שמפיץ את המחלה. הממשלה מסתירה את זה מאיתנו.", fake:true,
+    explanation:"ניטור שאריות נגיף בביוב הוא כלי מעקב בריאותי — הוא מראה למה חשוב להמשיך לחסן, לא שהחיסון מפיץ מחלה. שילוב של עובדה מדעית עם קפיצה לתאוריית קונספירציה הוא סימן פייק קלאסי.",
+    source:"מערכות ניטור בריאות הציבור" },
+  { text:"תופעות לוואי קלות כמו חום או כאב במקום הזריקה הן שכיחות אחרי חיסון, ולרוב חולפות תוך יום-יומיים.", fake:false,
+    explanation:"נכון ומבוסס. אלה תגובות צפויות ומתועדות של מערכת החיסון, והן חולפות מעצמן. דיווח שקוף על תופעות לוואי קלות הוא סימן למידע אמין.",
+    source:"עלוני מידע לצרכן" },
+  { text:"חברה שלי סיפרה שהילד שלה השתנה לגמרי אחרי החיסון. אלפי הורים מדווחים על אותו דבר — זה לא יכול להיות במקרה.", fake:true,
+    explanation:"עדויות אישיות מרגשות, אבל 'קרה אחרי' אינו 'קרה בגלל'. גיל החיסונים חופף להתפתחות טבעית, ומחקרים על מיליוני ילדים לא מצאו את הקשר הזה. זה סימן פייק מבוסס-רגש.",
+    source:"סקירות על מיליוני ילדים" },
+];
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { stage:"choose", postText:"", imgData:null, imgMime:null, imgPreview:null, dragOver:false, result:null, noteIdx:0, quizIdx:0, quizScore:0, quizAnswer:null };
+  }
+  componentDidMount(){
+    this._onPaste = (e)=>{
+      if(this.state.stage !== "idle") return;
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      for(const it of items){ if(it.type && it.type.indexOf("image") === 0){ const f = it.getAsFile(); if(f) this.handleFile(f); e.preventDefault(); return; } }
+    };
+    window.addEventListener("paste", this._onPaste);
+    // decorative shifty-eye follow disabled here (detective is self-animating)
+  }
+  componentWillUnmount(){ window.removeEventListener("paste", this._onPaste); clearInterval(this._noteTimer); }
+
+  handleFile(file){
+    if(!file || file.type.indexOf("image") !== 0) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const url = reader.result;
+      const b64 = String(url).split(",")[1] || "";
+      this.setState({ imgData:b64, imgMime:file.type, imgPreview:url });
+    };
+    reader.readAsDataURL(file);
+  }
+  pickFile(){ if(this._fileEl) this._fileEl.click(); }
+  onFileInput(e){ const f = e.target.files && e.target.files[0]; if(f) this.handleFile(f); }
+  onDrop(e){ e.preventDefault(); this.setState({ dragOver:false }); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if(f) this.handleFile(f); }
+  onDragOver(e){ e.preventDefault(); if(!this.state.dragOver) this.setState({ dragOver:true }); }
+  onDragLeave(e){ e.preventDefault(); this.setState({ dragOver:false }); }
+  onText(e){ this.setState({ postText:e.target.value }); }
+  clearImage(){ this.setState({ imgData:null, imgMime:null, imgPreview:null }); }
+  reset(){ clearInterval(this._noteTimer); this.setState({ stage:"idle", result:null, noteIdx:0 }); }
+
+  goAnalyze(){ this.setState({ stage:"idle" }); }
+  goQuiz(){ this.setState({ stage:"quiz", quizIdx:0, quizScore:0, quizAnswer:null }); }
+  backToChoose(){ clearInterval(this._noteTimer); this.setState({ stage:"choose", postText:"", imgData:null, imgMime:null, imgPreview:null, result:null }); }
+  quizGuess(fakeGuess){
+    if(this.state.quizAnswer) return;
+    const q = QUIZ[this.state.quizIdx];
+    const correct = (fakeGuess === q.fake);
+    this.setState((s)=>({ quizAnswer: fakeGuess ? "fake" : "legit", quizScore: s.quizScore + (correct ? 1 : 0) }));
+  }
+  quizNext(){ this.setState((s)=>({ quizIdx: s.quizIdx + 1, quizAnswer:null })); }
+  quizRestart(){ this.setState({ quizIdx:0, quizScore:0, quizAnswer:null }); }
+
+  loadDemo(){
+    this.startNotes();
+    this.setState({ stage:"analyzing" });
+    clearTimeout(this._demoT);
+    this._demoT = setTimeout(()=>{ clearInterval(this._noteTimer); this.setState({ stage:"result", result:DEMO }); }, 2200);
+  }
+  startNotes(){
+    clearInterval(this._noteTimer);
+    this._noteTimer = setInterval(()=> this.setState((s)=>({ noteIdx:(s.noteIdx+1) % NOTES.length })), 1100);
+  }
+
+  async analyze(){
+    const { postText, imgData, imgMime } = this.state;
+    if(!postText.trim() && !imgData) return;
+    this.startNotes();
+    this.setState({ stage:"analyzing" });
+
+    const sys = "אתה עוזר עובדתי של 'זריקדמיה', פלטפורמה עברית מבוססת-מדע שעוזרת להורים לזהות מידע כוזב על חיסונים. הטון: אמפתי, בגובה העיניים, בלי שיפוט ובלי הרצאות. עקרונות: (1) התבסס רק על הקונצנזוס המדעי ומחקרים מבוססים. (2) אם אינך בטוח לגבי טענה — סמן אותה כ'חסר הקשר' והסבר שכדאי לבדוק מול מלווה, אל תמציא. (3) לעולם אל תמציא מקורות ספציפיים או מספרים מדויקים; תאר את סוג הראיה בכלליות (למשל 'סקירות על מיליוני ילדים'). (4) החזר אך ורק JSON תקין, בלי טקסט נוסף.";
+
+    const schema = 'החזר JSON במבנה: {"overall":"מבוסס|מעורב|מטעה|שקר","overallLabel":"תיאור קצר בעברית (2-4 מילים)","confidence":מספר 0-100,"summary":"פסקה קצרה בעברית שמסבירה את התמונה הכללית","claims":[{"text":"הטענה כפי שהופיעה בפוסט","status":"מבוסס|חסר הקשר|מטעה|שקר","explanation":"הסבר קצר ואמפתי בעברית","source":"תיאור כללי של סוג הראיה בעברית"}]}';
+
+    const userText = "נתח את הפוסט הבא על חיסונים וסמן כל טענה. " + schema + (postText.trim() ? ("\n\nתוכן הפוסט:\n" + postText.trim()) : "\n\n(התוכן נמצא בצילום המסך המצורף)");
+
+    try {
+      let content;
+      if(imgData){
+        content = [ { type:"text", text:userText }, { type:"image", source:{ type:"base64", media_type:imgMime || "image/png", data:imgData } } ];
+      } else {
+        content = userText;
+      }
+      const raw = await window.claude.complete({ system:sys, max_tokens:1500, messages:[{ role:"user", content }] });
+      const parsed = this.parseResult(raw);
+      clearInterval(this._noteTimer);
+      if(parsed && parsed.claims && parsed.claims.length){ this.setState({ stage:"result", result:parsed }); }
+      else { this.setState({ stage:"error" }); }
+    } catch(err){
+      clearInterval(this._noteTimer);
+      this.setState({ stage:"error" });
+    }
+  }
+  parseResult(raw){
+    if(!raw) return null;
+    let s = String(raw).trim();
+    const a = s.indexOf("{"), b = s.lastIndexOf("}");
+    if(a >= 0 && b > a) s = s.slice(a, b+1);
+    try { const o = JSON.parse(s); if(!o.overallLabel && o.overall) o.overallLabel = o.overall; if(typeof o.confidence !== "number") o.confidence = 80; return o; }
+    catch(e){ return null; }
+  }
+
+  dropStyleObj(){
+    const on = this.state.dragOver;
+    return { cursor:"pointer", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center",
+      textAlign:"center", padding:"32px 20px", borderRadius:"18px",
+      border: on ? "2px dashed var(--color-primary)" : "2px dashed rgba(21,35,92,0.20)",
+      background: on ? "var(--color-primary-pale)" : "var(--color-canvas-soft)" };
+  }
+  analyzeBtnStyleObj(disabled){
+    return { display:"inline-flex", alignItems:"center", gap:"8px", border:"none",
+      cursor: disabled ? "not-allowed" : "pointer", borderRadius:"9999px", padding:"12px 24px",
+      fontFamily:"var(--font-sans)", fontSize:"15.5px", fontWeight:700,
+      background: disabled ? "#cfe0e8" : "var(--color-primary)",
+      color: disabled ? "#8aa0ab" : "var(--color-on-primary)" };
+  }
+
+  renderVals(){
+    const { stage, postText, imgData, imgPreview, result } = this.state;
+    const hasContent = !!(postText.trim() || imgData);
+    const v = result ? (VERDICT[result.overall] || VERDICT["מעורב"]) : VERDICT["מעורב"];
+
+    const claims = (result && result.claims ? result.claims : []).map((c)=>{
+      const sc = STATUS_COLOR[c.status] || STATUS_COLOR["חסר הקשר"];
+      return { ...c, color:sc.color, hasSource: !!(c.source && String(c.source).trim()),
+        chipStyle:{ display:"inline-flex", alignItems:"center", flex:"0 0 auto", fontSize:"12.5px", fontWeight:700,
+          borderRadius:"9999px", padding:"4px 11px", background:sc.bg, color:sc.text } };
+    });
+
+    const q = QUIZ[this.state.quizIdx] || QUIZ[0];
+    const answered = !!this.state.quizAnswer;
+    const guessedFake = this.state.quizAnswer === "fake";
+    const wasCorrect = answered && (guessedFake === q.fake);
+    const isLast = this.state.quizIdx >= QUIZ.length - 1;
+    const fbColor = wasCorrect ? "#0b5a55" : "#a72027";
+    const fbIcon = wasCorrect
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b5a55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a72027" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+    const verdictWord = q.fake ? "פייק" : "אמין";
+    const score = this.state.quizScore;
+    const quizVerdictLine = score >= QUIZ.length - 1 ? "עין חדה! אתם מזהים פייק מצוין." : (score >= QUIZ.length/2 ? "לא רע בכלל — העין שלכם מתחדדת." : "פייק לא תמיד קל לזהות — עכשיו יש לכם כלים.");
+
+    return {
+      isChoose: stage === "choose", isQuiz: stage === "quiz",
+      goAnalyze:()=>this.goAnalyze(), goQuiz:()=>this.goQuiz(), backToChoose:()=>this.backToChoose(),
+      quizPost:q, quizNum: this.state.quizIdx + 1, quizTotal: QUIZ.length, quizScore: score,
+      quizUnanswered: !answered, quizAnswered: answered,
+      guessLegit:()=>this.quizGuess(false), guessFake:()=>this.quizGuess(true),
+      quizNext:()=>this.quizNext(), quizRestart:()=>this.quizRestart(),
+      quizHasNext: answered && !isLast, quizDone: answered && isLast,
+      quizFeedbackColor: fbColor,
+      quizFeedbackTitle: (wasCorrect ? "צדקתם! " : "לא בדיוק — ") + "הפוסט " + verdictWord,
+      quizFeedbackIconEl: React.createElement("span", { style:{ display:"inline-flex" }, dangerouslySetInnerHTML:{ __html:fbIcon } }),
+      quizFeedbackStyle:{ background: wasCorrect ? "var(--color-primary-pale)" : "#fbeced", borderRadius:"16px", padding:"18px 20px" },
+      quizVerdictLine,
+      isIdle: stage === "idle", isAnalyzing: stage === "analyzing", isResult: stage === "result", isError: stage === "error",
+      postText, hasImage: !!imgData,
+      imgPreviewEl: imgPreview ? React.createElement("img", { src:imgPreview, alt:"תצוגה מקדימה", style:{ width:"52px", height:"52px", objectFit:"cover", borderRadius:"10px" } }) : null,
+      onText:(e)=>this.onText(e), onFileInput:(e)=>this.onFileInput(e),
+      onDrop:(e)=>this.onDrop(e), onDragOver:(e)=>this.onDragOver(e), onDragLeave:(e)=>this.onDragLeave(e),
+      pickFile:()=>this.pickFile(), clearImage:()=>this.clearImage(),
+      fileRef:(el)=>{ this._fileEl = el; },
+      dropStyle:this.dropStyleObj(),
+      analyze:()=>this.analyze(), analyzeDisabled: !hasContent, analyzeBtnStyle:this.analyzeBtnStyleObj(!hasContent),
+      loadDemo:()=>this.loadDemo(), reset:()=>this.reset(),
+      analyzingNote: NOTES[this.state.noteIdx],
+      result,
+      verdictAccent: v.accent,
+      verdictIconEl: React.createElement("span", { style:{ display:"inline-flex" }, dangerouslySetInnerHTML:{ __html:v.icon } }),
+      verdictCardStyle:{ background:"var(--color-ink)", borderRadius:"24px", padding:"clamp(22px,3vw,30px)" },
+      verdictIconWrap:{ flex:"0 0 auto", width:"52px", height:"52px", borderRadius:"15px",
+        background:"rgba(255,255,255,0.08)", border:"1px solid rgba(255,255,255,0.14)",
+        display:"flex", alignItems:"center", justifyContent:"center" },
+      claims,
+    };
+  }
+}
+</script>
+</body>
+</html>

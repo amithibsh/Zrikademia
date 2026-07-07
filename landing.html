@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>זריקדמיה — מדע חיסונים בגובה העיניים</title>
+<link rel="stylesheet" href="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/styles.css">
+<link rel="stylesheet" href="theme.css">
+<meta name="ext-resource-dependency" content="zriki-trim.png" data-resource-id="zriki" />
+<meta name="ext-resource-dependency" content="assets/logo-zriki-navy.svg" data-resource-id="logoNavy" />
+<meta name="ext-resource-dependency" content="assets/logo-zriki-transparent.svg" data-resource-id="logoLight" />
+<meta name="ext-resource-dependency" content="assets/find-mentor.svg" data-resource-id="findMentor" />
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 1024px) { .nav-links { display: none !important; } }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#eaf1f6">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#15235c"/>
+    <circle cx="600" cy="360" r="150" fill="#2bc4ba"/>
+    <text x="600" y="600" font-family="Rubik, sans-serif" font-weight="900" font-size="120" fill="#ffffff" text-anchor="middle">ז</text>
+  </svg>
+</template>
+<div id="root"></div>
+
+<script src="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/_ds_bundle.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="Zriki.jsx"></script>
+<script type="text/babel" src="SectionsTop.jsx"></script>
+<script type="text/babel" src="MentorMatcher.jsx"></script>
+<script type="text/babel" src="SectionsBottom.jsx"></script>
+<script type="text/babel">
+  function App() {
+    const [mode, setMode] = React.useState("parent");
+
+    React.useEffect(() => {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      const t = setTimeout(() => {
+        document.querySelectorAll(".reveal:not(.in)").forEach((el) => io.observe(el));
+      }, 30);
+      return () => { clearTimeout(t); io.disconnect(); };
+    }, [mode]);
+
+    return (
+      <>
+        <window.NavBar mode={mode} setMode={setMode} />
+        <window.Hero mode={mode} />
+        <window.CentralWidget mode={mode} />
+        <window.GoalBanner />
+        <window.HowItWorks mode={mode} />
+        <window.Stories />
+        <window.VolunteerCharter />
+        <window.FAQ />
+        <window.ZFooter />
+      </>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+  // React renders async and images/fonts load late, so a landing.html#how
+  // deep-link from another page would otherwise land off-target. Poll for the
+  // element and keep re-aligning for a short window as the layout settles.
+  (function () {
+    if (!location.hash) return;
+    var id = location.hash, found = 0, tries = 0;
+    var iv = setInterval(function () {
+      var el = document.querySelector(id);
+      if (el) {
+        var y = el.getBoundingClientRect().top + window.pageYOffset - 64;
+        window.scrollTo(0, y);
+        found++;
+      }
+      // stop once we've re-aligned several times after first find, or give up
+      if (found > 12 || ++tries > 50) clearInterval(iv);
+    }, 90);
+  })();
+</script>
+</body>
+</html>

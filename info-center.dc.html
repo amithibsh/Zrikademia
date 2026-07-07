@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#15235c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#15235c"/>
+    <circle cx="600" cy="360" r="150" fill="#2bc4ba"/>
+    <text x="600" y="600" font-family="Rubik, sans-serif" font-weight="900" font-size="120" fill="#ffffff" text-anchor="middle">ז</text>
+  </svg>
+</template>
+
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/styles.css">
+<script src="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/_ds_bundle.js"></script>
+<script src="site-footer.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--color-canvas-soft);font-family:var(--font-sans,"Heebo",sans-serif);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .ic-lib svg circle, .ic-lib svg path{transition:transform .12s ease-out;}
+  .ic-card{transition:transform .16s ease, box-shadow .16s ease;}
+  .ic-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,35,92,0.12);}
+  .ic-tile{transition:transform .15s ease, box-shadow .15s ease;}
+  .ic-tile:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(15,35,92,0.13);}
+  @media (prefers-reduced-motion: reduce){ .ic-lib svg circle,.ic-lib svg path{transition:none;} .ic-card,.ic-tile{transition:none;} }
+  @media (max-width: 760px){
+    .ic-hero{ padding:40px 18px 44px !important; }
+    .ic-band{ padding-left:18px !important; padding-right:18px !important; }
+    .ic-cards{ grid-template-columns:1fr !important; }
+    .ic-tiles{ grid-template-columns:repeat(3,1fr) !important; }
+  }
+  @media (max-width: 420px){
+    .ic-tiles{ grid-template-columns:repeat(2,1fr) !important; }
+  }
+  @keyframes icFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  @keyframes icShifty{0%,18%{transform:translateX(-2.4px);}50%,68%{transform:translateX(2.4px);}82%,100%{transform:translateX(-2.4px);}}
+  .ic-float-a{animation:icFloat 4.5s ease-in-out infinite;}
+  .ic-float-b{animation:icFloat 4.5s ease-in-out infinite .8s;}
+  .ic-float-c{animation:icFloat 4.5s ease-in-out infinite 1.6s;}
+  .ic-shifty{animation:icShifty 3.2s ease-in-out infinite;}
+  .ic-bigcard{transition:transform .18s ease, box-shadow .18s ease;}
+  .ic-bigcard:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(15,35,92,0.14);}
+  @media (prefers-reduced-motion: reduce){ .ic-float-a,.ic-float-b,.ic-float-c,.ic-shifty,.ic-bigcard{animation:none;transition:none;} }
+  @media (max-width: 600px){
+    .ic-foot-row{ flex-direction:column !important; text-align:center; }
+  }
+</style>
+</helmet>
+
+<div dir="rtl" class="ic-lib" style="min-height:100%;background:var(--color-canvas-soft);color:var(--color-ink);font-family:var(--font-sans);">
+
+  <!-- terms gate -->
+  <sc-if value="{{ showGate }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:100;background:rgba(11,17,40,0.55);display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div style="background:var(--color-canvas);border-radius:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:clamp(24px,4vw,32px);box-shadow:0 30px 70px rgba(11,17,40,0.4);">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px;">
+          <span style="flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:var(--color-primary-pale);display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+          </span>
+          <h2 style="font-family:var(--font-display);font-weight:900;font-size:clamp(22px,3.2vw,26px);line-height:1.1;margin:0;color:var(--color-ink);">רגע לפני שנכנסים</h2>
+        </div>
+        <p style="margin:0 0 14px;font-size:16px;line-height:1.7;color:var(--color-body);">המידע והליווי בזריקדמיה הם חינוכיים וכלליים בלבד. הם <strong style="color:var(--color-ink);">אינם ייעוץ רפואי אישי</strong> ואינם מחליפים התייעצות עם רופא/ה שמכיר/ה את הילד/ה שלכם. ההחלטה תמיד שלכם.</p>
+        <div style="background:var(--color-canvas-soft);border-radius:14px;padding:14px 16px;margin-bottom:18px;">
+          <div style="display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.6;color:var(--color-ink-deep);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:2px;"><path d="M20 6 9 17l-5-5"></path></svg>
+            <span>עצמאיים לגמרי — ללא מימון ממשלתי או מחברות התרופות.</span>
+          </div>
+        </div>
+        <label onClick="{{ toggleGate }}" style="display:flex;align-items:flex-start;gap:11px;cursor:pointer;margin-bottom:18px;">
+          <span style="{{ gateBoxStyle }}">
+            <sc-if value="{{ gateChecked }}" hint-placeholder-val="{{ false }}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            </sc-if>
+          </span>
+          <span style="font-size:15px;line-height:1.55;color:var(--color-ink);">קראתי ואני מסכים/ה ל<a href="terms.dc.html" onClick="{{ stopProp }}" style="font-weight:700;color:var(--color-ink-deep);">תנאי השימוש</a>, ומבין/ה שהמידע אינו תחליף לייעוץ רפואי אישי.</span>
+        </label>
+        <button onClick="{{ acceptGate }}" style="{{ gateBtnStyle }}">
+          כניסה למרכז המידע
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+        </button>
+        <a href="landing.html" style="display:block;text-align:center;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--color-mute);text-decoration:none;">לא עכשיו — חזרה לעמוד הבית</a>
+      </div>
+    </div>
+  </sc-if>
+
+
+  <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--color-ink);padding:13px 26px;border-bottom:1px solid rgba(255,255,255,0.10);">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <a href="landing.html" style="display:flex;text-decoration:none;"><img src="assets/logo-zriki-navy.svg" alt="זריקדמיה — לעמוד הבית" style="height:34px;width:auto;display:block;"></a>
+      <span style="font-size:13px;font-weight:600;color:rgba(234,241,246,0.6);">מרכז המידע להורים</span>
+    </div>
+    <a href="find-mentor.dc.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:9px 18px;font-size:14px;font-weight:700;">
+      מצאו מלווה
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+    </a>
+  </header>
+
+  <!-- hero -->
+  <section class="ic-hero" style="background:var(--color-ink);padding:54px 26px 60px;position:relative;overflow:hidden;">
+    <div style="max-width:1100px;margin:0 auto;text-align:center;">
+      <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-primary);background:rgba(43,196,186,0.14);border:1px solid rgba(43,196,186,0.28);padding:6px 14px;border-radius:9999px;margin-bottom:18px;">מידע מבוסס · בגובה העיניים · לכל שאלה תשובה</span>
+      <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(34px,5.5vw,58px);line-height:1.04;letter-spacing:-1.5px;margin:0;color:#fff;">מרכז המידע להורים</h1>
+      <p style="font-size:clamp(17px,2.2vw,20px);line-height:1.6;color:rgba(234,241,246,0.82);margin:16px auto 0;max-width:620px;">כל מה שרציתם לדעת על מחלות וחיסונים, במקום אחד — בלשון פשוטה, עם המקורות גלויים. בחרו מאיפה להתחיל.</p>
+    </div>
+  </section>
+
+  <!-- nav directory -->
+  <section class="ic-band" style="padding:42px 26px 18px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="margin-bottom:22px;">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-ink-deep);">לאן תרצו להמשיך?</span>
+        <h2 style="font-family:var(--font-display);font-weight:900;font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-0.8px;margin:6px 0 0;">מרכז המידע פתוח עבורכם תמיד, ובחינם.</h2>
+      </div>
+      <div class="ic-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+        <a href="Pathogen Library.dc.html" class="ic-bigcard" style="text-decoration:none;display:flex;flex-direction:column;background:var(--color-canvas);border-radius:28px;border:1px solid rgba(21,35,92,0.06);overflow:hidden;">
+          <div style="position:relative;height:180px;background:var(--color-primary-pale);display:flex;align-items:center;justify-content:center;gap:2px;overflow:hidden;">
+            <span class="ic-float-a" style="display:block;"><x-import component-from-global-scope="WiseDesignSystem_03c07a.Pathogen" dc-props="{{ libA }}" hint-size="86px,86px" style="display:block;width:86px;height:86px;"></x-import></span>
+            <span class="ic-float-b" style="display:block;margin-bottom:22px;"><x-import component-from-global-scope="WiseDesignSystem_03c07a.Pathogen" dc-props="{{ libB }}" hint-size="104px,104px" style="display:block;width:104px;height:104px;"></x-import></span>
+            <span class="ic-float-c" style="display:block;"><x-import component-from-global-scope="WiseDesignSystem_03c07a.Pathogen" dc-props="{{ libC }}" hint-size="86px,86px" style="display:block;width:86px;height:86px;"></x-import></span>
+          </div>
+          <div style="padding:26px;display:flex;flex-direction:column;flex:1;">
+            <span style="font-size:12.5px;font-weight:700;letter-spacing:0.4px;color:var(--color-ink-deep);">16 מחלות · 11 חיסונים</span>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(24px,2.6vw,28px);line-height:1.1;color:var(--color-ink);margin-top:6px;">ספריית המחלות והחיסונים</div>
+            <p style="margin:10px 0 0;font-size:15.5px;line-height:1.65;color:var(--color-body);flex:1;">נסו את הספרייה האינטראקטיבית שלנו — למדו על המחלות השונות, איך הן מתפשטת, ומה החיסון באמת מונע ועד כמה הוא יעיל. מצורפת תכנית החיסונים לפי גיל.</p>
+            <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:12px 22px;font-size:15px;font-weight:700;">
+              כניסה לספרייה
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="fake-detector.dc.html" class="ic-bigcard" style="text-decoration:none;display:flex;flex-direction:column;background:var(--color-canvas);border-radius:28px;border:1px solid rgba(21,35,92,0.06);overflow:hidden;">
+          <div style="position:relative;height:180px;background:var(--color-ink);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <svg width="120" height="120" viewBox="0 0 60 60">
+              <circle cx="30" cy="34" r="18" fill="#c3b1ef"></circle>
+              <ellipse cx="23" cy="34" rx="8.5" ry="9.5" fill="#fff"></ellipse>
+              <ellipse cx="38" cy="33" rx="7" ry="8" fill="#fff"></ellipse>
+              <g class="ic-shifty">
+                <circle cx="23" cy="34" r="4.2" fill="#15235c"></circle>
+                <circle cx="38" cy="34" r="3.3" fill="#15235c"></circle>
+              </g>
+              <path d="M15.5 25 Q23 21 30 25" fill="none" stroke="#0c1840" stroke-width="2.4" stroke-linecap="round"></path>
+              <path d="M32 26 Q38 23 44 26" fill="none" stroke="#0c1840" stroke-width="2.4" stroke-linecap="round"></path>
+              <line x1="14" y1="43" x2="7" y2="50" stroke="#ffd166" stroke-width="3.8" stroke-linecap="round"></line>
+              <circle cx="23" cy="34" r="10" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="3"></circle>
+            </svg>
+          </div>
+          <div style="padding:26px;display:flex;flex-direction:column;flex:1;">
+            <span style="font-size:12.5px;font-weight:700;letter-spacing:0.4px;color:var(--color-ink-deep);">נתחו פוסט · או התאמנו</span>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(24px,2.6vw,28px);line-height:1.1;color:var(--color-ink);margin-top:6px;">מרכז הפייק</div>
+            <p style="margin:10px 0 0;font-size:15.5px;line-height:1.65;color:var(--color-body);flex:1;">נתקלתם בפוסט מפחיד? נתחו אותו וגלו מה מבוסס ומה פשוט פייק — או אתגרו את עצמכם עם פוסטים אמיתיים שנשלחו אלינו.</p>
+            <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:12px 22px;font-size:15px;font-weight:700;">
+              כניסה למרכז הפייק
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+            </span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- mentor banner (compact) -->
+      <a href="find-mentor.dc.html" style="text-decoration:none;margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--color-ink);border-radius:22px;padding:22px 26px;">
+        <span style="flex:0 0 auto;width:50px;height:50px;border-radius:15px;background:rgba(43,196,186,0.16);border:1px solid rgba(43,196,186,0.3);display:flex;align-items:center;justify-content:center;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </span>
+        <span style="flex:1 1 260px;min-width:0;">
+          <span style="display:block;font-family:var(--font-display);font-weight:700;font-size:19px;color:#fff;">המידע לא הספיק? דברו עם מלווה</span>
+          <span style="display:block;font-size:14.5px;line-height:1.5;color:rgba(234,241,246,0.75);margin-top:2px;">מלווה רפואי מתנדב יקשיב, יבין את החשש, ויענה לכם אישית — אין תשובה לא נכונה.</span>
+        </span>
+        <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:11px 20px;font-size:14.5px;font-weight:700;">
+          מצאו מלווה
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <site-footer></site-footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const PATHOGENS = [
+  ["measles","חצבת","MMRV"],["mumps","חזרת","MMRV"],["rubella","אדמת","MMRV"],["varicella","אבעבועות רוח","MMRV"],
+  ["polio","פוליו","IPV"],["rotavirus","רוטה-וירוס","Rotavirus"],["hepB","צהבת B","Hep B"],["hepA","צהבת A","Hep A"],
+  ["hpv","HPV","HPV"],["influenza","שפעת","שפעת"],["pertussis","שעלת","DTaP"],["diphtheria","דיפתריה","DTaP"],
+  ["tetanus","צפדת","DTaP"],["hib","Hib","Hib"],["pneumococcus","פנאומוקוק","PCV"],["meningococcus","מנינגוקוק","ACWY"],
+];
+const PCOLOR = { measles:"#e87fa3", mumps:"#9b6dd6", rubella:"#d8323a", varicella:"#7fb8e0", polio:"#0e9e95", rotavirus:"#8a5a3c", hepB:"#f2c200", hepA:"#e0a93f", hpv:"#b5468a", influenza:"#6a86d6", pertussis:"#5b7a99", diphtheria:"#8089a0", tetanus:"#b5651d", hib:"#e8843a", pneumococcus:"#a23a4a", meningococcus:"#9a1f3a" };
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    let accepted = false;
+    try { accepted = sessionStorage.getItem("zrikademia_terms_ok") === "1"; } catch(e){}
+    this.state = { accepted, checked:false };
+  }
+  gateBoxStyle(checked){
+    return { flex:"0 0 auto", width:"24px", height:"24px", borderRadius:"7px", marginTop:"1px",
+      display:"flex", alignItems:"center", justifyContent:"center", transition:"all .15s ease",
+      border: checked ? "1px solid var(--color-primary)" : "1.5px solid rgba(21,35,92,0.28)",
+      background: checked ? "var(--color-primary)" : "var(--color-canvas)" };
+  }
+  gateBtnStyle(enabled){
+    return { width:"100%", display:"inline-flex", alignItems:"center", justifyContent:"center", gap:"8px",
+      border:"none", borderRadius:"9999px", padding:"14px 22px", fontFamily:"var(--font-sans)",
+      fontSize:"15.5px", fontWeight:"700", cursor: enabled ? "pointer" : "not-allowed",
+      background: enabled ? "var(--color-primary)" : "var(--color-canvas-soft)",
+      color: enabled ? "var(--color-on-primary)" : "var(--color-mute)" };
+  }
+  componentDidMount(){
+    this._mx = window.innerWidth/2; this._my = window.innerHeight/2; this._raf = null;
+    this._onMove = (e)=>{ this._mx = e.clientX; this._my = e.clientY; if(!this._raf) this._raf = requestAnimationFrame(this._tick); };
+    this._tick = ()=>{
+      this._raf = null;
+      if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const root = document.querySelector(".ic-lib"); if(!root) return;
+      const M = 2.2;
+      const move = (el)=>{ const b = el.getBoundingClientRect(); const cx = b.left + b.width/2, cy = b.top + b.height/2;
+        const dx = this._mx - cx, dy = this._my - cy, d = Math.hypot(dx,dy) || 1;
+        el.style.transform = "translate(" + (dx/d*M).toFixed(2) + "px," + (dy/d*M).toFixed(2) + "px)"; };
+      root.querySelectorAll("svg").forEach((svg)=>{
+        svg.querySelectorAll("circle").forEach((c)=>{ const f=(c.getAttribute("fill")||"").toLowerCase(); const r=parseFloat(c.getAttribute("r")||"0"); if(f==="#15235c" && r>=2.2 && r<=5) move(c); });
+        svg.querySelectorAll("path").forEach((p)=>{ const s=(p.getAttribute("stroke")||"").toLowerCase(); const fill=(p.getAttribute("fill")||"").toLowerCase(); const sw=parseFloat(p.getAttribute("stroke-width")||"0"); if(s==="#15235c" && fill==="none" && sw>0 && sw<=2.2) move(p); });
+      });
+    };
+    window.addEventListener("mousemove", this._onMove);
+  }
+  componentWillUnmount(){ window.removeEventListener("mousemove", this._onMove); if(this._raf) cancelAnimationFrame(this._raf); }
+
+  cardStyle(){
+    return { textDecoration:"none", display:"flex", flexDirection:"column", background:"var(--color-canvas)",
+      borderRadius:"24px", padding:"24px", border:"1px solid rgba(21,35,92,0.06)" };
+  }
+  tileStyle(color){
+    return { textDecoration:"none", display:"flex", flexDirection:"column", alignItems:"center", gap:"7px",
+      background:"var(--color-canvas)", borderRadius:"18px", padding:"18px 10px 14px",
+      border:"1px solid rgba(21,35,92,0.07)", borderTop:"3px solid " + color };
+  }
+
+  renderVals(){
+    const { accepted, checked } = this.state;
+    return {
+      libA:{ name:"measles", size:86 }, libB:{ name:"polio", size:104 }, libC:{ name:"tetanus", size:86 },
+      pathogens: PATHOGENS.map(([name, he, vaccine])=>({ name, he, vaccine, href:"Pathogen Library.dc.html#" + name, svg:{ name, size:64 }, style:this.tileStyle(PCOLOR[name] || "#15235c") })),
+      showGate: !accepted,
+      gateChecked: checked,
+      gateBoxStyle: this.gateBoxStyle(checked),
+      gateBtnStyle: this.gateBtnStyle(checked),
+      toggleGate: ()=>this.setState((s)=>({ checked:!s.checked })),
+      stopProp: (e)=>{ if(e && e.stopPropagation) e.stopPropagation(); },
+      acceptGate: ()=>{ if(this.state.checked){ try{ sessionStorage.setItem("zrikademia_terms_ok","1"); }catch(e){} this.setState({ accepted:true }); } },
+    };
+  }
+}
+</script>
+</body>
+</html>

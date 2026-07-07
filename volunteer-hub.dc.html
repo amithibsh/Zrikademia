@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#15235c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#15235c"/>
+    <circle cx="600" cy="360" r="150" fill="#2bc4ba"/>
+    <text x="600" y="600" font-family="Rubik, sans-serif" font-weight="900" font-size="120" fill="#ffffff" text-anchor="middle">ז</text>
+  </svg>
+</template>
+
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/styles.css">
+<script src="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/_ds_bundle.js"></script>
+<script src="site-footer.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--color-canvas-soft);font-family:var(--font-sans,"Heebo",sans-serif);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .vh-input:focus,.vh-ta:focus{outline:none;border-color:var(--color-primary) !important;}
+  .vh-card{transition:transform .16s ease, box-shadow .16s ease;}
+  .vh-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,35,92,0.12);}
+  .vh-chip{transition:all .14s ease;}
+  .vh-acc{transition:background .14s ease;}
+  .vh-nav{min-width:0;max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-ms-overflow-style:none;}
+  .vh-nav::-webkit-scrollbar{display:none;}
+  .vh-nav > button{flex:0 0 auto;white-space:nowrap;}
+  .vh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media (max-width: 820px){
+    .vh-grid2{ grid-template-columns:1fr !important; }
+    .vh-quick{ grid-template-columns:1fr 1fr !important; }
+    .vh-nav{ order:3; flex:1 1 100%; }
+    .vh-stats{ grid-template-columns:repeat(4,1fr); gap:8px; }
+    .vh-stats > div{ padding:12px 10px !important; border-radius:15px !important; }
+    .vh-stat-val{ font-size:22px !important; }
+    .vh-stat-label{ font-size:12px !important; }
+    .vh-stat-sub{ display:none !important; }
+  }
+  @media (max-width: 520px){ .vh-quick{ grid-template-columns:1fr !important; } }
+</style>
+</helmet>
+
+<div dir="rtl" style="min-height:100%;background:var(--color-canvas-soft);color:var(--color-ink);font-family:var(--font-sans);">
+
+  <!-- ===================== LOGIN ===================== -->
+  <sc-if value="{{ showLogin }}" hint-placeholder-val="{{ true }}">
+    <div style="min-height:100vh;background:var(--color-ink);display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-80px;left:-60px;width:280px;height:280px;border-radius:9999px;background:rgba(43,196,186,0.10);"></div>
+      <div style="position:absolute;bottom:-100px;right:-50px;width:320px;height:320px;border-radius:9999px;background:rgba(43,196,186,0.07);"></div>
+
+      <div style="position:relative;width:100%;max-width:440px;">
+        <div style="text-align:center;margin-bottom:22px;">
+          <a href="landing.html" style="display:inline-flex;text-decoration:none;"><img src="assets/logo-zriki-navy.svg" alt="זריקדמיה" style="height:40px;width:auto;"></a>
+        </div>
+        <div style="background:var(--color-canvas);border-radius:24px;padding:clamp(24px,4vw,34px);box-shadow:0 30px 70px rgba(11,17,40,0.4);">
+          <span style="display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:0.5px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 13px;border-radius:9999px;">אזור מתנדבים · כניסה מאובטחת</span>
+          <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-1px;margin:14px 0 6px;color:var(--color-ink);">מרכז המתנדבים</h1>
+          <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:var(--color-body);">הכניסה למתנדבים שכבר התקבלו וקיבלו הרשאה לפתוח חשבון.</p>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <label style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:14px;font-weight:700;color:var(--color-ink);">שם משתמש</span>
+              <input class="vh-input" value="{{ user }}" onInput="{{ onUser }}" placeholder="שם המשתמש שקיבלתם" style="font-family:var(--font-sans);font-size:16px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:14px;font-weight:700;color:var(--color-ink);">סיסמה</span>
+              <input class="vh-input" type="password" value="{{ pass }}" onInput="{{ onPass }}" onKeyDown="{{ onKey }}" placeholder="הסיסמה שלכם" style="font-family:var(--font-sans);font-size:16px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            </label>
+
+            <sc-if value="{{ loginErr }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--color-negative-deep);background:rgba(208,50,56,0.08);border-radius:10px;padding:9px 12px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                {{ loginErr }}
+              </div>
+            </sc-if>
+
+            <button onClick="{{ doLogin }}" style="margin-top:2px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:9999px;padding:14px 22px;font-family:var(--font-sans);font-size:15.5px;font-weight:700;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);">
+              כניסה
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 5 12 10 7"/><line x1="15" y1="12" x2="5" y2="12"/></svg>
+            </button>
+          </div>
+
+          <sc-if value="{{ showDemo }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:18px;background:var(--color-canvas-soft);border-radius:14px;padding:13px 15px;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:0.4px;color:var(--color-mute);margin-bottom:6px;">להדגמה — פרטי כניסה</div>
+              <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--color-ink);">
+                <span>שם משתמש: <strong style="font-family:monospace;letter-spacing:0.5px;">mentor</strong></span>
+                <span>סיסמה: <strong style="font-family:monospace;letter-spacing:0.5px;">zriki2026</strong></span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <p style="text-align:center;margin:18px 0 0;font-size:13.5px;color:rgba(234,241,246,0.7);">עוד לא התנדבתם? <a href="volunteer-apply.dc.html" style="font-weight:700;color:var(--color-primary);text-decoration:none;">הצטרפו כמלווים</a></p>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== APP ===================== -->
+  <sc-if value="{{ showApp }}" hint-placeholder-val="{{ false }}">
+
+    <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--color-ink);padding:11px 22px;border-bottom:1px solid rgba(255,255,255,0.10);">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <a href="landing.html" style="display:flex;text-decoration:none;"><img src="assets/logo-zriki-navy.svg" alt="זריקדמיה" style="height:32px;width:auto;display:block;"></a>
+        <span style="font-size:13px;font-weight:600;color:rgba(234,241,246,0.6);">מרכז המתנדבים</span>
+      </div>
+
+      <nav class="vh-nav" style="display:flex;align-items:center;gap:4px;background:rgba(255,255,255,0.06);border-radius:9999px;padding:4px;">
+        <button onClick="{{ goHome }}" style="{{ tabHomeStyle }}">בית</button>
+        <button onClick="{{ goTraining }}" style="{{ tabTrainStyle }}">
+          <sc-if value="{{ trainingDone }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
+          הדרכה
+        </button>
+        <button onClick="{{ goTools }}" style="{{ tabToolsStyle }}">
+          מאגר כלים
+          <sc-if value="{{ toolsLocked }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></sc-if>
+        </button>
+        <button onClick="{{ goHall }}" style="{{ tabHallStyle }}">היכל התהילה</button>
+        <button onClick="{{ goJournal }}" style="{{ tabJournalStyle }}">היומן שלי</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="https://www.facebook.com/groups/" target="_blank" rel="noopener" title="פורום המתנדבים · קבוצת פייסבוק סגורה" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;background:rgba(43,196,186,0.14);border:1px solid rgba(43,196,186,0.32);border-radius:9999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--color-primary);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.5-3H14V4.5c0-.9.3-1.5 1.6-1.5H17V.3C16.7.3 15.7.2 14.6.2 12.3.2 10.8 1.6 10.8 4.2V6H8v3h2.8v9h3.2z"/></svg>
+          פורום
+        </a>
+        <div style="position:relative;">
+          <button onClick="{{ openProfile }}" title="הפרופיל שלי" style="{{ avatarStyle }}">
+            <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">מ</sc-if>
+            <span style="position:absolute;bottom:-1px;left:-1px;width:15px;height:15px;border-radius:9999px;background:var(--color-ink);display:flex;align-items:center;justify-content:center;border:1.5px solid var(--color-ink);">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L8 6H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+            </span>
+          </button>
+          <input ref="{{ photoInputRef }}" type="file" accept="image/*" onChange="{{ onPhotoFile }}" style="display:none;">
+          <sc-if value="{{ profileOpen }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ closeProfile }}" style="position:fixed;inset:0;z-index:60;"></div>
+            <div style="position:absolute;top:44px;right:0;z-index:61;width:270px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.1);border-radius:18px;box-shadow:0 18px 44px rgba(15,35,92,0.22);padding:18px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span style="{{ avatarStyleLg }}"><sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">מ</sc-if></span>
+                <div style="min-width:0;">
+                  <div style="font-family:var(--font-display);font-weight:900;font-size:16px;color:var(--color-ink);line-height:1.1;">מתנדב/ת</div>
+                  <div style="font-size:12.5px;color:var(--color-mute);">התמונה נשמרת במכשיר שלכם</div>
+                </div>
+              </div>
+              <button onClick="{{ pickPhoto }}" style="width:100%;margin-top:14px;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);border:none;border-radius:12px;padding:11px;font-family:var(--font-sans);font-size:14px;font-weight:700;">{{ photoBtnLabel }}</button>
+              <sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ removePhoto }}" style="width:100%;margin-top:8px;cursor:pointer;background:transparent;color:var(--color-negative-deep);border:1px solid rgba(208,50,56,0.3);border-radius:12px;padding:9px;font-family:var(--font-sans);font-size:13px;font-weight:700;">הסרת התמונה</button>
+              </sc-if>
+              <label onClick="{{ togglePhotoPublic }}" style="display:flex;align-items:flex-start;gap:9px;margin-top:14px;cursor:pointer;">
+                <span style="{{ publicBox }}"><sc-if value="{{ photoPublic }}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></sc-if></span>
+                <span style="font-size:12.5px;line-height:1.5;color:var(--color-ink);">להציג את התמונה שלי בהיכל התהילה ובנבחרת המלווים</span>
+              </label>
+            </div>
+          </sc-if>
+        </div>
+        <button onClick="{{ doLogout }}" title="יציאה" style="display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(255,255,255,0.18);border-radius:9999px;padding:7px 13px;font-size:13px;font-weight:600;color:rgba(234,241,246,0.82);cursor:pointer;">
+          יציאה
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"/><polyline points="8 17 3 12 8 7"/><line x1="3" y1="12" x2="15" y2="12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ---------- HOME ---------- -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <main style="max-width:1080px;margin:0 auto;padding:34px 22px 56px;">
+        <div style="margin-bottom:24px;">
+          <span style="font-size:13px;font-weight:700;letter-spacing:0.5px;color:var(--color-ink-deep);">ברוכים הבאים לצוות</span>
+          <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.4vw,42px);line-height:1.06;letter-spacing:-1.2px;margin:6px 0 0;">שלום, מתנדב/ת</h1>
+          <p style="font-size:clamp(15px,2vw,17px);line-height:1.6;color:var(--color-body);margin:10px 0 0;max-width:560px;">כאן מרכזים את כל מה שצריך כדי ללוות הורים ברוגע ובביטחון — הדרכה קצרה ומאגר כלים מוכן לעבודה.</p>
+        </div>
+
+        <!-- training status -->
+        <sc-if value="{{ trainingNotDone }}" hint-placeholder-val="{{ true }}">
+          <div style="background:var(--color-ink);border-radius:24px;padding:clamp(22px,3vw,30px);margin-bottom:20px;display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <div style="flex:1 1 320px;min-width:0;">
+              <span style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:0.4px;color:var(--color-accent-gold);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                הדרכת חובה · לפני שמתחילים
+              </span>
+              <h2 style="font-family:var(--font-display);font-weight:900;font-size:clamp(21px,2.8vw,27px);line-height:1.14;color:#fff;margin:8px 0 8px;">השלימו את ההדרכה כדי לפתוח את מאגר הכלים</h2>
+              <p style="margin:0 0 16px;font-size:14.5px;line-height:1.6;color:rgba(234,241,246,0.78);max-width:460px;">חמישה פרקים ומעלה, שאלון קצר וחתימה על אמנת המתנדב. לוקח כמה דקות, ופעם אחת בלבד.</p>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div style="flex:1 1 200px;min-width:160px;height:8px;border-radius:9999px;background:rgba(255,255,255,0.14);overflow:hidden;">
+                  <div style="height:100%;border-radius:9999px;background:var(--color-primary);width:{{ progressPct }}%;"></div>
+                </div>
+                <span style="font-size:13px;font-weight:700;color:rgba(234,241,246,0.82);">{{ progressLabel }}</span>
+              </div>
+            </div>
+            <button onClick="{{ goTraining }}" style="flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:var(--color-primary);color:var(--color-on-primary);border:none;border-radius:9999px;padding:14px 24px;font-family:var(--font-sans);font-size:15.5px;font-weight:700;cursor:pointer;">
+              {{ trainingCta }}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ trainingDone }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--color-primary-pale);border-radius:24px;padding:clamp(20px,3vw,26px);margin-bottom:20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:14px;flex:1 1 300px;">
+              <span style="flex:0 0 auto;width:48px;height:48px;border-radius:9999px;background:var(--color-primary);color:var(--color-on-primary);display:flex;align-items:center;justify-content:center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div>
+                <div style="font-family:var(--font-display);font-weight:900;font-size:20px;color:var(--color-ink);">ההדרכה הושלמה — אתם מוכנים לעבודה</div>
+                <div style="font-size:14px;color:var(--color-ink-deep);margin-top:2px;">מאגר הכלים פתוח. אפשר לחזור להדרכה לרענון בכל רגע.</div>
+              </div>
+            </div>
+            <button onClick="{{ goTools }}" style="flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:var(--color-primary);color:var(--color-on-primary);border:none;border-radius:9999px;padding:12px 22px;font-family:var(--font-sans);font-size:15px;font-weight:700;cursor:pointer;">
+              למאגר הכלים
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </button>
+          </div>
+        </sc-if>
+
+        <!-- personal impact -->
+        <div style="margin:26px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+          <h3 style="font-family:var(--font-display);font-weight:900;font-size:22px;letter-spacing:-0.4px;margin:0;">התרומה שלי</h3>
+          <span style="font-size:12.5px;color:var(--color-mute);">נתוני הדגמה</span>
+        </div>
+        <div class="vh-stats">
+          <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+            <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:20px;">
+              <div class="vh-stat-val" style="font-family:var(--font-display);font-weight:900;font-size:34px;line-height:1;color:var(--color-ink);">{{ st.value }}</div>
+              <div class="vh-stat-label" style="font-size:14px;font-weight:700;color:var(--color-ink-deep);margin-top:8px;">{{ st.label }}</div>
+              <div class="vh-stat-sub" style="font-size:12.5px;color:var(--color-mute);margin-top:2px;">{{ st.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:10px 2px 0;font-size:12.5px;line-height:1.5;color:var(--color-mute);display:flex;align-items:center;gap:6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+          המספרים מתעדכנים אוטומטית לפי מה שדיווחתם ב<a href="#" onClick="{{ goJournalLink }}" style="font-weight:700;color:var(--color-ink-deep);">היומן שלי</a>.
+        </p>
+        <div style="margin:26px 0 14px;">
+          <h3 style="font-family:var(--font-display);font-weight:900;font-size:22px;letter-spacing:-0.4px;margin:0;">קפיצה מהירה</h3>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;">
+          <button onClick="{{ openStudies }}" class="vh-card" style="text-align:right;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:10px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 18px 20px;">
+            <span style="width:42px;height:42px;border-radius:13px;background:var(--color-primary-pale);color:var(--color-ink-deep);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);line-height:1.15;">מחקרים לכל חיסון</span>
+            <span style="font-size:13px;line-height:1.45;color:var(--color-body);">מחקרי מפתח מוכנים לשיתוף</span>
+            <sc-if value="{{ toolsLocked }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:14px;left:14px;color:var(--color-mute);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></sc-if>
+          </button>
+          <button onClick="{{ openAnswers }}" class="vh-card" style="text-align:right;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:10px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 18px 20px;">
+            <span style="width:42px;height:42px;border-radius:13px;background:var(--color-primary-pale);color:var(--color-ink-deep);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);line-height:1.15;">תשובות מוכנות</span>
+            <span style="font-size:13px;line-height:1.45;color:var(--color-body);">להעתקה והדבקה מיידית</span>
+            <sc-if value="{{ toolsLocked }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:14px;left:14px;color:var(--color-mute);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></sc-if>
+          </button>
+          <button onClick="{{ openFaq }}" class="vh-card" style="text-align:right;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:10px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 18px 20px;">
+            <span style="width:42px;height:42px;border-radius:13px;background:var(--color-primary-pale);color:var(--color-ink-deep);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);line-height:1.15;">שאלות ותשובות נפוצות</span>
+            <span style="font-size:13px;line-height:1.45;color:var(--color-body);">חששים, שאלות אתיות ומצבי שיחה</span>
+            <sc-if value="{{ toolsLocked }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:14px;left:14px;color:var(--color-mute);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></sc-if>
+          </button>
+          <button onClick="{{ openSchedule }}" class="vh-card" style="text-align:right;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:10px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 18px 20px;">
+            <span style="width:42px;height:42px;border-radius:13px;background:var(--color-primary-pale);color:var(--color-ink-deep);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);line-height:1.15;">לוח חיסונים</span>
+            <span style="font-size:13px;line-height:1.45;color:var(--color-body);">התמצאות מהירה לפי גיל</span>
+            <sc-if value="{{ toolsLocked }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:14px;left:14px;color:var(--color-mute);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></sc-if>
+          </button>
+          <button onClick="{{ goJournal }}" class="vh-card" style="text-align:right;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:10px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 18px 20px;">
+            <span style="width:42px;height:42px;border-radius:13px;background:var(--color-primary-pale);color:var(--color-ink-deep);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6"/><path d="M9 11h4"/></svg></span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);line-height:1.15;">היומן שלי</span>
+            <span style="font-size:13px;line-height:1.45;color:var(--color-body);">שיחות, קטעים ומחקרים שמורים</span>
+          </button>
+        </div>
+
+        <!-- community: forum + announcements -->
+        <div class="vh-grid2" style="margin-top:28px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:stretch;">
+          <div style="background:var(--color-ink);border-radius:24px;padding:clamp(22px,3vw,28px);display:flex;flex-direction:column;">
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:0.4px;color:var(--color-primary);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.5-3H14V4.5c0-.9.3-1.5 1.6-1.5H17V.3C16.7.3 15.7.2 14.6.2 12.3.2 10.8 1.6 10.8 4.2V6H8v3h2.8v9h3.2z"/></svg>
+              פורום המתנדבים
+            </span>
+            <h3 style="font-family:var(--font-display);font-weight:900;font-size:clamp(20px,2.6vw,26px);line-height:1.14;color:#fff;margin:10px 0 8px;">קבוצת הפייסבוק הסגורה</h3>
+            <p style="margin:0 0 18px;font-size:14.5px;line-height:1.6;color:rgba(234,241,246,0.78);flex:1;">המקום לשאול, להתייעץ ולשתף מקרים מהשטח עם שאר המלווים. קבוצה סגורה — רק למתנדבים מאושרים.</p>
+            <a href="https://www.facebook.com/groups/" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:12px 22px;font-size:15px;font-weight:700;">
+              כניסה לקבוצה
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7H7v10"/><path d="M17 17 7 7"/></svg>
+            </a>
+          </div>
+
+          <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:24px;padding:clamp(20px,3vw,26px);display:flex;flex-direction:column;">
+            <h3 style="font-family:var(--font-display);font-weight:900;font-size:19px;letter-spacing:-0.3px;margin:0 0 14px;color:var(--color-ink);">עדכונים מהצוות</h3>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <sc-for list="{{ announcements }}" as="an" hint-placeholder-count="3">
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                  <span style="flex:0 0 auto;margin-top:5px;width:8px;height:8px;border-radius:9999px;background:var(--color-primary);"></span>
+                  <div>
+                    <div style="font-size:11.5px;font-weight:700;letter-spacing:0.3px;color:var(--color-mute);">{{ an.date }}</div>
+                    <div style="font-size:15px;font-weight:700;color:var(--color-ink);line-height:1.3;margin-top:1px;">{{ an.title }}</div>
+                    <div style="font-size:13.5px;line-height:1.5;color:var(--color-body);margin-top:2px;">{{ an.body }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </main>
+    </sc-if>
+
+    <!-- ---------- TRAINING ---------- -->
+    <sc-if value="{{ isTraining }}" hint-placeholder-val="{{ false }}">
+      <main style="max-width:840px;margin:0 auto;padding:34px 22px 60px;">
+        <div style="margin-bottom:22px;">
+          <span style="font-size:13px;font-weight:700;letter-spacing:0.5px;color:var(--color-ink-deep);">הדרכת חובה · פעם אחת</span>
+          <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(26px,4vw,38px);line-height:1.06;letter-spacing:-1px;margin:6px 0 12px;">ההדרכה שלנו</h1>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div style="flex:1 1 220px;min-width:160px;height:8px;border-radius:9999px;background:rgba(21,35,92,0.10);overflow:hidden;">
+              <div style="height:100%;border-radius:9999px;background:var(--color-primary);width:{{ progressPct }}%;"></div>
+            </div>
+            <span style="font-size:13px;font-weight:700;color:var(--color-body);">{{ progressLabel }}</span>
+          </div>
+        </div>
+
+        <!-- chapters -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <sc-for list="{{ chapters }}" as="c" hint-placeholder-count="5">
+            <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;overflow:hidden;">
+              <button onClick="{{ c.onToggle }}" class="vh-acc" style="width:100%;text-align:right;cursor:pointer;background:transparent;border:none;display:flex;align-items:center;gap:14px;padding:18px 20px;">
+                <span style="{{ c.numStyle }}">{{ c.num }}</span>
+                <span style="flex:1;min-width:0;">
+                  <span style="display:block;font-family:var(--font-display);font-weight:700;font-size:17.5px;color:var(--color-ink);line-height:1.15;">{{ c.title }}</span>
+                  <span style="display:block;font-size:13px;color:var(--color-mute);margin-top:2px;">{{ c.sub }}</span>
+                </span>
+                <span style="{{ c.caretStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+              <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:0 20px 20px;">
+                  <div style="border-top:1px solid rgba(21,35,92,0.08);padding-top:16px;display:flex;flex-direction:column;gap:11px;">
+                    <sc-for list="{{ c.body }}" as="p" hint-placeholder-count="3">
+                      <div style="display:flex;gap:10px;align-items:flex-start;">
+                        <span style="flex:0 0 auto;width:7px;height:7px;border-radius:9999px;background:var(--color-primary);margin-top:8px;"></span>
+                        <span style="font-size:15px;line-height:1.65;color:var(--color-ink-deep);">{{ p }}</span>
+                      </div>
+                    </sc-for>
+                    <button onClick="{{ c.onRead }}" style="{{ c.readBtnStyle }}">{{ c.readLabel }}</button>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- quiz -->
+        <div style="{{ quizWrapStyle }}">
+          <div style="display:flex;align-items:center;gap:11px;margin-bottom:6px;">
+            <span style="width:36px;height:36px;border-radius:11px;background:var(--color-primary-pale);color:var(--color-ink-deep);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></span>
+            <h2 style="font-family:var(--font-display);font-weight:900;font-size:22px;margin:0;color:var(--color-ink);">שאלון קצר</h2>
+          </div>
+          <p style="margin:0 0 18px;font-size:14px;color:var(--color-body);">ארבע שאלות. צריך את כולן נכון כדי להמשיך — אפשר לנסות שוב.</p>
+
+          <sc-if value="{{ quizAvailable }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <sc-for list="{{ quiz }}" as="q" hint-placeholder-count="4">
+                <div>
+                  <div style="font-size:15.5px;font-weight:700;color:var(--color-ink);margin-bottom:10px;line-height:1.4;">{{ q.num }}. {{ q.question }}</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <sc-for list="{{ q.options }}" as="o" hint-placeholder-count="3">
+                      <button onClick="{{ o.onClick }}" style="{{ o.style }}">
+                        <span style="{{ o.dotStyle }}"></span>
+                        <span style="flex:1;">{{ o.label }}</span>
+                        <sc-if value="{{ o.showMark }}" hint-placeholder-val="{{ false }}"><span style="{{ o.markStyle }}">{{ o.mark }}</span></sc-if>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ quizResult }}" hint-placeholder-val="{{ false }}">
+                <div style="{{ quizResultStyle }}">{{ quizResult }}</div>
+              </sc-if>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <sc-if value="{{ quizNotPassed }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ submitQuiz }}" style="{{ submitQuizStyle }}">בדיקת תשובות</button>
+                </sc-if>
+                <sc-if value="{{ showRetry }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ retryQuiz }}" style="cursor:pointer;border:1px solid rgba(21,35,92,0.16);background:var(--color-canvas);border-radius:9999px;padding:12px 22px;font-family:var(--font-sans);font-size:14.5px;font-weight:700;color:var(--color-ink);">איפוס ונסיון חדש</button>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ quizLockedMsg }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;gap:9px;font-size:14px;color:var(--color-mute);background:var(--color-canvas-soft);border-radius:12px;padding:14px 16px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              קראו את כל הפרקים כדי לפתוח את השאלון.
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- charter sign-off -->
+        <div style="{{ charterWrapStyle }}">
+          <span style="font-size:12.5px;font-weight:700;letter-spacing:0.4px;color:var(--color-primary);">הנוסח הרשמי · לקריאה וחתימה</span>
+          <h2 style="font-family:var(--font-display);font-weight:900;font-size:22px;margin:6px 0 4px;color:var(--color-primary);">אמנת המתנדב</h2>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--color-canvas-soft);opacity:0.82;">ארבעת עקרונות הליבה שמנחים כל שיחה. קראו אותם — ואז חתמו.</p>
+
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;max-height:360px;overflow-y:auto;">
+            <sc-for list="{{ charter }}" as="a" hint-placeholder-count="4">
+              <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(43,196,186,0.2);border-radius:14px;padding:14px 16px;">
+                <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;">
+                  <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--color-primary);color:var(--color-on-primary);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:14px;">{{ a.n }}</span>
+                  <span style="font-family:var(--font-display);font-weight:700;font-size:15.5px;color:var(--color-primary);">{{ a.title }}</span>
+                </div>
+                <div style="font-size:13.5px;line-height:1.6;color:var(--color-canvas-soft);opacity:0.85;">{{ a.body }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <p style="margin:-6px 0 18px;font-size:12.5px;line-height:1.55;color:var(--color-canvas-soft);opacity:0.6;">* נוסח מקוצר. <a href="charter.dc.html" style="color:var(--color-primary);font-weight:700;">לנוסח המלא והרשמי של אמנת המתנדב</a>.</p>
+
+          <sc-if value="{{ charterAvailable }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <label onClick="{{ toggleCharter }}" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+                <span style="{{ charterBox }}">
+                  <sc-if value="{{ charterChecked }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
+                </span>
+                <span style="font-size:14.5px;line-height:1.55;color:var(--color-canvas-soft);">אני מתחייב/ת לפעול לפי <a href="charter.dc.html" target="_blank" style="color:var(--color-primary);font-weight:700;">אמנת המתנדב</a> ולפי גבולות התפקיד — ליווי חינוכי, לא ייעוץ רפואי אישי.</span>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px;">
+                <span style="font-size:13.5px;font-weight:700;color:var(--color-canvas-soft);">חתימה — שם מלא</span>
+                <input class="vh-input" value="{{ charterName }}" onInput="{{ onCharterName }}" placeholder="שם ושם משפחה" style="font-family:var(--font-sans);font-size:16px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:12px 14px;">
+              </label>
+              <button onClick="{{ finishTraining }}" style="{{ finishStyle }}">
+                סיום ההדרכה ופתיחת הכלים
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ charterLockedMsg }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;gap:9px;font-size:14px;color:rgba(234,241,246,0.6);background:rgba(255,255,255,0.06);border-radius:12px;padding:14px 16px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              עברו את השאלון כדי להגיע לחתימה.
+            </div>
+          </sc-if>
+        </div>
+      </main>
+    </sc-if>
+
+    <!-- ---------- TOOLS ---------- -->
+    <sc-if value="{{ isTools }}" hint-placeholder-val="{{ false }}">
+
+      <sc-if value="{{ toolsLocked }}" hint-placeholder-val="{{ false }}">
+        <main style="max-width:640px;margin:0 auto;padding:60px 22px;text-align:center;">
+          <span style="width:66px;height:66px;border-radius:20px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.08);color:var(--color-mute);display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(24px,4vw,32px);line-height:1.1;letter-spacing:-0.8px;margin:0 0 10px;">מאגר הכלים נעול</h1>
+          <p style="margin:0 auto 22px;font-size:16px;line-height:1.65;color:var(--color-body);max-width:420px;">כדי להבטיח ליווי אחיד ומכבד, מאגר הכלים נפתח רק אחרי השלמת ההדרכה הקצרה.</p>
+          <button onClick="{{ goTraining }}" style="display:inline-flex;align-items:center;gap:8px;background:var(--color-primary);color:var(--color-on-primary);border:none;border-radius:9999px;padding:14px 26px;font-family:var(--font-sans);font-size:15.5px;font-weight:700;cursor:pointer;">
+            {{ trainingCta }}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </button>
+        </main>
+      </sc-if>
+
+      <sc-if value="{{ toolsOpen }}" hint-placeholder-val="{{ true }}">
+        <main style="max-width:1080px;margin:0 auto;padding:32px 22px 56px;">
+          <div style="margin-bottom:18px;">
+            <span style="font-size:13px;font-weight:700;letter-spacing:0.5px;color:var(--color-ink-deep);">מוכן לעבודה</span>
+            <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(26px,4vw,38px);line-height:1.06;letter-spacing:-1px;margin:6px 0 0;">מאגר הכלים</h1>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;">
+            <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.onClick }}" class="vh-chip" style="{{ c.style }}">{{ c.label }}</button>
+            </sc-for>
+          </div>
+
+          <!-- studies -->
+          <sc-if value="{{ catStudies }}" hint-placeholder-val="{{ true }}">
+            <div style="background:var(--color-primary-pale);border-radius:14px;padding:12px 16px;margin-bottom:18px;display:flex;gap:9px;align-items:flex-start;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span style="font-size:13.5px;line-height:1.55;color:var(--color-ink-deep);">התקצירים והמקורות מובאים להתמצאות מהירה. תמיד אמתו מול המקור הרשמי לפני שיתוף עם הורה.</span>
+            </div>
+            <input value="{{ searchStudies }}" onInput="{{ onSearchStudies }}" placeholder="חיפוש מחקר או חיסון…" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;margin-bottom:14px;">
+            <sc-if value="{{ studiesNoResults }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;color:var(--color-mute);padding:24px;font-size:14px;">לא נמצאו תוצאות לחיפוש.</div></sc-if>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ vaccines }}" as="v" hint-placeholder-count="5">
+                <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;overflow:hidden;">
+                  <button onClick="{{ v.onToggle }}" class="vh-acc" style="width:100%;text-align:right;cursor:pointer;background:transparent;border:none;display:flex;align-items:center;gap:14px;padding:16px 20px;">
+                    <span style="flex:0 0 auto;width:12px;height:12px;border-radius:9999px;background:{{ v.color }};"></span>
+                    <span style="flex:1;font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--color-ink);">{{ v.he }}</span>
+                    <span style="font-size:12.5px;color:var(--color-mute);">{{ v.count }} מחקרים</span>
+                    <span style="{{ v.caretStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+                  </button>
+                  <sc-if value="{{ v.open }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:0 20px 18px;display:flex;flex-direction:column;gap:12px;">
+                      <sc-for list="{{ v.studies }}" as="s" hint-placeholder-count="2">
+                        <div style="border-top:1px solid rgba(21,35,92,0.08);padding-top:14px;">
+                          <div style="font-size:15.5px;font-weight:700;color:var(--color-ink);line-height:1.35;">{{ s.title }}</div>
+                          <div style="font-size:13px;color:var(--color-ink-deep);margin:4px 0 6px;">{{ s.source }} · {{ s.year }}</div>
+                          <div style="font-size:14.5px;line-height:1.6;color:var(--color-body);">{{ s.sum }}</div>
+                          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                            <button onClick="{{ s.onCopy }}" style="{{ s.copyStyle }}">{{ s.copyLabel }}</button>
+                            <button onClick="{{ s.onSave }}" style="{{ s.saveStyle }}">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                              {{ s.saveLabel }}
+                            </button>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- ready answers -->
+          <sc-if value="{{ catAnswers }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--color-primary-pale);border-radius:14px;padding:12px 16px;margin-bottom:16px;display:flex;gap:9px;align-items:flex-start;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:1px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span style="font-size:13.5px;line-height:1.55;color:var(--color-ink-deep);">תשובות מוכנות להעתקה ולהדבקה, מחולקות לפי הקשר: חששות נפוצים, שאלות אתיות, ומצבי שיחה. התאימו את הניסוח לכל הורה.</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+              <sc-for list="{{ ansGroupChips }}" as="g" hint-placeholder-count="3">
+                <button onClick="{{ g.onClick }}" class="vh-chip" style="{{ g.style }}">{{ g.label }}</button>
+              </sc-for>
+            </div>
+            <input value="{{ searchAnswers }}" onInput="{{ onSearchAnswers }}" placeholder="חיפוש בתשובות המוכנות…" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <button onClick="{{ toggleAnsPropose }}" style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);border:none;border-radius:9999px;padding:10px 18px;font-family:var(--font-sans);font-size:14px;font-weight:700;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                הצעת תשובה חדשה
+              </button>
+              <span style="font-size:12.5px;color:var(--color-mute);">כל הצעה עוברת בקרה ועריכה של הצוות לפני פרסום.</span>
+            </div>
+            <sc-if value="{{ ansProposeOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="background:var(--color-canvas);border:1px solid rgba(43,196,186,0.4);border-radius:18px;padding:18px 20px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;gap:9px;align-items:flex-start;background:var(--color-primary-pale);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.55;color:var(--color-ink-deep);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:1px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  תשובות אלה מיועדות להעתקה והדבקה מול הורים, ולכן הן רגישות. ההצעה לא תתפרסם ישירות — היא תישלח לבדיקה ועריכה של הצוות, ותתווסף למאגר רק לאחר אישור.
+                </div>
+                <input value="{{ ap_concern }}" onInput="{{ onApConcern }}" placeholder="החשש / השאלה של ההורה" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas-soft);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;">
+                <textarea value="{{ ap_answer }}" onInput="{{ onApAnswer }}" placeholder="הצעת התשובה המוכנה" rows="4" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas-soft);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;resize:vertical;"></textarea>
+                <button onClick="{{ sendAnsPropose }}" style="align-self:flex-start;cursor:pointer;background:var(--color-ink);color:#fff;border:none;border-radius:9999px;padding:10px 20px;font-family:var(--font-sans);font-size:14px;font-weight:700;">שליחה לבדיקת הצוות</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ ansProposeSent }}" hint-placeholder-val="{{ false }}"><div style="background:rgba(31,138,91,0.1);border:1px solid rgba(31,138,91,0.3);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:13.5px;font-weight:700;color:var(--color-positive-deep);">ההצעה נשלחה לבדיקת הצוות ותתפרסם רק לאחר אישור. תודה!</div></sc-if>
+            <sc-if value="{{ ansNoResults }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;color:var(--color-mute);padding:24px;font-size:14px;">לא נמצאו תוצאות לחיפוש.</div></sc-if>
+            <div class="vh-grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <sc-for list="{{ answers }}" as="a" hint-placeholder-count="6">
+                <div style="display:flex;flex-direction:column;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:20px;">
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);line-height:1.25;">{{ a.title }}</div>
+                  <p style="margin:10px 0 14px;font-size:14.5px;line-height:1.65;color:var(--color-body);flex:1;">{{ a.body }}</p>
+                  <button onClick="{{ a.onCopy }}" style="{{ a.copyStyle }}">
+                    {{ a.copyLabel }}
+                    <sc-if value="{{ a.notCopied }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></sc-if>
+                  </button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- myths & fake -->
+          <sc-if value="{{ catMyths }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--color-ink);border-radius:20px;padding:20px 24px;margin-bottom:14px;">
+              <h3 style="font-family:var(--font-display);font-weight:900;font-size:19px;color:var(--color-primary);margin:0 0 6px;">טענות שהורים נתקלים בהן — ואיך מפרקים אותן</h3>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:rgba(234,241,246,0.78);">מחקרים מטעים, שמועות וקונספירציות נפוצות ברשת. כאן מה שמסביר להורה למה הן לא מחזיקות מים — בלי לתקוף אותו.</p>
+              <p style="margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--color-primary);">מאגר חי שמתעדכן על ידי המתנדבים — נתקלתם בפייק חדש שההורים מביאים? הוסיפו אותו כאן לכולם.</p>
+            </div>
+            <div style="display:flex;justify-content:flex-start;margin-bottom:12px;">
+              <button onClick="{{ toggleMythForm }}" style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);border:none;border-radius:9999px;padding:10px 18px;font-family:var(--font-sans);font-size:14px;font-weight:700;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                הוספת מיתוס / פייק חדש
+              </button>
+            </div>
+            <sc-if value="{{ mythFormOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="background:var(--color-canvas);border:1px solid rgba(43,196,186,0.4);border-radius:18px;padding:18px 20px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;">
+                <input value="{{ mf_claim }}" onInput="{{ onMfClaim }}" placeholder="הטענה / המיתוס כפי שההורה שמע אותו" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas-soft);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;">
+                <input value="{{ mf_type }}" onInput="{{ onMfType }}" placeholder="סוג (למשל: מחקר מזויף / שמועה / קונספירציה) — לא חובה" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas-soft);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;">
+                <textarea value="{{ mf_truth }}" onInput="{{ onMfTruth }}" placeholder="המציאות — איך מפרקים את הטענה, עם מקור אם יש" rows="3" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas-soft);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;resize:vertical;"></textarea>
+                <button onClick="{{ addMyth }}" style="align-self:flex-start;cursor:pointer;background:var(--color-ink);color:#fff;border:none;border-radius:9999px;padding:10px 20px;font-family:var(--font-sans);font-size:14px;font-weight:700;">הוספה למאגר</button>
+              </div>
+            </sc-if>
+            <input value="{{ searchMyths }}" onInput="{{ onSearchMyths }}" placeholder="חיפוש במיתוסים ופייק…" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;margin-bottom:14px;">
+            <sc-if value="{{ mythsNoResults }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;color:var(--color-mute);padding:24px;font-size:14px;">לא נמצאו תוצאות לחיפוש.</div></sc-if>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ myths }}" as="m" hint-placeholder-count="6">
+                <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:20px;">
+                  <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;">
+                    <span style="flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--color-negative-deep);background:rgba(208,50,56,0.08);border-radius:9999px;padding:4px 11px;">{{ m.type }}</span>
+                    <div style="flex:1;min-width:0;font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);line-height:1.3;">{{ m.claim }}</div>
+                  </div>
+                  <div style="margin-top:10px;padding-top:12px;border-top:1px solid rgba(21,35,92,0.08);font-size:14.5px;line-height:1.65;color:var(--color-body);"><strong style="color:var(--color-ink-deep);">המציאות: </strong>{{ m.truth }}</div>
+                  <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <sc-if value="{{ m.userAdded }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;color:var(--color-ink-deep);background:var(--color-primary-pale);border-radius:9999px;padding:3px 10px;">נוסף על ידי מתנדב</span></sc-if>
+                    <button onClick="{{ m.onReport }}" style="cursor:pointer;background:none;border:none;padding:0;font-family:var(--font-sans);font-size:12.5px;font-weight:700;color:var(--color-mute);text-decoration:underline;">אני לא מסכים / מצאתי כפילות / יש לי הערה</button>
+                  </div>
+                  <sc-if value="{{ m.reportOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+                      <textarea value="{{ mr_text }}" onInput="{{ onMrText }}" placeholder="מה תרצו לעדכן? ההערה תגיע לצוות העריכה." rows="2" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:14px;color:var(--color-ink);background:var(--color-canvas-soft);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:10px 12px;resize:vertical;"></textarea>
+                      <button onClick="{{ m.onSendReport }}" style="align-self:flex-start;cursor:pointer;background:var(--color-ink);color:#fff;border:none;border-radius:9999px;padding:8px 18px;font-family:var(--font-sans);font-size:13px;font-weight:700;">שליחה לצוות</button>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ m.reportSent }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;font-size:13px;font-weight:700;color:var(--color-positive-deep);">תודה — ההערה נשלחה לצוות העריכה ותיבחן.</div></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- development pipeline -->
+          <sc-if value="{{ catDevelopment }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ development }}" as="d" hint-placeholder-count="7">
+                <div style="display:flex;gap:14px;align-items:flex-start;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:16px;padding:16px 18px;">
+                  <span style="flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--color-primary-pale);color:var(--color-ink-deep);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:15px;">{{ d.step }}</span>
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <span style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);line-height:1.3;">{{ d.title }}</span>
+                      <span style="font-size:11.5px;font-weight:700;color:var(--color-ink-deep);background:var(--color-primary-pale);border-radius:9999px;padding:2px 9px;white-space:nowrap;">{{ d.dur }}</span>
+                    </div>
+                    <div style="font-size:14px;line-height:1.6;color:var(--color-body);margin-top:3px;">{{ d.body }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:14px;background:var(--color-primary-pale);border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.65;color:var(--color-ink-deep);">{{ devNote }}</div>
+            <div style="margin-top:10px;background:var(--color-primary-pale);border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.65;color:var(--color-ink-deep);">{{ fundNote }}</div>
+            <div style="margin-top:14px;background:var(--color-ink);border-radius:18px;padding:20px 22px;">
+              <div style="font-family:var(--font-display);font-weight:900;font-size:18px;color:var(--color-primary);margin-bottom:6px;">{{ covidTitle }}</div>
+              <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:rgba(234,241,246,0.82);">{{ covidBody }}</p>
+              <div class="vh-grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:14px 16px;">
+                  <div style="font-size:12.5px;font-weight:700;letter-spacing:0.3px;color:var(--color-primary);margin-bottom:8px;">מה קוצר</div>
+                  <sc-for list="{{ covidCut }}" as="c" hint-placeholder-count="3">
+                    <div style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.5;color:rgba(234,241,246,0.85);"><span style="color:var(--color-primary);">•</span><span>{{ c }}</span></div>
+                  </sc-for>
+                </div>
+                <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:14px 16px;">
+                  <div style="font-size:12.5px;font-weight:700;letter-spacing:0.3px;color:var(--color-primary);margin-bottom:8px;">מה לא קוצר</div>
+                  <sc-for list="{{ covidKept }}" as="k" hint-placeholder-count="4">
+                    <div style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.5;color:rgba(234,241,246,0.85);"><span style="color:var(--color-primary);">✓</span><span>{{ k }}</span></div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- vaccine types -->
+          <sc-if value="{{ catVtypes }}" hint-placeholder-val="{{ false }}">
+            <div class="vh-grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <sc-for list="{{ vtypes }}" as="vt" hint-placeholder-count="6">
+                <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:20px;">
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);">{{ vt.name }}</div>
+                  <div style="font-size:14px;line-height:1.6;color:var(--color-body);margin-top:8px;">{{ vt.how }}</div>
+                  <div style="font-size:12.5px;color:var(--color-ink-deep);margin-top:8px;"><strong>דוגמאות: </strong>{{ vt.ex }}</div>
+                  <div style="font-size:12.5px;color:var(--color-mute);margin-top:6px;">{{ vt.note }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- schedule -->
+          <sc-if value="{{ catSchedule }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--color-primary-pale);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:13.5px;line-height:1.55;color:var(--color-ink-deep);">לוח להתמצאות מהירה בלבד. הלוח המחייב הוא של משרד הבריאות ורופא/ת הילדים.</div>
+            <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;overflow:hidden;">
+              <sc-for list="{{ schedule }}" as="row" hint-placeholder-count="7">
+                <div style="{{ row.style }}">
+                  <span style="flex:0 0 130px;font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--color-ink);">{{ row.age }}</span>
+                  <span style="flex:1;font-size:14.5px;line-height:1.5;color:var(--color-body);">{{ row.vaccines }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- red line -->
+          <sc-if value="{{ catRedline }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--color-ink);border-radius:20px;padding:22px 24px;margin-bottom:14px;">
+              <h3 style="font-family:var(--font-display);font-weight:900;font-size:19px;color:var(--color-primary);margin:0 0 6px;">מתי עוצרים ומפנים לרופא/ה</h3>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:rgba(234,241,246,0.78);">אנחנו לא מאבחנים ולא ממליצים טיפול. אלה הסימנים לעצור ולהפנות בעדינות.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ redlines }}" as="r" hint-placeholder-count="5">
+                <div style="display:flex;gap:12px;align-items:flex-start;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:16px;padding:16px 18px;">
+                  <span style="flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(208,50,56,0.09);color:var(--color-negative-deep);display:flex;align-items:center;justify-content:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+                  <div>
+                    <div style="font-size:15px;font-weight:700;color:var(--color-ink);line-height:1.35;">{{ r.situation }}</div>
+                    <div style="font-size:14px;line-height:1.55;color:var(--color-body);margin-top:3px;">{{ r.action }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- glossary -->
+          <sc-if value="{{ catGlossary }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <button onClick="{{ toggleGlossPropose }}" style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);border:none;border-radius:9999px;padding:10px 18px;font-family:var(--font-sans);font-size:14px;font-weight:700;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                הצעת מונח חדש
+              </button>
+              <span style="font-size:12.5px;color:var(--color-mute);">ההצעה תיבדק ותתווסף למונחון לאחר אישור הצוות.</span>
+            </div>
+            <sc-if value="{{ glossProposeOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="background:var(--color-canvas);border:1px solid rgba(43,196,186,0.4);border-radius:18px;padding:18px 20px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;">
+                <input value="{{ gp_term }}" onInput="{{ onGpTerm }}" placeholder="המונח" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas-soft);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;">
+                <textarea value="{{ gp_def }}" onInput="{{ onGpDef }}" placeholder="הגדרה קצרה ובגובה העיניים" rows="3" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas-soft);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;resize:vertical;"></textarea>
+                <button onClick="{{ sendGlossPropose }}" style="align-self:flex-start;cursor:pointer;background:var(--color-ink);color:#fff;border:none;border-radius:9999px;padding:10px 20px;font-family:var(--font-sans);font-size:14px;font-weight:700;">שליחה לבדיקת הצוות</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ glossProposeSent }}" hint-placeholder-val="{{ false }}"><div style="background:rgba(31,138,91,0.1);border:1px solid rgba(31,138,91,0.3);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:13.5px;font-weight:700;color:var(--color-positive-deep);">המונח נשלח לבדיקת הצוות. תודה!</div></sc-if>
+            <div class="vh-grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <sc-for list="{{ glossary }}" as="g" hint-placeholder-count="8">
+                <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 20px;">
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);line-height:1.25;">{{ g.term }}</div>
+                  <div style="font-size:14px;line-height:1.6;color:var(--color-body);margin-top:6px;">{{ g.def }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </main>
+      </sc-if>
+    </sc-if>
+
+    <!-- ---------- HALL OF FAME ---------- -->
+    <sc-if value="{{ isHall }}" hint-placeholder-val="{{ false }}">
+      <main style="max-width:960px;margin:0 auto;padding:32px 22px 56px;">
+        <div style="text-align:center;margin-bottom:26px;">
+          <span style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:0.5px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 14px;border-radius:9999px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            כבוד למלווים
+          </span>
+          <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.4vw,44px);line-height:1.05;letter-spacing:-1.2px;margin:14px 0 8px;">היכל התהילה</h1>
+          <p style="font-size:clamp(15px,2vw,17px);line-height:1.6;color:var(--color-body);margin:0 auto;max-width:520px;">המלווים שלקחו הכי הרבה הורים תחת חסותם. כל שיחה כאן היא משפחה שקיבלה מענה אמיתי, בלי שיפוט.</p>
+        </div>
+
+        <!-- podium -->
+        <div style="display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;margin-bottom:22px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <span style="width:64px;height:64px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:26px;color:#fff;background:{{ podium.second.color }};">{{ podium.second.initial }}</span>
+            <div style="text-align:center;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px 20px 0 0;border-bottom:none;padding:16px 12px 20px;width:100%;">
+              <div style="font-family:var(--font-display);font-weight:900;font-size:22px;color:#c7ccd8;">2</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--color-ink);line-height:1.2;margin-top:6px;">{{ podium.second.name }}</div>
+              <div style="font-size:12px;color:var(--color-mute);margin-top:2px;">{{ podium.second.role }}</div>
+              <div style="font-family:var(--font-display);font-weight:900;font-size:26px;color:var(--color-ink-deep);margin-top:8px;">{{ podium.second.parents }}</div>
+              <div style="font-size:11.5px;color:var(--color-mute);">הורים</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--color-accent-gold)" stroke="none"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+            <span style="width:78px;height:78px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:32px;color:#fff;background:{{ podium.first.color }};box-shadow:0 0 0 4px rgba(255,209,102,0.4);">{{ podium.first.initial }}</span>
+            <div style="text-align:center;background:var(--color-canvas);border:1px solid rgba(255,209,102,0.5);border-radius:22px 22px 0 0;border-bottom:none;padding:18px 12px 26px;width:100%;">
+              <div style="font-family:var(--font-display);font-weight:900;font-size:26px;color:var(--color-accent-gold);">1</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);line-height:1.2;margin-top:6px;">{{ podium.first.name }}</div>
+              <div style="font-size:12.5px;color:var(--color-mute);margin-top:2px;">{{ podium.first.role }}</div>
+              <div style="font-family:var(--font-display);font-weight:900;font-size:32px;color:var(--color-ink-deep);margin-top:8px;">{{ podium.first.parents }}</div>
+              <div style="font-size:12px;color:var(--color-mute);">הורים</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <span style="width:60px;height:60px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:24px;color:#fff;background:{{ podium.third.color }};">{{ podium.third.initial }}</span>
+            <div style="text-align:center;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px 20px 0 0;border-bottom:none;padding:14px 12px 16px;width:100%;">
+              <div style="font-family:var(--font-display);font-weight:900;font-size:20px;color:#d98a4a;">3</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--color-ink);line-height:1.2;margin-top:6px;">{{ podium.third.name }}</div>
+              <div style="font-size:12px;color:var(--color-mute);margin-top:2px;">{{ podium.third.role }}</div>
+              <div style="font-family:var(--font-display);font-weight:900;font-size:24px;color:var(--color-ink-deep);margin-top:8px;">{{ podium.third.parents }}</div>
+              <div style="font-size:11.5px;color:var(--color-mute);">הורים</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- leaderboard -->
+        <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:22px;overflow:hidden;">
+          <div style="display:flex;align-items:center;gap:14px;padding:12px 18px;background:var(--color-canvas-soft);font-size:12px;font-weight:700;letter-spacing:0.4px;color:var(--color-mute);">
+            <span style="flex:0 0 30px;">#</span>
+            <span style="flex:1;">מלווה</span>
+            <span style="flex:0 0 70px;text-align:center;">החודש</span>
+            <span style="flex:0 0 70px;text-align:center;">סה״כ</span>
+          </div>
+          <sc-for list="{{ hall }}" as="m" hint-placeholder-count="8">
+            <div style="{{ m.rowStyle }}">
+              <span style="{{ m.rankStyle }}">{{ m.rank }}</span>
+              <span style="flex:1;display:flex;align-items:center;gap:12px;min-width:0;">
+                <span style="flex:0 0 auto;width:40px;height:40px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:16px;color:#fff;background:{{ m.color }};">{{ m.initial }}</span>
+                <span style="flex:1 1 auto;min-width:0;overflow:hidden;">
+                  <span style="display:block;font-family:var(--font-display);font-weight:700;font-size:15.5px;color:var(--color-ink);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ m.name }}</span>
+                  <span style="display:block;font-size:12.5px;color:var(--color-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ m.role }}</span>
+                </span>
+              </span>
+              <span style="flex:0 0 70px;text-align:center;font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--color-ink-deep);">+{{ m.month }}</span>
+              <span style="flex:0 0 70px;text-align:center;font-family:var(--font-display);font-weight:900;font-size:17px;color:var(--color-ink);">{{ m.parents }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <p style="text-align:center;font-size:13px;color:var(--color-mute);margin:18px auto 0;max-width:520px;line-height:1.6;">הדירוג נמדד לפי מספר ההורים שכל מלווה ליווה. המספרים כאן להדגמה בלבד. זה לא מרוץ — זו הוקרה לזמן ולאכפתיות שאתם נותנים.</p>
+      </main>
+    </sc-if>
+
+    <!-- ---------- JOURNAL ---------- -->
+    <sc-if value="{{ isJournal }}" hint-placeholder-val="{{ false }}">
+      <main style="max-width:860px;margin:0 auto;padding:32px 22px 56px;">
+        <div style="margin-bottom:18px;">
+          <span style="font-size:13px;font-weight:700;letter-spacing:0.5px;color:var(--color-ink-deep);">המרחב האישי שלי · נשמר במכשיר שלכם</span>
+          <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(26px,4vw,38px);line-height:1.06;letter-spacing:-1px;margin:6px 0 0;">היומן שלי</h1>
+          <p style="font-size:clamp(14px,2vw,16px);line-height:1.6;color:var(--color-body);margin:8px 0 0;max-width:560px;">תעדו שיחות, שמרו קטעים והודעות לשימוש חוזר, ואספו את המחקרים שאתם הכי אוהבים — עם שם משלכם לזיהוי מהיר.</p>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;">
+          <sc-for list="{{ jChips }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.onClick }}" class="vh-chip" style="{{ c.style }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+
+        <!-- TALKS -->
+        <sc-if value="{{ jTalks }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:18px;padding:16px;margin-bottom:16px;">
+            <input value="{{ draftTalk }}" onInput="{{ onDraftTalk }}" placeholder="כותרת לשיחה — למשל: אמא מירושלים, חשש מ-MMR" class="vh-input" style="flex:1 1 240px;min-width:0;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            <button onClick="{{ addTalk }}" style="cursor:pointer;border:none;border-radius:12px;padding:12px 22px;font-family:var(--font-sans);font-size:14.5px;font-weight:700;background:var(--color-primary);color:var(--color-on-primary);">פתיחת שיחה</button>
+          </div>
+
+          <sc-if value="{{ talksEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="text-align:center;color:var(--color-mute);background:var(--color-canvas);border:1px dashed rgba(21,35,92,0.18);border-radius:18px;padding:34px 20px;font-size:14.5px;line-height:1.6;">עדיין אין שיחות ביומן.<br>פתחו שיחה חדשה כדי לתעד הערות ולשמור קטעים לרפרנס עתידי.</div>
+          </sc-if>
+
+          <sc-for list="{{ talks }}" as="t" hint-placeholder-count="2">
+            <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:20px;margin-bottom:14px;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:0;">
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--color-ink);line-height:1.2;">{{ t.label }}</div>
+                  <div style="font-size:12.5px;color:var(--color-mute);margin-top:2px;">נפתחה {{ t.date }}</div>
+                </div>
+                <button onClick="{{ t.onToggleStatus }}" style="{{ t.statusStyle }}">{{ t.statusLabel }}</button>
+                <button onClick="{{ t.onDelete }}" title="מחיקת שיחה" style="cursor:pointer;background:transparent;border:none;color:var(--color-mute);display:flex;padding:6px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+              </div>
+              <textarea value="{{ t.note }}" onInput="{{ t.onNote }}" placeholder="הערות על השיחה — מה עלה, במה נשאר להמשיך…" rows="2" class="vh-ta" style="margin-top:12px;width:100%;font-family:var(--font-sans);font-size:14.5px;color:var(--color-ink);background:var(--color-canvas-soft);border:1px solid rgba(21,35,92,0.12);border-radius:12px;padding:11px 13px;resize:vertical;"></textarea>
+
+              <div style="margin-top:14px;">
+                <div style="font-size:12.5px;font-weight:700;color:var(--color-ink-deep);margin-bottom:8px;">קטעים שמורים מהשיחה</div>
+                <sc-if value="{{ t.hasSnippets }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+                    <sc-for list="{{ t.snippets }}" as="sn" hint-placeholder-count="1">
+                      <div style="background:var(--color-canvas-soft);border-radius:12px;padding:12px 14px;">
+                        <div style="font-size:14px;line-height:1.6;color:var(--color-ink);white-space:pre-line;">{{ sn.text }}</div>
+                        <div style="display:flex;gap:8px;margin-top:8px;">
+                          <button onClick="{{ sn.onCopy }}" style="{{ sn.copyStyle }}">{{ sn.copyLabel }}</button>
+                          <button onClick="{{ sn.onDelete }}" style="cursor:pointer;background:transparent;border:1px solid rgba(21,35,92,0.14);border-radius:9999px;padding:8px 14px;font-family:var(--font-sans);font-size:13px;font-weight:700;color:var(--color-mute);">מחיקה</button>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <textarea value="{{ t.draftSnip }}" onInput="{{ t.onDraftSnip }}" placeholder="הדביקו כאן קטע מהשיחה לשמירה לרפרנס עתידי…" rows="2" class="vh-ta" style="flex:1 1 240px;min-width:0;font-family:var(--font-sans);font-size:14px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 13px;resize:vertical;"></textarea>
+                  <button onClick="{{ t.onAddSnip }}" style="align-self:flex-start;cursor:pointer;border:1px solid var(--color-primary);border-radius:12px;padding:11px 18px;font-family:var(--font-sans);font-size:14px;font-weight:700;background:var(--color-primary-pale);color:var(--color-ink-deep);">שמירת קטע</button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </sc-if>
+
+        <!-- CLIPS -->
+        <sc-if value="{{ jClips }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:18px;padding:16px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;">
+            <input value="{{ draftClipLabel }}" onInput="{{ onDraftClipLabel }}" placeholder="כותרת בעברית לזיהוי מהיר — למשל: פתיח רך לשיחה" class="vh-input" style="font-family:var(--font-sans);font-size:15px;font-weight:700;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            <textarea value="{{ draftClipText }}" onInput="{{ onDraftClipText }}" placeholder="הדביקו כאן הודעה שתרצו לשמור לשימוש חוזר בשיחות עתידיות…" rows="3" class="vh-ta" style="font-family:var(--font-sans);font-size:14.5px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 13px;resize:vertical;"></textarea>
+            <button onClick="{{ addClip }}" style="align-self:flex-start;cursor:pointer;border:none;border-radius:12px;padding:12px 22px;font-family:var(--font-sans);font-size:14.5px;font-weight:700;background:var(--color-primary);color:var(--color-on-primary);">שמירה לשימוש חוזר</button>
+          </div>
+
+          <input value="{{ searchClips }}" onInput="{{ onSearchClips }}" placeholder="חיפוש בקטעים השמורים…" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;margin-bottom:14px;">
+          <sc-if value="{{ clipsNoResults }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;color:var(--color-mute);padding:20px;font-size:14px;">לא נמצאו קטעים תואמים.</div></sc-if>
+
+          <sc-if value="{{ clipsEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="text-align:center;color:var(--color-mute);background:var(--color-canvas);border:1px dashed rgba(21,35,92,0.18);border-radius:18px;padding:34px 20px;font-size:14.5px;line-height:1.6;">אין עדיין קטעים שמורים.<br>שמרו הודעות שחוזרות על עצמן — ותוכלו להעתיק אותן בלחיצה בכל שיחה.</div>
+          </sc-if>
+
+          <sc-for list="{{ clips }}" as="c" hint-placeholder-count="2">
+            <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 20px;margin-bottom:12px;">
+              <input value="{{ c.label }}" onInput="{{ c.onLabel }}" class="vh-input" style="width:100%;font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);background:transparent;border:none;border-bottom:1px dashed rgba(21,35,92,0.16);border-radius:0;padding:0 0 6px;">
+              <div style="font-size:14.5px;line-height:1.65;color:var(--color-body);white-space:pre-line;margin-top:10px;">{{ c.text }}</div>
+              <div style="display:flex;gap:8px;margin-top:12px;">
+                <button onClick="{{ c.onCopy }}" style="{{ c.copyStyle }}">{{ c.copyLabel }}</button>
+                <button onClick="{{ c.onDelete }}" style="cursor:pointer;background:transparent;border:1px solid rgba(21,35,92,0.14);border-radius:9999px;padding:8px 14px;font-family:var(--font-sans);font-size:13px;font-weight:700;color:var(--color-mute);">מחיקה</button>
+              </div>
+            </div>
+          </sc-for>
+        </sc-if>
+
+        <!-- SAVED STUDIES -->
+        <sc-if value="{{ jStudies }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--color-primary-pale);border-radius:14px;padding:12px 16px;margin-bottom:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <span style="font-size:13.5px;line-height:1.55;color:var(--color-ink-deep);flex:1 1 300px;">מחקרים ששמרתם מהמאגר. לחצו על הכותרת כדי לתת שם משלכם בעברית לזיהוי מהיר.</span>
+            <button onClick="{{ goStudiesTool }}" style="flex:0 0 auto;cursor:pointer;border:none;border-radius:9999px;padding:9px 18px;font-family:var(--font-sans);font-size:13.5px;font-weight:700;background:var(--color-primary);color:var(--color-on-primary);">למאגר המחקרים</button>
+          </div>
+
+          <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:18px;padding:16px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:13px;font-weight:700;color:var(--color-ink-deep);">הוספת מחקר משלי (לא מהמאגר)</div>
+            <input value="{{ draftStudyTitle }}" onInput="{{ onDraftStudyTitle }}" placeholder="כותרת בעברית לזיהוי מהיר" class="vh-input" style="font-family:var(--font-sans);font-size:15px;font-weight:700;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            <input value="{{ draftStudySource }}" onInput="{{ onDraftStudySource }}" placeholder="מקור או קישור (רשות)" class="vh-input" style="font-family:var(--font-sans);font-size:14.5px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;">
+            <textarea value="{{ draftStudySum }}" onInput="{{ onDraftStudySum }}" placeholder="תקציר או הערה (רשות)" rows="2" class="vh-ta" style="font-family:var(--font-sans);font-size:14.5px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 13px;resize:vertical;"></textarea>
+            <button onClick="{{ addOwnStudy }}" style="align-self:flex-start;cursor:pointer;border:none;border-radius:12px;padding:11px 20px;font-family:var(--font-sans);font-size:14px;font-weight:700;background:var(--color-primary);color:var(--color-on-primary);">הוספת מחקר</button>
+          </div>
+
+          <input value="{{ searchSStudies }}" onInput="{{ onSearchSStudies }}" placeholder="חיפוש במחקרים השמורים…" class="vh-input" style="width:100%;font-family:var(--font-sans);font-size:15px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 14px;margin-bottom:14px;">
+          <sc-if value="{{ sStudiesNoResults }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;color:var(--color-mute);padding:20px;font-size:14px;">לא נמצאו מחקרים תואמים.</div></sc-if>
+
+          <sc-if value="{{ savedStudiesEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="text-align:center;color:var(--color-mute);background:var(--color-canvas);border:1px dashed rgba(21,35,92,0.18);border-radius:18px;padding:34px 20px;font-size:14.5px;line-height:1.6;">עדיין לא שמרתם מחקרים.<br>במאגר הכלים, ליד כל מחקר יש כפתור ״שמירה ליומן״.</div>
+          </sc-if>
+
+          <sc-for list="{{ savedStudies }}" as="x" hint-placeholder-count="2">
+            <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 20px;margin-bottom:12px;">
+              <input value="{{ x.title }}" onInput="{{ x.onTitle }}" class="vh-input" style="width:100%;font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--color-ink);background:transparent;border:none;border-bottom:1px dashed rgba(21,35,92,0.16);border-radius:0;padding:0 0 6px;">
+              <div style="font-size:13px;color:var(--color-ink-deep);margin:8px 0 6px;">{{ x.source }} · {{ x.year }}</div>
+              <div style="font-size:14.5px;line-height:1.6;color:var(--color-body);">{{ x.sum }}</div>
+              <div style="display:flex;gap:8px;margin-top:12px;">
+                <button onClick="{{ x.onCopy }}" style="{{ x.copyStyle }}">{{ x.copyLabel }}</button>
+                <button onClick="{{ x.onDelete }}" style="cursor:pointer;background:transparent;border:1px solid rgba(21,35,92,0.14);border-radius:9999px;padding:8px 14px;font-family:var(--font-sans);font-size:13px;font-weight:700;color:var(--color-mute);">מחיקה</button>
+              </div>
+            </div>
+          </sc-for>
+        </sc-if>
+
+        <!-- BLOCKED PARENTS -->
+        <sc-if value="{{ jBlocked }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--color-ink);border-radius:18px;padding:16px 18px;margin-bottom:16px;">
+            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-primary);margin-bottom:4px;">רשימת החסומים שלי</div>
+            <div style="font-size:13.5px;line-height:1.55;color:rgba(234,241,246,0.78);">מתעדים כאן טרולים או פונים פוגעניים שחסמתם — לרפרנס ולהעברה לצוות. אין חובה להתמודד עם התנהגות לא מכבדת.</div>
+          </div>
+          <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:18px;padding:16px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;">
+            <input value="{{ draftBlockName }}" onInput="{{ onDraftBlockName }}" placeholder="שם / כינוי / מזהה (למשל: פרופיל פייסבוק)" class="vh-input" style="font-family:var(--font-sans);font-size:15px;font-weight:700;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
+            <textarea value="{{ draftBlockReason }}" onInput="{{ onDraftBlockReason }}" placeholder="סיבת החסימה (איום, קללות, טרול חוזר…)" rows="2" class="vh-ta" style="font-family:var(--font-sans);font-size:14.5px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 13px;resize:vertical;"></textarea>
+            <button onClick="{{ addBlocked }}" style="align-self:flex-start;cursor:pointer;border:none;border-radius:12px;padding:11px 20px;font-family:var(--font-sans);font-size:14px;font-weight:700;background:var(--color-negative-deep);color:#fff;">הוספה לרשימה</button>
+          </div>
+          <sc-if value="{{ blockedEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="text-align:center;color:var(--color-mute);background:var(--color-canvas);border:1px dashed rgba(21,35,92,0.18);border-radius:18px;padding:34px 20px;font-size:14.5px;line-height:1.6;">הרשימה ריקה — וזה בסדר גמור.<br>אם נתקלתם בטרול או באיום — חסמו, תעדו כאן והמשיכו הלאה.</div>
+          </sc-if>
+          <sc-for list="{{ blocked }}" as="b" hint-placeholder-count="1">
+            <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:16px;padding:16px 18px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(208,50,56,0.09);color:var(--color-negative-deep);display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg></span>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:15.5px;color:var(--color-ink);line-height:1.2;">{{ b.name }}</div>
+                  <div style="font-size:12px;color:var(--color-mute);">נחסם {{ b.date }}</div>
+                </div>
+                <button onClick="{{ b.onDelete }}" title="הסרה" style="cursor:pointer;background:transparent;border:none;color:var(--color-mute);display:flex;padding:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+              </div>
+              <div style="font-size:14px;line-height:1.55;color:var(--color-body);margin-top:8px;white-space:pre-line;">{{ b.reason }}</div>
+            </div>
+          </sc-for>
+        </sc-if>
+      </main>
+    </sc-if>
+
+    <site-footer></site-footer>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lockToolsUntilTrained&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;התנהגות&quot;},&quot;showDemoCredentials&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;התנהגות&quot;}}">
+const STORE = "zrikademia_vol_hub_v1";
+const DEMO_USER = "mentor";
+const DEMO_PASS = "zriki2026";
+
+const CHAPTERS = [
+  { id:"eligibility", title:"מי יכול/ה ללוות", sub:"כשירות והכשרה", body:[
+    "הליווי פתוח לרופאים/ות, אנשי/נשות בריאות הציבור ומומחים/יות רלוונטיים/ות בתחום.",
+    "אם אתם/ן סטודנטים/יות לרפואה — ההשתתפות מותנית בשלב זה בסיום הקורסים באימונולוגיה, וירולוגיה ומיקרוביולוגיה, כדי שהבסיס המדעי יהיה איתן לפני שמלווים הורה.",
+    "בכל ספק לגבי כשירות לנושא מסוים — מפנים לעמית/ה מנוסה יותר או לרופא/ה. עדיף להעביר מאשר לנחש." ]},
+  { id:"limits", title:"גבולות התפקיד", sub:"ליווי חינוכי — לא ייעוץ רפואי אישי", body:[
+    "הליווי הוא חינוכי וכללי. הוא אינו ייעוץ רפואי אישי ואינו מחליף רופא/ה שמכיר/ה את הילד/ה.",
+    "שאלה על תסמין, מצב רפואי או מקרה ספציפי — מפנים בעדינות לרופא/ת הילדים.",
+    "לא מאבחנים, לא רושמים תרופות ולא ממליצים על טיפול." ]},
+  { id:"sources", title:"עבודה עם מקורות", sub:"מחקרים ועובדות", body:[
+    "כל טענה נשענת על מקור אמין: גוף בריאות מוכר, מחקר עמיתים או סקירה שיטתית.",
+    "אין תשובה מבוססת? אומרים ״אבדוק ואחזור אליכם עם מקור״. עדיף מלנחש.",
+    "משתמשים במאגר הכלים — לכל חיסון ריכזנו מחקרי מפתח מוכנים לשיתוף." ]},
+  { id:"talk", title:"שיחה והתמודדות עם פייק", sub:"איך מדברים", body:[
+    "מתחילים מהפחד, לא מהעובדה. ״אני מבין/ה למה זה מדאיג״ פותח שיחה; ״זה שטויות״ סוגר אותה.",
+    "מול פוסט מטעה — לא תוקפים את ההורה. מפרקים את הטענה יחד, בסבלנות. במאגר הכלים יש מדור ״מיתוסים ופייק נפוץ״ שיעזור.",
+    "שאלה אחת בכל פעם. לא מציפים במידע." ]},
+  { id:"safety", title:"טרולים והורים מאיימים", sub:"מתי חוסמים ומדווחים", body:[
+    "לא כל פנייה היא בתום לב. יש טרולים, מתגרים ופרובוקטורים שמטרתם להתיש — ואין עלינו חובה להיגרר אחריהם.",
+    "אם הורה מאיים, מקלל, משפיל או חוצה גבול אישי — אין חובה להמשיך. עוצרים בנימוס: ״אני כאן לשיחה מכבדת; אם זה לא אפשרי, אני מסיים/ת כאן.״",
+    "חוסמים, מתעדים את המקרה ומעבירים לצוות — ביומן יש מדור ״הורים חסומים״ לריכוז המקרים. זה עוזר לזהות דפוסים ולהגן על שאר המלווים.",
+    "הבטיחות הרגשית שלכם קודמת. טרול אחד לא שווה יום שלם — עדיף לשחרר ולהמשיך להורה הבא שבאמת מתלבט." ]},
+  { id:"privacy", title:"פרטיות וכבוד", sub:"סודיות המידע", body:[
+    "פרטי ההורה נשארים חסויים. לא משתפים סיפורים מזהים, צילומי מסך או פרטים אישיים — לא בפומבי ולא בקבוצת המתנדבים.",
+    "לא לוחצים ולא רודפים. הקצב של ההורה הוא הקצב.",
+    "כל אינטראקציה מכבדת — גם, ובעיקר, כשלא מסכימים." ]},
+  { id:"legal", title:"אחריות וגבולות משפטיים", sub:"זריקדמיה כגשר בלבד", body:[
+    "זריקדמיה היא גשר: אנחנו מחברים בין הורה מתלבט לבין מלווה מתנדב/ת. איננו צד בשיחה עצמה, בתוכנה או בתוצאותיה.",
+    "הליווי התנדבותי, חינוכי וכללי — אינו ייעוץ רפואי אישי ואינו יוצר יחסי מטופל־מטפל.",
+    "האחריות על כל החלטה רפואית היא של ההורה ורופא/ת הילדים בלבד. זריקדמיה אינה נושאת באחריות משפטית להחלטות או לתוצאות.",
+    "מסבירים זאת בשקיפות כשצריך: ״אני משתף/ת מידע ומקורות; ההחלטה והאחריות הרפואית הן שלכם ושל הרופא/ה שלכם.״" ]},
+];
+
+const QUIZ = [
+  { id:"q1", question:"הורה שואל על תסמין ספציפי אצל ילדו. מה נכון לעשות?", correct:1,
+    options:["לתת אבחנה מרגיעה כדי להוריד חרדה","להפנות בעדינות לרופא/ת הילדים","להמליץ על תרופה נפוצה ובטוחה"] },
+  { id:"q2", question:"אין לכם תשובה מבוססת לשאלה. מה נכון לומר?", correct:1,
+    options:["לנחש לפי ההיגיון הבריא","״אבדוק ואחזור אליכם עם מקור״","לעבור לנושא אחר"] },
+  { id:"q3", question:"הורה שולח פוסט מפחיד מהרשת. הגישה הנכונה:", correct:1,
+    options:["להסביר לו שנפל בפייק ניוז","לפרק את הטענה יחד, בלי לתקוף","להתעלם ולא להגיב"] },
+  { id:"q4", question:"מי מחליט בסופו של דבר על החיסון?", correct:2,
+    options:["המתנדב/ת המלווה","גוף הבריאות הרשמי","ההורה"] },
+  { id:"q5", question:"הורה מקלל, מאיים או משפיל אתכם בשיחה. מה נכון?", correct:1,
+    options:["להמשיך בכל מחיר כדי לא לפגוע","לעצור בנימוס, לחסום ולתעד לצוות","להשיב באותו טון"] },
+  { id:"q6", question:"מהו תפקידה של זריקדמיה בשיחה מבחינה משפטית?", correct:1,
+    options:["אחראית לתוכן ולתוצאות השיחה","גשר בלבד — האחריות על ההורה והרופא/ה","מחליפה את רופא/ת הילדים"] },
+];
+
+const VACC = [
+  { key:"measles", he:"חצבת · חזרת · אדמת (MMR)", color:"#e87fa3", studies:[
+    { title:"אין קשר בין חיסון MMR לאוטיזם", source:"סקירת Cochrane", year:"2020", sum:"סקירה שיטתית של נתונים ממיליוני ילדים — לא נמצא קשר בין MMR לאוטיזם." },
+    { title:"יעילות שתי מנות MMR", source:"WHO / CDC", year:"2019", sum:"שתי מנות מקנות כ־97% הגנה מפני חצבת, אחת המחלות המידבקות ביותר שקיימות." } ]},
+  { key:"polio", he:"פוליו (IPV)", color:"#0e9e95", studies:[
+    { title:"מיגור הפוליו בעולם באמצעות חיסון", source:"Global Polio Eradication", year:"2022", sum:"מקרי הפוליו הפראי ירדו ביותר מ־99% מאז 1988 בזכות חיסון עקבי." },
+    { title:"בטיחות חיסון IPV מומת", source:"סקירת בטיחות", year:"2018", sum:"חיסון ה־IPV מכיל נגיף מומת ואינו יכול לגרום למחלה." } ]},
+  { key:"hpv", he:"HPV (נגיף הפפילומה)", color:"#b5468a", studies:[
+    { title:"ירידה חדה בסרטן צוואר הרחם", source:"NEJM, מחקר עוקבה", year:"2020", sum:"מעקב אחר 1.6 מיליון נשים — ירידה משמעותית בסרטן צוואר הרחם בקרב מחוסנות בגיל צעיר." },
+    { title:"פרופיל בטיחות של חיסון HPV", source:"סקירת בטיחות רב־לאומית", year:"2017", sum:"תופעות הלוואי קלות וחולפות ברובן; לא נמצא קשר למחלות כרוניות." } ]},
+  { key:"pertussis", he:"שעלת · דיפתריה · צפדת (DTaP)", color:"#5b7a99", studies:[
+    { title:"הגנה בהיריון מפני שעלת ביילוד", source:"מחקר עוקבה", year:"2019", sum:"חיסון האם בהיריון מגן על התינוק בחודשי החיים הראשונים, לפני שהוא מתחסן בעצמו." },
+    { title:"חשיבות מנות הדחף", source:"סקירה", year:"2018", sum:"החסינות דועכת עם השנים, ולכן נדרשות מנות דחף לשמירה על הגנה." } ]},
+  { key:"hepb", he:"צהבת B", color:"#f2c200", studies:[
+    { title:"מניעת סרטן כבד באמצעות חיסון", source:"מחקר ארוך־טווח", year:"2016", sum:"חיסון בינקות הפחית משמעותית שיעורי נשאות ושחמת/סרטן כבד בבגרות." } ]},
+  { key:"flu", he:"שפעת", color:"#6a86d6", studies:[
+    { title:"הפחתת אשפוזים בקרב ילדים", source:"סקירה שנתית", year:"2021", sum:"חיסון עונתי מפחית אשפוזים וסיבוכים גם כשההתאמה לזן אינה מושלמת." } ]},
+  { key:"rota", he:"רוטה־וירוס", color:"#8a5a3c", studies:[
+    { title:"ירידה באשפוזים משלשולים חריפים", source:"מחקר השפעה", year:"2017", sum:"מאז הכנסת החיסון נרשמה ירידה חדה באשפוזי תינוקות בשל שלשול חריף." } ]},
+  { key:"varicella", he:"אבעבועות רוח", color:"#7fb8e0", studies:[
+    { title:"פחות סיבוכים ואשפוזים", source:"סקירה", year:"2016", sum:"החיסון מפחית אשפוזים וסיבוכים כמו זיהומי עור וריאות בעקבות אבעבועות רוח." } ]},
+  { key:"hepa", he:"צהבת A", color:"#e0a93f", studies:[
+    { title:"ירידה ארצית בתחלואה", source:"מחקר אקולוגי", year:"2014", sum:"מאז הכנסת החיסון לשגרה נרשמה ירידה חדה בתחלואת צהבת A בקרב ילדים." } ]},
+  { key:"hib", he:"Hib (המופילוס אינפלואנזה B)", color:"#e8843a", studies:[
+    { title:"צניחה בדלקות קרום המוח החיידקיות", source:"מחקר השפעה", year:"2015", sum:"מאז החיסון כמעט נעלמו מקרי דלקת קרום המוח מ-Hib בקרב פעוטות." } ]},
+  { key:"pcv", he:"פנאומוקוק (PCV)", color:"#a23a4a", studies:[
+    { title:"ירידה בדלקות ריאה ואוזניים", source:"סקירה", year:"2018", sum:"החיסון הפחית דלקות ריאה, אלח דם ודלקות אוזניים חוזרות בילדים." } ]},
+  { key:"meningo", he:"מנינגוקוק (ACWY)", color:"#9a1f3a", studies:[
+    { title:"מניעת מחלה מנינגוקוקלית פולשנית", source:"מחקר עוקבה", year:"2019", sum:"מחלה נדירה אך אלימה ומהירה; החיסון מפחית משמעותית תחלואה קשה ותמותה." } ]},
+];
+
+const ANSWERS = [
+  { concern:"״יותר מדי חיסונים בבת אחת מעמיסים על הגוף״", answer:"אני מבין/ה למה זה נשמע הרבה. בפועל מערכת החיסון של תינוק פוגשת אינספור חיידקים ונגיפים בכל יום, והרכיבים בחיסונים הם חלק זעיר מזה. החיסונים ניתנים יחד כי כך בדקו את בטיחותם ויעילותם, וכדי להגן מוקדם ככל האפשר. אשמח לשלוח מקור אם תרצו." },
+  { concern:"״עדיף לפתח חסינות טבעית מהמחלה עצמה״", answer:"נכון שהחלמה ממחלה יוצרת חסינות — אבל המחיר עלול להיות כבד: המחלה עצמה מסוכנת, לעיתים עם סיבוכים קבועים. החיסון נותן הגנה דומה בלי לעבור את הסיכון. זו בדיוק הבחירה שאנחנו יכולים לחסוך לילד." },
+  { concern:"״שמעתי שיש קשר בין חיסונים לאוטיזם״", answer:"החשש הזה מובן, כי הוא הופץ הרבה. המחקר המקורי שטען לקשר נמצא מזויף ונשלל, ומאז מחקרים על מיליוני ילדים לא מצאו שום קשר בין חיסונים לאוטיזם. אשמח לשלוח לכם את הסקירה, כדי שתוכלו לראות בעצמכם." },
+  { concern:"״הילד שלי בריא, אז למה בכלל לחסן?״", answer:"נהדר שהוא בריא — וזו בדיוק המטרה, לשמור על זה. חיסון הוא מהלך מונע: הוא מגן לפני שהמחלה מגיעה, וגם על תינוקות וחולים שסביבו שלא יכולים להתחסן. זו הגנה על הילד ועל הקהילה כאחד." },
+  { concern:"״החיסונים פותחו מהר מדי, אין מספיק מחקר״", answer:"הקצב באמת עורר שאלות. חשוב לדעת שגם כשפיתוח מהיר, שלבי הבדיקה על עשרות אלפי אנשים לא דולגו — הם הורצו במקביל במקום בזה אחר זה. אחרי האישור נמשך מעקב בטיחות רציף. אשמח להראות איך זה עובד." },
+  { concern:"״יש ברכיבים חומרים מסוכנים (אלומיניום/כספית)״", answer:"הכמויות כאן זעירות, ונמוכות בהרבה ממה שתינוק נחשף אליו ממזון ומהסביבה מדי יום. הרכיבים האלה נחקרו לעומק ונמצאו בטוחים במינונים שבחיסונים. אפשר לעבור על זה יחד, רכיב־רכיב, אם זה יעזור." },
+  { concern:"״אני לא נגד, אני רק רוצה לדחות קצת״", answer:"דחייה זו עדיין בחירה לגיטימית לדבר עליה. חשוב לדעת שהלוח בנוי כך שהילד מוגן בדיוק בגילאים שבהם הוא הכי פגיע, ודחייה משאירה חלון פתוח למחלה. בואו נראה אילו מנות הכי דחופות ומה אפשר לתאם עם רופא/ת הילדים." },
+  { concern:"״החיסון לא מגן ב-100%, אז מה הטעם״", answer:"נכון, אף חיסון לא מושלם. אבל גם הגנה חלקית מורידה דרמטית את הסיכון למחלה קשה, לאשפוז ולסיבוכים. וכשרבים מחוסנים, המחלה כמעט לא מתפשטת — וזה מגן גם על מי שלא יכול להתחסן." },
+  { concern:"״בסביבה שלנו כמעט אף אחד לא מחסן״", answer:"אני מבין/ה שקשה ללכת נגד הזרם בקהילה. דווקא בגלל זה חשוב לדעת: כשמעט ילדים מחוסנים, מספיק חולה אחד כדי שמחלה תתפרץ. ההחלטה שלכם, ואני כאן כדי לעזור לכם לבדוק את העובדות בשקט." },
+];
+
+const FAQ = [
+  { q:"הורה אומר ״אני פשוט מפחד/ת, אני לא יודע/ת ממה בדיוק״", approach:"מתחילים מהרגש, לא מהנתון. שואלים בעדינות מה הכי מטריד, ומפרקים חשש אחד בכל פעם." },
+  { q:"הורה מגיע כבר בעמדה נחרצת נגד", approach:"לא מתעמתים. מכבדים את העמדה, שואלים אם מעניין אותו לשמוע מקור אחד, ומשאירים דלת פתוחה." },
+  { q:"הורה מבקש שאגיד לו מה לעשות", approach:"מזכירים בעדינות שההחלטה שלו, מציגים את המידע והמקורות, ומעודדים לסגור עם רופא/ת הילדים." },
+  { q:"נשאלת שאלה שאין לי עליה תשובה", approach:"אומרים בכנות ״אבדוק ואחזור אליכם״, מחפשים מקור אמין, וחוזרים. זה בונה אמון, לא שוחק אותו." },
+  { q:"השיחה עולה בטונים והופכת מתוחה", approach:"מנמיכים קצב, מאשרים את הרגש (״אני שומע/ת שזה טעון״), ומציעים להמשיך בקצב שנוח להורה." },
+  { q:"הורה מבקש מקורות, אבל ״רק כאלה שלא ממומנים״", approach:"מכבדים את הבקשה. מפנים לסקירות עצמאיות ולנתונים גולמיים, ומסבירים בשקיפות מה מקור המימון של כל מחקר." },
+  { q:"הורה חוזר עם אותה שאלה שוב ושוב", approach:"לא מתייאשים. לפעמים צריך לשמוע תשובה כמה פעמים כדי להירגע. עונים באותה סבלנות, ואולי מזווית חדשה." },
+];
+
+const TONE = [
+  { avoid:"זה שטויות, אין בזה שום דבר", prefer:"אני מבין/ה למה זה נשמע מדאיג — בוא/י נסתכל על זה יחד" },
+  { avoid:"אתה חייב לחסן את הילד", prefer:"ההחלטה שלכם. אני כאן כדי לעזור לכם להחליט מתוך מידע" },
+  { avoid:"כל מי שחושב ככה טועה", prefer:"הרבה הורים שואלים בדיוק את זה, וזו שאלה טובה" },
+  { avoid:"תפסיק לקרוא את השטויות ברשת", prefer:"קיבלתם המון מידע סותר. בוא/י נבדוק מה מבוסס ומה פחות" },
+  { avoid:"סמוך עליי, אני יודע/ת", prefer:"לא צריך לסמוך עליי — הנה המקור, תראו בעצמכם" },
+  { avoid:"המדע סגור, אין על מה לדבר", prefer:"המדע די ברור בנקודה הזו — אשמח להראות לכם למה" },
+  { avoid:"אל תאמין/י לכל מה שאת/ה קורא/ת ברשת", prefer:"בוא/י נבדוק יחד מאיפה הגיע המידע הזה" },
+];
+
+const SCHEDULE = [
+  { age:"לידה", vaccines:"צהבת B (מנה ראשונה)" },
+  { age:"חודשיים", vaccines:"DTaP, IPV, Hib, פנאומוקוק (PCV), רוטה־וירוס" },
+  { age:"4 חודשים", vaccines:"DTaP, IPV, Hib, PCV, רוטה־וירוס" },
+  { age:"6 חודשים", vaccines:"DTaP, IPV, Hib, PCV, צהבת B, רוטה־וירוס" },
+  { age:"שנה", vaccines:"MMRV (חצבת-חזרת-אדמת-אבעבועות), Hib, PCV, צהבת A" },
+  { age:"גיל שנתיים", vaccines:"צהבת A (מנה שנייה)" },
+  { age:"כיתה א׳ / ח׳", vaccines:"מנות דחף DTaP-IPV, MMRV; בכיתה ח׳ — HPV ומנינגוקוק" },
+];
+
+const REDLINE = [
+  { situation:"שאלה על תסמין פעיל אצל הילד/ה", action:"לא מאבחנים. מפנים בעדינות לרופא/ת הילדים או למוקד רפואי." },
+  { situation:"בקשה להמלצה על תרופה או מינון", action:"מחוץ לתפקיד. מפנים לרופא/ה או לרוקח/ת." },
+  { situation:"סיפור על תגובה חריגה אחרי חיסון", action:"מגלים אמפתיה, ומכוונים לדווח ולהתייעץ עם הרופא/ה המטפל/ת." },
+  { situation:"מצוקה רגשית או משבר של ההורה", action:"מקשיבים, לא מייעצים טיפולית, ומפנים לגורם מקצועי מתאים." },
+  { situation:"שאלה משפטית/כספית על חיסונים", action:"לא ההתמחות שלנו. מסמנים שזה מחוץ לתחום הליווי." },
+  { situation:"הורה מתאר קונפליקט משפחתי סביב ההחלטה", action:"לא מתערבים בדינמיקה המשפחתית. מקשיבים ומכוונים להחלטה משותפת מול הרופא/ה." },
+];
+
+const GLOSSARY = [
+  { term:"חסינות עדר", def:"כשחלק גדול מהאוכלוסייה מחוסן, המחלה מתקשה להתפשט — וכך מוגנים גם מי שלא יכולים להתחסן (תינוקות, חולים)." },
+  { term:"נוגדנים", def:"חלבונים שמערכת החיסון מייצרת כדי לזהות ולנטרל נגיף או חיידק ספציפי." },
+  { term:"מחקר עמיתים (Peer-review)", def:"מאמר שנבדק בקפדנות בידי חוקרים אחרים בתחום לפני שפורסם. סימן איכות בסיסי." },
+  { term:"סקירה שיטתית", def:"עבודה שמאגדת ומנתחת יחד הרבה מחקרים על אותו נושא — עדות חזקה יותר ממחקר בודד." },
+  { term:"אדג׳ובנט", def:"רכיב שמתווסף לחלק מהחיסונים כדי לחזק את תגובת מערכת החיסון. נחקר ונמצא בטוח במינונים שבשימוש." },
+  { term:"תופעת לוואי מול נזק", def:"תופעת לוואי היא תגובה צפויה ולרוב חולפת (כאב, חום קל). נזק הוא נדיר וחמור — חשוב להבחין ביניהם." },
+  { term:"חיסון מומת מול מוחלש", def:"מומת מכיל נגיף לא-פעיל שלא יכול לגרום למחלה; מוחלש מכיל גרסה מוחלשת מאוד, ובטוח לרוב האוכלוסייה." },
+  { term:"מנת דחף (Booster)", def:"מנה נוספת שמרעננת את החסינות לאחר שהיא דועכת עם השנים." },
+];
+
+const CHARTER = [
+  { n:"1", title:"צניעות", body:"אנחנו לא יודעי-כול. אנחנו מלווים.\nמבטיחים תמיד לחזור עם תשובה עם מקור ברור, אמין ומדעי." },
+  { n:"2", title:"כבוד הדדי", body:"ההורה הוא שותף, וברור לנו שרוצה בטובת ילדיו, בדיוק כמונו." },
+  { n:"3", title:"אמפתיה", body:"הפחד אמיתי — מתחילים ממנו ומפרקים אותו, חשש אחר חשש." },
+  { n:"4", title:"אפס שיפוטיות", body:"אין שאלה טיפשית, באמת.\nנסו אותנו." },
+];
+
+const ETHICS = [
+  { q:"למה אין מחקר שמשווה ילדים מחוסנים מול לא־מחוסנים לאורך שנים?", a:"מחקר כזה נחשב לא־אתי: פירושו למנוע ביודעין חיסון מקבוצת ילדים ולחשוף אותם למחלות מסוכנות. במקום זאת בודקים בטיחות בדרכים אתיות — חיסון מול פלצבו לפני אישור, מעקב אחר מיליוני מחוסנים, והשוואת קבוצות שנחשפו או לא נחשפו מסיבות טבעיות. הצטברות הראיות עצומה." },
+  { q:"אם חברות התרופות מרוויחות מחיסונים, איך אפשר לסמוך על המחקר?", a:"אינטרס כלכלי קיים כמעט בכל תחום רפואי, ולכן נבנו שכבות בקרה: מחקר עמיתים, רגולציה עצמאית, מעקב בטיחות ציבורי, ושחזור תוצאות בידי חוקרים בלתי־תלויים. חיסונים דווקא רווחיים פחות מתרופות כרוניות. הרווח אינו פוסל את המדע — הבדיקה הבלתי־תלויה היא מה שקובע." },
+  { q:"אם חיסון בטוח, למה קיימת קרן פיצויים לנפגעי חיסון?", a:"קרנות כאלה נותנות מענה מהיר וללא האשמה למקרים הנדירים מאוד של תופעה חמורה, ושומרות על אמון הציבור. קיומן אינו מעיד שחיסונים מסוכנים — אלא שהמערכת לוקחת ברצינות גם סיכון זעיר." },
+  { q:"האם זה אתי ׳לשכנע׳ הורה לחסן?", a:"אנחנו לא משכנעים ולא לוחצים. אנחנו מנגישים מידע ומקורות ומכבדים את האוטונומיה של ההורה. ההבדל מהותי: המטרה היא החלטה מיודעת, לא החלטה מסוימת." },
+  { q:"למה לפעמים ממליצים חיסון גם כשהסיכון האישי לילד נמוך?", a:"כי ההחלטה נוגעת גם לסובבים — תינוקות, חולים ומדוכאי חיסון שאינם יכולים להתחסן. זו שאלה של סולידריות ובריאות הקהילה, ומסבירים אותה בכנות ובלי להטיף." },
+];
+
+const MYTHS = [
+  { claim:"״מחקר וייקפילד הוכיח קשר בין MMR לאוטיזם״", type:"מחקר מזויף", truth:"המחקר מ־1998 (12 ילדים בלבד) נמצא מזויף, נשלל מכתב העת, ורישיון הרופא נשלל. עשרות מחקרים על מיליוני ילדים לא מצאו קשר. זהו המקור לכמעט כל טענת ׳חיסונים=אוטיזם׳." },
+  { claim:"״יש כספית רעילה (thimerosal) בחיסוני ילדים״", type:"מידע מיושן", truth:"התימרוסל (אתיל־מרקורי, מתפנה מהגוף מהר) הוסר מרוב חיסוני הילדים כבר בתחילת שנות ה־2000, וגם כשהיה — לא נמצא קשר לנזק. מבלבלים אותו לרוב עם מתיל־מרקורי מדגים." },
+  { claim:"״מאגר VAERS מוכיח שחיסונים הורגים אלפים״", type:"שימוש מסולף בנתונים", truth:"VAERS הוא מאגר דיווח פתוח שכל אחד יכול למלא — הוא מתעד חשד, לא הוכחת קשר סיבתי. שליפת מספרים ממנו בלי ניתוח היא מניפולציה קלאסית." },
+  { claim:"״חיסונים מכילים שבבים או משנים DNA״", type:"קונספירציה", truth:"אין בחיסונים שבבים. חיסוני mRNA אינם נכנסים לגרעין התא ואינם משנים DNA — ה־mRNA מתפרק תוך ימים אחרי שהנחה את התא לייצר חלבון לזיהוי." },
+  { claim:"״חסינות טבעית תמיד עדיפה על חיסון״", type:"חצי־אמת", truth:"חסינות מהמחלה אכן חזקה, אבל דורשת לחלות על כל סיכוניה (סיבוכים, נכות, מוות). החיסון מקנה הגנה דומה בלי לשלם את המחיר — לא תחרות, אלא בחירה בין הגנה בטוחה למסוכנת." },
+  { claim:"״המחלות נעלמו בזכות תברואה, לא חיסונים״", type:"היסק שגוי", truth:"תברואה שיפרה מחלות מסוימות, אך הצניחה החדה בחצבת, פוליו ו-Hib קרתה דווקא עם הכנסת החיסון — לעיתים תוך שנים ספורות, ללא שינוי תברואתי מקביל." },
+];
+
+const DEVELOPMENT = [
+  { step:"1", dur:"2–5 שנים", title:"מחקר בסיסי ומעבדה", body:"מזהים את הפתוגן ואת החלק (אנטיגן) שיעורר תגובה חיסונית, ובודקים את הרעיון במעבדה, בתרביות תאים ובמודל חישובי. שלב איטי, סקרני ולרוב אקדמי — רוב הרעיונות נושרים כאן." },
+  { step:"2", dur:"1–2 שנים", title:"שלב פרה־קליני", body:"בדיקות בטיחות ויעילות מחוץ לבני אדם (תרביות ובעלי חיים), כדי לוודא שהמנגנון עובד ושאין רעילות ברורה — לפני שמתקרבים לאדם הראשון." },
+  { step:"3", dur:"חודשים–שנה", title:"שלב I — עשרות מתנדבים", body:"קבוצה קטנה של מבוגרים בריאים. השאלה המרכזית: בטיחות ומינון. עוקבים מקרוב אחרי כל תופעה." },
+  { step:"4", dur:"1–2 שנים", title:"שלב II — מאות משתתפים", body:"קבוצה מגוונת יותר. בודקים תגובה חיסונית, מינון מיטבי ותופעות לוואי שכיחות." },
+  { step:"5", dur:"1–4 שנים", title:"שלב III — עשרות אלפים", body:"מחקר גדול, אקראי ומבוקר: חיסון מול פלצבו. זהו השלב המכריע שמוכיח יעילות ותופס תופעות לוואי נדירות יחסית. בלעדיו אין אישור." },
+  { step:"6", dur:"חודשים–שנה", title:"אישור רגולטורי", body:"רשות בריאות עצמאית (FDA, EMA, משרד הבריאות) מקבלת את כל הנתונים הגולמיים, מנתחת אותם מחדש וּועדות מומחים בלתי־תלויות מצביעות. אפשר לדחות או לדרוש נתונים נוספים." },
+  { step:"7", dur:"כל חיי החיסון", title:"מעקב מתמשך (שלב IV)", body:"גם אחרי האישור נמשך מעקב פעיל על מיליוני מקבלים (מערכות דיווח כמו VAERS ומאגרים לאומיים), כדי לתפוס תופעות נדירות מאוד. חיסון שמתגלה כבעייתי מוסר מהשוק. האישור אינו סוף הבדיקה." },
+];
+const DEV_NOTE = "למה לוקח שנים? כי בטיחות נמדדת בזמן ובמספרים: ככל שיותר אנשים מקבלים את החיסון לאורך יותר זמן, כך אפשר לתפוס תופעות נדירות יותר. אין קיצור דרך אמיתי סביב סטטיסטיקה.";
+const FUND_NOTE = "ולמה כסף מעורב — וזה בסדר? פיתוח חיסון עולה מיליארדים, וברוב המקרים מדובר בחברות מסחריות שמצפות להחזר. זה לא פסול: המנוע הכלכלי הוא שמאפשר את המחקר היקר מלכתחילה. מה שמגן עלינו הוא לא היעדר כסף, אלא מה שעוטף אותו — בקרה של רשות עצמאית, פרסום שקוף של הנתונים הגולמיים, ושחזור התוצאות בידי חוקרים בלתי־תלויים שאין להם אינטרס מסחרי. רווח והגינות מדעית יכולים לדור בכפיפה אחת כל עוד המנגנונים האלה פועלים.";
+const COVID_NOTE = { title:"מקרה מבחן: חיסוני הקורונה", body:"׳פיתוח מהיר׳ לא אומר ׳קיצוץ בבטיחות׳. הנה מה שבאמת קוצר — ומה שלא:", cut:["שלבים שרצו במקביל במקום בזה אחר זה (למשל התחלת ייצור לפני האישור, על סיכון כלכלי של היצרן).","בירוקרטיה ותורים לאישור — הרגולטורים בחנו נתונים בזמן אמת במקום להמתין לחבילה סופית.","מימון עצום שהסיר את צוואר הבקבוק הכספי והלוגיסטי."], kept:["שלב III מלא על עשרות אלפי משתתפים מול פלצבו.","כל ועדות הבטיחות והאישור הרגולטורי הבלתי־תלוי.","טכנולוגיית ה־mRNA עצמה — שנחקרה כבר כ־30 שנה לפני הקורונה, לא ׳הומצאה בשנה׳.","מעקב הבטיחות הגדול בהיסטוריה, על מיליארדי מנות."] };
+
+const VTYPES = [
+  { name:"חיסון חי מוחלש", how:"מכיל גרסה חיה אך מוחלשת מאוד של הנגיף. היא מתרבה מעט בגוף ומדמה זיהום אמיתי — ולכן מאמנת את מערכת החיסון בצורה החזקה ביותר, לרוב במנה או שתיים.", ex:"MMR (חצבת-חזרת-אדמת), אבעבועות רוח, רוטה־וירוס", note:"הגנה חזקה וארוכת־טווח. בדרך כלל לא ניתן לנשים בהיריון או למדוכאי חיסון, כי גם נגיף מוחלש עלול להיות בעייתי עבורם." },
+  { name:"חיסון מומת / לא־פעיל", how:"מכיל נגיף שלם שהומת (בחום או בכימיקל) ואינו יכול להתרבות או לגרום למחלה — אך עדיין ׳נראה׳ למערכת החיסון ומעורר תגובה.", ex:"IPV (פוליו), צהבת A, כלבת", note:"בטוח מאוד גם לאוכלוסיות רגישות. התגובה חלשה יותר, ולכן לרוב דרושות מנות דחף (boosters)." },
+  { name:"חיסון תת־יחידה", how:"מכיל רק חלק מהפתוגן — חלבון או סוכר מזהה — במקום הנגיף השלם. מספיק כדי ללמד את הגוף לזהות, בלי שום חומר גנטי של הנגיף.", ex:"צהבת B, HPV, שעלת אצלולרית", note:"פרופיל תופעות לוואי עדין במיוחד. לרוב דורש מנות חוזרות ולעיתים חומר מגביר (adjuvant)." },
+  { name:"חיסון מצומד (קוניוגט)", how:"חיידקים מסוימים עטופים בקופסית סוכר שמערכת החיסון של תינוקות מתקשה לזהות. החיסון ׳מצמיד׳ את הסוכר לחלבון נשא — וכך גם תינוק קטן מפתח תגובה חזקה.", ex:"Hib, פנאומוקוק, מנינגוקוק", note:"פתרון שהציל חיי תינוקות רבים מדלקות קרום המוח ואלח דם." },
+  { name:"טוקסואיד", how:"חלק מהחיידקים מזיקים לא בעצמם אלא דרך רעלן שהם מפרישים. הטוקסואיד הוא אותו רעלן במצב מנוטרל — הגוף לומד לחסום את הרעלן, לא את החיידק.", ex:"צפדת (טטנוס), דיפתריה", note:"מגן מפני הנזק של הרעלן. החסינות דועכת, ולכן נדרש דחף כל כ־10 שנים." },
+  { name:"mRNA", how:"במקום להכניס נגיף, מספקים ׳הוראת הרכבה׳ זמנית (mRNA) שמנחה את התא לייצר בעצמו חלבון בודד של הנגיף לצורך זיהוי — ואז ה־mRNA מתפרק תוך ימים. הוא אינו נכנס לגרעין התא ואינו נוגע ב־DNA.", ex:"חלק מחיסוני קורונה", note:"הטכנולוגיה נחקרת כ־30 שנה. יתרונה: ייצור מהיר וללא צורך בנגיף חי. תופעות הלוואי דומות בטיבן לחיסונים אחרים." },
+  { name:"וקטור נגיפי", how:"משתמשים בנגיף אחר, לא־מזיק ומוחלש, כ׳שליח׳ (וקטור) שמכניס לתא את ההוראה לייצור חלבון הנגיף המבוקש. הווקטור עצמו אינו מתרבה ואינו גורם למחלה.", ex:"חלק מחיסוני קורונה ואבולה", note:"יציב יחסית ונוח ללוגיסטיקה. לעיתים המערכת מפתחת חסינות לווקטור עצמו." },
+];
+
+const HALL = [
+  { name:"ד״ר נועה לביא", role:"רופאת ילדים", initial:"נ", color:"#2bc4ba", parents:142, month:18, line:"מלווה ותיקה, תמיד זמינה לשאלה נוספת." },
+  { name:"ד״ר אמיר חדאד", role:"אפידמיולוג", initial:"א", color:"#6a86d6", parents:128, month:15, line:"מפרק מידע מבלבל לחתיכות פשוטות." },
+  { name:"מיכל רוזן", role:"סטודנטית לרפואה", initial:"מ", color:"#9b6dd6", parents:97, month:21, line:"הכי הרבה שיחות החודש." },
+  { name:"ד״ר יונתן שגב", role:"אימונולוג", initial:"י", color:"#0e9e95", parents:83, month:9, line:"" },
+  { name:"ד״ר לינה פארס", role:"רופאת משפחה", initial:"ל", color:"#e0a93f", parents:76, month:12, line:"" },
+  { name:"תומר בן-דוד", role:"סטודנט לרפואה", initial:"ת", color:"#d98a4a", parents:64, month:14, line:"" },
+  { name:"ד״ר סאלי מנסור", role:"רופאת ילדים", initial:"ס", color:"#b5468a", parents:51, month:8, line:"" },
+  { name:"רון אלקיים", role:"בריאות הציבור", initial:"ר", color:"#5b7a99", parents:39, month:6, line:"" },
+];
+
+const ANNOUNCEMENTS = [
+  { date:"2 ביולי", title:"מדריך שעלת עודכן", body:"הוספנו מחקר חדש על הגנת האם בהיריון למאגר הכלים." },
+  { date:"28 ביוני", title:"מפגש מתנדבים חודשי", body:"יום ג׳ הקרוב ב-20:00 בזום — נעבור על מקרים מהשטח ושאלות פתוחות." },
+  { date:"20 ביוני", title:"ברוכים הבאים, 6 מלווים חדשים", body:"הצטרפו אלינו השבוע. אמרו שלום בקבוצת הפייסבוק." },
+];
+
+const STATS = [
+  { value:"12", label:"הורים שליוויתי", sub:"מאז ההצטרפות" },
+  { value:"3", label:"שיחות החודש", sub:"פעילות כעת" },
+  { value:"4", label:"חודשי ותק", sub:"בקהילה" },
+  { value:"#24", label:"דירוג בהיכל", sub:"בדרך למעלה" },
+];
+
+const CATS = [
+  { id:"studies", label:"מחקרים לכל חיסון" },
+  { id:"answers", label:"תשובות מוכנות" },
+  { id:"myths", label:"מיתוסים ופייק נפוץ" },
+  { id:"development", label:"איך מפתחים חיסון" },
+  { id:"vtypes", label:"סוגי חיסונים" },
+  { id:"schedule", label:"לוח חיסונים" },
+  { id:"redline", label:"קו אדום" },
+  { id:"glossary", label:"מונחון" },
+];
+
+const ICONS = {
+  studies:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  answers:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  faq:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  schedule:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+};
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e){ s = {}; }
+    this.state = {
+      authed: !!s.authed,
+      user:"", pass:"", loginErr:"",
+      tab:"home",
+      readChapters: Array.isArray(s.readChapters) ? s.readChapters : [],
+      openChapter: null,
+      quizAnswers:{}, quizSubmitted:false, quizPassed: !!s.quizPassed,
+      charterChecked: !!s.trainingDone, charterName: s.charterName || "",
+      trainingDone: !!s.trainingDone,
+      cat:"studies", openVaccine:null, copiedId:null,
+      searchStudies:"", searchFaq:"", searchEthics:"", searchMyths:"", searchAnswers:"", ansGroup:"concerns",
+      journal: (s.journal && typeof s.journal==="object")
+        ? { talks:s.journal.talks||[], clips:s.journal.clips||[], studies:s.journal.studies||[], blocked:s.journal.blocked||[] }
+        : { talks:[], clips:[], studies:[], blocked:[] },
+      jtab:"talks", draftTalk:"", draftSnippet:{}, draftClipLabel:"", draftClipText:"",
+      draftBlockName:"", draftBlockReason:"", draftStudyTitle:"", draftStudySource:"", draftStudySum:"",
+      searchClips:"", searchSStudies:"",
+      userMyths: Array.isArray(s.userMyths) ? s.userMyths : [],
+      mythFormOpen:false, mf_claim:"", mf_type:"", mf_truth:"",
+      mythReportIdx:null, mr_text:"", mr_sentIdx:null,
+      ansProposeOpen:false, ap_concern:"", ap_answer:"", ansProposeSent:false,
+      glossProposeOpen:false, gp_term:"", gp_def:"", glossProposeSent:false,
+      userPhoto: s.userPhoto || "", photoPublic: s.photoPublic !== false, profileOpen:false,
+    };
+  }
+  persist(){
+    const s = this.state;
+    try { localStorage.setItem(STORE, JSON.stringify({
+      authed:s.authed, readChapters:s.readChapters, quizPassed:s.quizPassed,
+      trainingDone:s.trainingDone, charterName:s.charterName, journal:s.journal, userMyths:s.userMyths, userPhoto:s.userPhoto, photoPublic:s.photoPublic,
+    })); } catch(e){}
+  }
+
+  _uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  _saveJournal(mut){
+    this.setState((s)=>{
+      const j = { talks:s.journal.talks.slice(), clips:s.journal.clips.slice(), studies:s.journal.studies.slice(), blocked:(s.journal.blocked||[]).slice() };
+      mut(j, s);
+      return { journal:j };
+    }, ()=>this.persist());
+  }
+  addTalk(){
+    const t = this.state.draftTalk.trim(); if(!t) return;
+    const d = new Date().toLocaleDateString("he-IL", { day:"numeric", month:"long" });
+    this._saveJournal((j)=>{ j.talks.unshift({ id:this._uid(), label:t, date:d, status:"active", note:"", snippets:[] }); });
+    this.setState({ draftTalk:"" });
+  }
+  setTalkNote(id,v){ this._saveJournal((j)=>{ const t=j.talks.find(x=>x.id===id); if(t) t.note=v; }); }
+  toggleTalkStatus(id){ this._saveJournal((j)=>{ const t=j.talks.find(x=>x.id===id); if(t) t.status = t.status==="active"?"closed":"active"; }); }
+  deleteTalk(id){ this._saveJournal((j)=>{ j.talks=j.talks.filter(x=>x.id!==id); }); }
+  setDraftSnip(id,v){ this.setState((s)=>({ draftSnippet: Object.assign({}, s.draftSnippet, { [id]:v }) })); }
+  addSnippet(id){
+    const v=(this.state.draftSnippet[id]||"").trim(); if(!v) return;
+    this._saveJournal((j)=>{ const t=j.talks.find(x=>x.id===id); if(t) t.snippets.push({ id:this._uid(), text:v }); });
+    this.setState((s)=>({ draftSnippet: Object.assign({}, s.draftSnippet, { [id]:"" }) }));
+  }
+  deleteSnippet(tid,sid){ this._saveJournal((j)=>{ const t=j.talks.find(x=>x.id===tid); if(t) t.snippets=t.snippets.filter(x=>x.id!==sid); }); }
+  addClip(){
+    const l=this.state.draftClipLabel.trim(); const tx=this.state.draftClipText.trim(); if(!tx) return;
+    this._saveJournal((j)=>{ j.clips.unshift({ id:this._uid(), label:l||"קטע ללא שם", text:tx }); });
+    this.setState({ draftClipLabel:"", draftClipText:"" });
+  }
+  setClipLabel(id,v){ this._saveJournal((j)=>{ const c=j.clips.find(x=>x.id===id); if(c) c.label=v; }); }
+  deleteClip(id){ this._saveJournal((j)=>{ j.clips=j.clips.filter(x=>x.id!==id); }); }
+  saveStudy(st){
+    const key=st.source+"|"+st.title;
+    if(this.state.journal.studies.some(x=>x.key===key)) return;
+    this._saveJournal((j)=>{ j.studies.unshift({ id:this._uid(), key, title:st.title, source:st.source, year:st.year, sum:st.sum }); });
+  }
+  setStudyTitle(id,v){ this._saveJournal((j)=>{ const x=j.studies.find(y=>y.id===id); if(x) x.title=v; }); }
+  deleteStudy(id){ this._saveJournal((j)=>{ j.studies=j.studies.filter(x=>x.id!==id); }); }
+  addOwnStudy(){
+    const t=this.state.draftStudyTitle.trim(); if(!t) return;
+    this._saveJournal((j)=>{ j.studies.unshift({ id:this._uid(), key:"own_"+this._uid(), title:t, source:this.state.draftStudySource.trim()||"מקור אישי", year:"", sum:this.state.draftStudySum.trim() }); });
+    this.setState({ draftStudyTitle:"", draftStudySource:"", draftStudySum:"" });
+  }
+  addBlocked(){
+    const n=this.state.draftBlockName.trim(); if(!n) return;
+    const d = new Date().toLocaleDateString("he-IL", { day:"numeric", month:"long" });
+    this._saveJournal((j)=>{ j.blocked.unshift({ id:this._uid(), name:n, reason:this.state.draftBlockReason.trim(), date:d }); });
+    this.setState({ draftBlockName:"", draftBlockReason:"" });
+  }
+  deleteBlocked(id){ this._saveJournal((j)=>{ j.blocked=j.blocked.filter(x=>x.id!==id); }); }
+  lockEnabled(){ return this.props.lockToolsUntilTrained !== false; }
+  _go(tab){ this.setState({ tab }, ()=>{ try{ window.scrollTo(0,0); }catch(e){} }); }
+
+  doLogin(){
+    const { user, pass } = this.state;
+    if(user.trim().toLowerCase() === DEMO_USER && pass === DEMO_PASS){
+      this.setState({ authed:true, loginErr:"", tab:"home" }, ()=>this.persist());
+    } else {
+      this.setState({ loginErr:"שם המשתמש או הסיסמה שגויים. בדקו שוב." });
+    }
+  }
+  doLogout(){ this.setState({ authed:false, user:"", pass:"", loginErr:"" }, ()=>this.persist()); }
+
+  pickPhoto(){ if(this._photoInput) this._photoInput.click(); }
+  onPhotoFile(e){
+    const f = e.target.files && e.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{ this.setState({ userPhoto: String(rd.result), profileOpen:true }, ()=>this.persist()); };
+    rd.readAsDataURL(f);
+    e.target.value = "";
+  }
+  removePhoto(){ this.setState({ userPhoto:"" }, ()=>this.persist()); }
+  togglePhotoPublic(){ this.setState((s)=>({ photoPublic: !s.photoPublic }), ()=>this.persist()); }
+
+  toggleChapter(id){ this.setState((s)=>({ openChapter: s.openChapter===id ? null : id })); }
+  markRead(id){
+    this.setState((s)=>{
+      const has = s.readChapters.indexOf(id) >= 0;
+      const readChapters = has ? s.readChapters : s.readChapters.concat([id]);
+      // auto-advance to next unread chapter
+      let next = null;
+      for(const ch of CHAPTERS){ if(readChapters.indexOf(ch.id) < 0){ next = ch.id; break; } }
+      return { readChapters, openChapter: next };
+    }, ()=>this.persist());
+  }
+  allRead(){ return CHAPTERS.every((c)=> this.state.readChapters.indexOf(c.id) >= 0); }
+
+  setAns(qid, i){ if(this.state.quizPassed) return; this.setState((s)=>({ quizAnswers: Object.assign({}, s.quizAnswers, { [qid]: i }), quizSubmitted:false })); }
+  submitQuiz(){
+    const a = this.state.quizAnswers;
+    const answeredAll = QUIZ.every((q)=> typeof a[q.id] === "number");
+    if(!answeredAll){ this.setState({ quizSubmitted:true }); return; }
+    const passed = QUIZ.every((q)=> a[q.id] === q.correct);
+    this.setState({ quizSubmitted:true, quizPassed:passed }, ()=>this.persist());
+  }
+  retryQuiz(){ this.setState({ quizAnswers:{}, quizSubmitted:false, quizPassed:false }, ()=>this.persist()); }
+
+  finishTraining(){
+    if(this.state.quizPassed && this.state.charterChecked && this.state.charterName.trim()){
+      this.setState({ trainingDone:true, tab:"tools" }, ()=>{ this.persist(); try{ window.scrollTo(0,0); }catch(e){} });
+    }
+  }
+
+  copy(id, text){
+    const done=()=>{ this.setState({ copiedId:id }); clearTimeout(this._ct); this._ct=setTimeout(()=>this.setState({ copiedId:null }), 1600); };
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, ()=>this.fallbackCopy(text,done)); }
+      else this.fallbackCopy(text,done);
+    } catch(e){ this.fallbackCopy(text,done); }
+  }
+  fallbackCopy(text,done){
+    try { const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch(e){}
+    done();
+  }
+
+  // ---- style helpers ----
+  tabStyle(active, locked){
+    return { display:"inline-flex", alignItems:"center", gap:"6px", cursor:"pointer", border:"none",
+      borderRadius:"9999px", padding:"8px 16px", fontFamily:"var(--font-sans)", fontSize:"13.5px", fontWeight:"700",
+      background: active ? "var(--color-primary)" : "transparent",
+      color: active ? "var(--color-on-primary)" : (locked ? "rgba(234,241,246,0.55)" : "rgba(234,241,246,0.85)") };
+  }
+  chip(active){
+    return { cursor:"pointer", fontFamily:"var(--font-sans)", fontWeight:"700", fontSize:"14px", borderRadius:"9999px",
+      padding:"9px 17px", border: active ? "1px solid var(--color-primary)" : "1px solid rgba(21,35,92,0.14)",
+      background: active ? "var(--color-primary-pale)" : "var(--color-canvas)",
+      color: active ? "var(--color-ink-deep)" : "var(--color-ink)" };
+  }
+  numStyle(read){
+    return { flex:"0 0 auto", width:"34px", height:"34px", borderRadius:"11px", display:"flex", alignItems:"center",
+      justifyContent:"center", fontFamily:"var(--font-display)", fontWeight:"900", fontSize:"15px",
+      background: read ? "var(--color-primary)" : "var(--color-primary-pale)",
+      color: read ? "var(--color-on-primary)" : "var(--color-ink-deep)" };
+  }
+  caret(open){ return { flex:"0 0 auto", color:"var(--color-mute)", transition:"transform .16s ease", transform: open ? "rotate(180deg)" : "none" }; }
+  readBtn(read){
+    return { alignSelf:"flex-start", marginTop:"4px", cursor: read ? "default":"pointer", display:"inline-flex", alignItems:"center", gap:"7px",
+      border:"none", borderRadius:"9999px", padding:"9px 18px", fontFamily:"var(--font-sans)", fontSize:"13.5px", fontWeight:"700",
+      background: read ? "var(--color-primary-pale)" : "var(--color-ink)",
+      color: read ? "var(--color-ink-deep)" : "#fff" };
+  }
+  optStyle(state){
+    // state: 'neutral' | 'sel' | 'correct' | 'wrong'
+    const base = { width:"100%", textAlign:"right", cursor:"pointer", display:"flex", alignItems:"center", gap:"11px",
+      borderRadius:"13px", padding:"13px 15px", fontFamily:"var(--font-sans)", fontSize:"14.5px", fontWeight:"600", background:"var(--color-canvas)" };
+    if(state==="correct") return Object.assign(base,{ border:"1.5px solid var(--color-positive)", background:"rgba(46,173,75,0.07)", color:"var(--color-positive-deep)" });
+    if(state==="wrong") return Object.assign(base,{ border:"1.5px solid var(--color-negative)", background:"rgba(208,50,56,0.06)", color:"var(--color-negative-deep)" });
+    if(state==="sel") return Object.assign(base,{ border:"1.5px solid var(--color-primary)", background:"var(--color-primary-pale)", color:"var(--color-ink)" });
+    return Object.assign(base,{ border:"1px solid rgba(21,35,92,0.14)", color:"var(--color-ink)" });
+  }
+  dot(state){
+    const base = { flex:"0 0 auto", width:"18px", height:"18px", borderRadius:"9999px", border:"1.5px solid rgba(21,35,92,0.3)" };
+    if(state==="correct"||state==="sel") return Object.assign({}, base, { border:"5px solid var(--color-primary)" });
+    if(state==="wrong") return Object.assign({}, base, { border:"5px solid var(--color-negative)" });
+    return base;
+  }
+  copyStyleObj(copied, onDark){
+    return { alignSelf:"flex-start", marginTop:"2px", cursor:"pointer", display:"inline-flex", alignItems:"center", gap:"7px",
+      border: copied ? "1px solid var(--color-primary)" : "1px solid rgba(21,35,92,0.16)",
+      borderRadius:"9999px", padding:"8px 16px", fontFamily:"var(--font-sans)", fontSize:"13.5px", fontWeight:"700",
+      background: copied ? "var(--color-primary-pale)" : "var(--color-canvas)",
+      color: copied ? "var(--color-ink-deep)" : "var(--color-ink)" };
+  }
+
+  renderVals(){
+    const s = this.state;
+    const locked = this.lockEnabled() && !s.trainingDone;
+    const allRead = this.allRead();
+    const readCount = s.readChapters.length;
+
+    // progress: chapters (5) + quiz + charter = 7 steps
+    let done = readCount;
+    if(s.quizPassed) done += 1;
+    if(s.trainingDone) done += 1;
+    const total = CHAPTERS.length + 2;
+    const pct = Math.round((done/total)*100);
+
+    // quiz mapping
+    const quiz = QUIZ.map((q, qi)=>({
+      num: qi+1, question:q.question,
+      options: q.options.map((opt, i)=>{
+        const sel = s.quizAnswers[q.id] === i;
+        let state = sel ? "sel" : "neutral";
+        let showMark=false, mark="", markColor="";
+        if(s.quizSubmitted){
+          if(i===q.correct){ state="correct"; showMark=true; mark="✓"; markColor="var(--color-positive-deep)"; }
+          else if(sel){ state="wrong"; showMark=true; mark="✕"; markColor="var(--color-negative-deep)"; }
+        }
+        return { label:opt, onClick:()=>this.setAns(q.id,i), style:this.optStyle(state), dotStyle:this.dot(state),
+          showMark, mark, markStyle:{ fontWeight:"800", color:markColor } };
+      }),
+    }));
+
+    const answeredAll = QUIZ.every((q)=> typeof s.quizAnswers[q.id] === "number");
+    let quizResult="", quizResultStyle={};
+    if(s.quizSubmitted){
+      if(s.quizPassed){ quizResult="כל הכבוד — עברתם! אפשר להמשיך לחתימה על האמנה."; quizResultStyle={ fontSize:"14.5px", fontWeight:"700", color:"var(--color-positive-deep)", background:"rgba(46,173,75,0.08)", borderRadius:"12px", padding:"12px 15px" }; }
+      else if(!answeredAll){ quizResult="נשארו שאלות לא מסומנות — סמנו תשובה לכל שאלה."; quizResultStyle={ fontSize:"14.5px", fontWeight:"700", color:"var(--color-warning-deep)", background:"rgba(255,209,26,0.14)", borderRadius:"12px", padding:"12px 15px" }; }
+      else { quizResult="חלק מהתשובות לא מדויקות. עברו על המסומנות ונסו שוב."; quizResultStyle={ fontSize:"14.5px", fontWeight:"700", color:"var(--color-negative-deep)", background:"rgba(208,50,56,0.06)", borderRadius:"12px", padding:"12px 15px" }; }
+    }
+
+    // vaccines
+    const savedKeys = s.journal.studies.map((x)=>x.key);
+    const vaccines = VACC.map((v)=>({
+      he:v.he, color:v.color, count:v.studies.length,
+      open: s.openVaccine === v.key,
+      onToggle: ()=>this.setState((st)=>({ openVaccine: st.openVaccine===v.key ? null : v.key })),
+      caretStyle: this.caret(s.openVaccine===v.key),
+      studies: v.studies.map((st, i)=>{
+        const cid = "st_"+v.key+"_"+i;
+        const copied = s.copiedId===cid;
+        const saved = savedKeys.indexOf(st.source+"|"+st.title) >= 0;
+        return { title:st.title, source:st.source, year:st.year, sum:st.sum,
+          onCopy:()=>this.copy(cid, st.title+" — "+st.source+", "+st.year+". "+st.sum),
+          copyStyle:this.copyStyleObj(copied), copyLabel: copied ? "הועתק ✓" : "העתקת ציטוט",
+          onSave:()=>this.saveStudy({ title:st.title, source:st.source, year:st.year, sum:st.sum }),
+          saved, saveLabel: saved ? "נשמר ליומן ✓" : "שמירה ליומן", saveStyle:this.copyStyleObj(saved) };
+      }),
+    }));
+
+    // journal
+    const draftSnippet = s.draftSnippet || {};
+    const talks = s.journal.talks.map((t)=>({
+      id:t.id, label:t.label, date:t.date,
+      isActive: t.status==="active",
+      statusLabel: t.status==="active" ? "פעילה" : "נסגרה",
+      statusStyle: { cursor:"pointer", border:"none", borderRadius:"9999px", padding:"5px 13px", fontFamily:"var(--font-sans)", fontSize:"12.5px", fontWeight:"700",
+        background: t.status==="active" ? "var(--color-primary-pale)" : "var(--color-canvas-soft)",
+        color: t.status==="active" ? "var(--color-ink-deep)" : "var(--color-mute)" },
+      onToggleStatus:()=>this.toggleTalkStatus(t.id),
+      onDelete:()=>this.deleteTalk(t.id),
+      note:t.note, onNote:(e)=>this.setTalkNote(t.id, e.target.value),
+      draftSnip: draftSnippet[t.id] || "",
+      onDraftSnip:(e)=>this.setDraftSnip(t.id, e.target.value),
+      onAddSnip:()=>this.addSnippet(t.id),
+      hasSnippets: t.snippets.length>0,
+      snippets: t.snippets.map((sn)=>{
+        const copied = s.copiedId==="snip_"+sn.id;
+        return { text:sn.text, onCopy:()=>this.copy("snip_"+sn.id, sn.text),
+          copyStyle:this.copyStyleObj(copied), copyLabel: copied ? "הועתק ✓" : "העתקה",
+          onDelete:()=>this.deleteSnippet(t.id, sn.id) };
+      }),
+    }));
+    const clips = s.journal.clips.map((c)=>{
+      const copied = s.copiedId==="clip_"+c.id;
+      return { id:c.id, label:c.label, text:c.text,
+        onLabel:(e)=>this.setClipLabel(c.id, e.target.value),
+        onCopy:()=>this.copy("clip_"+c.id, c.text), copyStyle:this.copyStyleObj(copied), copyLabel: copied ? "הועתק ✓" : "העתקת הקטע",
+        onDelete:()=>this.deleteClip(c.id) };
+    });
+    const savedStudies = s.journal.studies.map((x)=>{
+      const copied = s.copiedId==="sv_"+x.id;
+      return { id:x.id, title:x.title, source:x.source, year:x.year, sum:x.sum,
+        onTitle:(e)=>this.setStudyTitle(x.id, e.target.value),
+        onCopy:()=>this.copy("sv_"+x.id, x.title+" — "+x.source+", "+x.year+". "+x.sum), copyStyle:this.copyStyleObj(copied), copyLabel: copied ? "הועתק ✓" : "העתקת ציטוט",
+        onDelete:()=>this.deleteStudy(x.id) };
+    });
+
+    const ANS_GROUPS = [
+      { id:"concerns", label:"חששות נפוצים", list:ANSWERS.map(a=>({ title:a.concern, body:a.answer })) },
+      { id:"ethics", label:"שאלות אתיות", list:ETHICS.map(e=>({ title:e.q, body:e.a })) },
+      { id:"situations", label:"מצבי שיחה", list:FAQ.map(f=>({ title:f.q, body:f.approach })) },
+    ];
+    const curGroup = ANS_GROUPS.find(g=>g.id===s.ansGroup) || ANS_GROUPS[0];
+    const qA = s.searchAnswers.trim().toLowerCase();
+    const answerItems = curGroup.list
+      .map((it, i)=>{ const cid="ans_"+s.ansGroup+"_"+i; const copied = s.copiedId===cid;
+        return { title:it.title, body:it.body, onCopy:()=>this.copy(cid, it.body),
+          copyStyle:this.copyStyleObj(copied), copyLabel: copied ? "הועתק ✓" : "העתקת התשובה", notCopied: !copied }; })
+      .filter(it=> qA ? ((it.title||"").toLowerCase().indexOf(qA)>=0 || (it.body||"").toLowerCase().indexOf(qA)>=0) : true);
+    const ansGroupChips = ANS_GROUPS.map(g=>({ label:g.label+" · "+g.list.length, style:this.chip(s.ansGroup===g.id),
+      onClick:()=>this.setState({ ansGroup:g.id }) }));
+
+    const schedule = SCHEDULE.map((r, i)=>({
+      age:r.age, vaccines:r.vaccines,
+      style:{ display:"flex", gap:"14px", alignItems:"flex-start", padding:"14px 20px",
+        borderBottom: i < SCHEDULE.length-1 ? "1px solid rgba(21,35,92,0.07)" : "none",
+        background: i % 2 ? "rgba(234,241,246,0.4)" : "transparent" },
+    }));
+
+    const openTool = (cat)=>{ if(locked){ this._go("training"); } else { this.setState({ tab:"tools", cat }, ()=>{ try{ window.scrollTo(0,0); }catch(e){} }); } };
+
+    const medal = ["#FFD166","#c7ccd8","#d98a4a"];
+    const hall = HALL.map((m, i)=>({
+      rank:i+1, name:m.name, role:m.role, initial:m.initial, color:m.color, parents:m.parents, month:m.month,
+      rankStyle:{ flex:"0 0 auto", width:"30px", height:"30px", borderRadius:"9px", display:"flex", alignItems:"center",
+        justifyContent:"center", fontFamily:"var(--font-display)", fontWeight:"900", fontSize:"14px",
+        background: i<3 ? medal[i] : "var(--color-canvas-soft)", color: i<3 ? "#15235c" : "var(--color-mute)" },
+      rowStyle:{ display:"flex", alignItems:"center", gap:"14px", padding:"14px 18px",
+        borderBottom: i < HALL.length-1 ? "1px solid rgba(21,35,92,0.07)" : "none" },
+    }));
+    const podium = { first:HALL[0], second:HALL[1], third:HALL[2] };
+
+    // search filters
+    const inc = (hay, q)=> (hay||"").toLowerCase().indexOf(q)>=0;
+    const qS = s.searchStudies.trim().toLowerCase();
+    const vaccinesF = qS ? vaccines.filter(v=> inc(v.he,qS) || v.studies.some(st=> inc(st.title,qS)||inc(st.sum,qS)||inc(st.source,qS))) : vaccines;
+    const qM = s.searchMyths.trim().toLowerCase();
+    const allMyths = [].concat(
+      s.userMyths.map((m,ui)=>({ type:m.type||"תרומת מתנדב", claim:m.claim, truth:m.truth, _key:"u"+ui, userAdded:true })),
+      MYTHS.map((m,bi)=>({ type:m.type, claim:m.claim, truth:m.truth, _key:"b"+bi, userAdded:false }))
+    );
+    const mythsPre = qM ? allMyths.filter(m=> inc(m.claim,qM)||inc(m.truth,qM)||inc(m.type,qM)) : allMyths;
+    const mythsF = mythsPre.map(m=>({
+      type:m.type, claim:m.claim, truth:m.truth, userAdded:m.userAdded,
+      reportOpen: s.mythReportIdx===m._key, reportSent: s.mr_sentIdx===m._key,
+      onReport:()=>this.setState(st=>({ mythReportIdx: st.mythReportIdx===m._key?null:m._key, mr_text:"", mr_sentIdx:null })),
+      onSendReport:()=>{ if((s.mr_text||"").trim()) this.setState({ mythReportIdx:null, mr_sentIdx:m._key, mr_text:"" }); },
+    }));
+    const qC = s.searchClips.trim().toLowerCase();
+    const clipsF = qC ? clips.filter(c=> inc(c.label,qC)||inc(c.text,qC)) : clips;
+    const qSS = s.searchSStudies.trim().toLowerCase();
+    const savedStudiesF = qSS ? savedStudies.filter(x=> inc(x.title,qSS)||inc(x.source,qSS)||inc(x.sum,qSS)) : savedStudies;
+    const blocked = (s.journal.blocked||[]).map((b)=>({ id:b.id, name:b.name, reason:b.reason, date:b.date, onDelete:()=>this.deleteBlocked(b.id) }));
+
+    const cats = CATS.map((c)=>({ label:c.label, style:this.chip(s.cat===c.id), onClick:()=>this.setState({ cat:c.id, openVaccine:null }) }));
+
+    // home stats derived from the volunteer's own journal (היומן שלי)
+    const _talks = s.journal.talks || [];
+    const _curMonth = new Date().toLocaleDateString("he-IL", { month:"long" });
+    const _monthTalks = _talks.filter(t=> (t.date||"").indexOf(_curMonth) >= 0).length;
+    const _activeTalks = _talks.filter(t=> t.status==="active").length;
+    const dynStats = [
+      { value:String(_talks.length), label:"הורים שליוויתי", sub:"לפי היומן שלי" },
+      { value:String(_monthTalks), label:"שיחות החודש", sub: _activeTalks?(_activeTalks+" פעילות כעת"):"לפי היומן שלי" },
+      STATS[2], STATS[3],
+    ];
+
+    return {
+      // view switches
+      showLogin: !s.authed,
+      showApp: s.authed,
+      isHome: s.tab==="home", isTraining: s.tab==="training", isTools: s.tab==="tools", isHall: s.tab==="hall", isJournal: s.tab==="journal",
+      // login
+      user:s.user, pass:s.pass, loginErr:s.loginErr, showDemo: this.props.showDemoCredentials !== false,
+      onUser:(e)=>this.setState({ user:e.target.value, loginErr:"" }),
+      onPass:(e)=>this.setState({ pass:e.target.value, loginErr:"" }),
+      onKey:(e)=>{ if(e.key==="Enter") this.doLogin(); },
+      doLogin:()=>this.doLogin(), doLogout:()=>this.doLogout(),
+      photoInputRef:(el)=>{ this._photoInput = el; },
+      noPhoto: !s.userPhoto, hasPhoto: !!s.userPhoto,
+      avatarStyle: Object.assign({ position:"relative", width:"34px", height:"34px", borderRadius:"9999px", border:"none", padding:0, cursor:"pointer", background:"var(--color-primary)", color:"var(--color-on-primary)", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"var(--font-display)", fontWeight:"900", fontSize:"15px", overflow:"hidden" }, s.userPhoto ? { backgroundImage:"url('"+s.userPhoto+"')", backgroundSize:"cover", backgroundPosition:"center" } : {}),
+      avatarStyleLg: Object.assign({ width:"52px", height:"52px", borderRadius:"9999px", flex:"0 0 auto", background:"var(--color-primary)", color:"var(--color-on-primary)", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"var(--font-display)", fontWeight:"900", fontSize:"20px", overflow:"hidden" }, s.userPhoto ? { backgroundImage:"url('"+s.userPhoto+"')", backgroundSize:"cover", backgroundPosition:"center" } : {}),
+      profileOpen:s.profileOpen, openProfile:()=>this.setState(st=>({ profileOpen:!st.profileOpen })), closeProfile:()=>this.setState({ profileOpen:false }),
+      pickPhoto:()=>this.pickPhoto(), onPhotoFile:(e)=>this.onPhotoFile(e), removePhoto:()=>this.removePhoto(),
+      photoBtnLabel: s.userPhoto ? "החלפת התמונה" : "העלאת תמונה",
+      photoPublic:s.photoPublic, togglePhotoPublic:()=>this.togglePhotoPublic(),
+      publicBox:{ flex:"0 0 auto", width:"20px", height:"20px", borderRadius:"6px", marginTop:"1px", display:"flex", alignItems:"center", justifyContent:"center",
+        border: s.photoPublic ? "none" : "1.5px solid rgba(21,35,92,0.3)", background: s.photoPublic ? "var(--color-primary)" : "transparent" },
+      // nav
+      goHome:()=>this._go("home"), goTraining:()=>this._go("training"), goTools:()=>this._go("tools"), goHall:()=>this._go("hall"), goJournal:()=>this._go("journal"),
+      goJournalLink:(e)=>{ if(e&&e.preventDefault) e.preventDefault(); this._go("journal"); },
+      tabHomeStyle:this.tabStyle(s.tab==="home",false),
+      tabTrainStyle:this.tabStyle(s.tab==="training",false),
+      tabToolsStyle:this.tabStyle(s.tab==="tools",locked),
+      tabHallStyle:this.tabStyle(s.tab==="hall",false),
+      tabJournalStyle:this.tabStyle(s.tab==="journal",false),
+      trainingDone:s.trainingDone, trainingNotDone: !s.trainingDone,
+      toolsLocked:locked, toolsOpen: !locked,
+      // home
+      progressPct:pct, progressLabel: done+" מתוך "+total+" הושלמו",
+      trainingCta: readCount===0 ? "התחלת ההדרכה" : "המשך ההדרכה",
+      openStudies:()=>openTool("studies"), openAnswers:()=>openTool("answers"),
+      openFaq:()=>openTool("answers"), openSchedule:()=>openTool("schedule"),
+      // training - chapters
+      chapters: CHAPTERS.map((c, i)=>{
+        const read = s.readChapters.indexOf(c.id) >= 0;
+        return { num:i+1, title:c.title, sub:c.sub, body:c.body,
+          open: s.openChapter===c.id, onToggle:()=>this.toggleChapter(c.id),
+          numStyle:this.numStyle(read), caretStyle:this.caret(s.openChapter===c.id),
+          onRead:()=>this.markRead(c.id), readBtnStyle:this.readBtn(read),
+          readLabel: read ? "נקרא ✓" : "סימון כנקרא" };
+      }),
+      // training - quiz
+      quiz, quizAvailable: allRead, quizLockedMsg: !allRead,
+      quizNotPassed: !s.quizPassed, showRetry: s.quizSubmitted && !s.quizPassed,
+      quizResult, quizResultStyle,
+      submitQuiz:()=>this.submitQuiz(), retryQuiz:()=>this.retryQuiz(),
+      submitQuizStyle:{ cursor:"pointer", border:"none", borderRadius:"9999px", padding:"12px 24px",
+        fontFamily:"var(--font-sans)", fontSize:"14.5px", fontWeight:"700", background:"var(--color-primary)", color:"var(--color-on-primary)" },
+      quizWrapStyle:{ marginTop:"22px", background:"var(--color-canvas)", border:"1px solid rgba(21,35,92,0.07)",
+        borderRadius:"22px", padding:"clamp(20px,3vw,28px)", opacity: allRead ? 1 : 0.75 },
+      // training - charter
+      charterAvailable: s.quizPassed, charterLockedMsg: !s.quizPassed,
+      charterChecked:s.charterChecked, charterName:s.charterName,
+      toggleCharter:()=>this.setState((st)=>({ charterChecked: !st.charterChecked })),
+      onCharterName:(e)=>this.setState({ charterName:e.target.value }),
+      charterBox:{ flex:"0 0 auto", width:"24px", height:"24px", borderRadius:"7px", marginTop:"1px", display:"flex",
+        alignItems:"center", justifyContent:"center", transition:"all .15s ease",
+        border: s.charterChecked ? "1px solid var(--color-primary)" : "1.5px solid rgba(255,255,255,0.4)",
+        background: s.charterChecked ? "var(--color-primary)" : "rgba(255,255,255,0.06)" },
+      finishTraining:()=>this.finishTraining(),
+      finishStyle:{ marginTop:"4px", display:"inline-flex", alignItems:"center", justifyContent:"center", gap:"8px",
+        border:"none", borderRadius:"9999px", padding:"14px 24px", fontFamily:"var(--font-sans)", fontSize:"15.5px", fontWeight:"700",
+        cursor:(s.charterChecked && s.charterName.trim())?"pointer":"not-allowed",
+        background:(s.charterChecked && s.charterName.trim())?"var(--color-primary)":"rgba(255,255,255,0.12)",
+        color:(s.charterChecked && s.charterName.trim())?"var(--color-on-primary)":"rgba(234,241,246,0.5)" },
+      charterWrapStyle:{ marginTop:"18px", background:"var(--color-ink)", borderRadius:"22px",
+        padding:"clamp(20px,3vw,28px)", opacity: s.quizPassed ? 1 : 0.75 },
+      // tools
+      cats,
+      catStudies: s.cat==="studies", catAnswers: s.cat==="answers",
+      catMyths: s.cat==="myths", catDevelopment: s.cat==="development", catVtypes: s.cat==="vtypes", catSchedule: s.cat==="schedule", catRedline: s.cat==="redline", catGlossary: s.cat==="glossary",
+      vaccines: vaccinesF, studiesNoResults: !!qS && vaccinesF.length===0, searchStudies:s.searchStudies, onSearchStudies:(e)=>this.setState({ searchStudies:e.target.value }),
+      answers: answerItems, ansGroupChips, ansNoResults: !!qA && answerItems.length===0,
+      searchAnswers:s.searchAnswers, onSearchAnswers:(e)=>this.setState({ searchAnswers:e.target.value }),
+      myths:mythsF, mythsNoResults: !!qM && mythsF.length===0, searchMyths:s.searchMyths, onSearchMyths:(e)=>this.setState({ searchMyths:e.target.value }),
+      mythFormOpen:s.mythFormOpen, mf_claim:s.mf_claim, mf_type:s.mf_type, mf_truth:s.mf_truth,
+      toggleMythForm:()=>this.setState(st=>({ mythFormOpen:!st.mythFormOpen })),
+      onMfClaim:(e)=>this.setState({ mf_claim:e.target.value }), onMfType:(e)=>this.setState({ mf_type:e.target.value }), onMfTruth:(e)=>this.setState({ mf_truth:e.target.value }),
+      mythFormValid: !!(s.mf_claim.trim() && s.mf_truth.trim()),
+      addMyth:()=>{ if(s.mf_claim.trim() && s.mf_truth.trim()){ this.setState(st=>({ userMyths:[{ claim:st.mf_claim.trim(), type:(st.mf_type.trim()||"תרומת מתנדב"), truth:st.mf_truth.trim() }].concat(st.userMyths), mythFormOpen:false, mf_claim:"", mf_type:"", mf_truth:"" }), ()=>this.persist()); } },
+      mr_text:s.mr_text, onMrText:(e)=>this.setState({ mr_text:e.target.value }),
+      development:DEVELOPMENT, devNote:DEV_NOTE, fundNote:FUND_NOTE, covidTitle:COVID_NOTE.title, covidBody:COVID_NOTE.body, covidCut:COVID_NOTE.cut, covidKept:COVID_NOTE.kept, vtypes:VTYPES,
+      schedule, redlines:REDLINE, glossary:GLOSSARY,
+      ansProposeOpen:s.ansProposeOpen, ap_concern:s.ap_concern, ap_answer:s.ap_answer, ansProposeSent:s.ansProposeSent,
+      toggleAnsPropose:()=>this.setState(st=>({ ansProposeOpen:!st.ansProposeOpen, ansProposeSent:false })),
+      onApConcern:(e)=>this.setState({ ap_concern:e.target.value }), onApAnswer:(e)=>this.setState({ ap_answer:e.target.value }),
+      ansProposeValid: !!(s.ap_concern.trim() && s.ap_answer.trim()),
+      sendAnsPropose:()=>{ if(s.ap_concern.trim() && s.ap_answer.trim()){ this.setState({ ansProposeSent:true, ansProposeOpen:false, ap_concern:"", ap_answer:"" }); } },
+      glossProposeOpen:s.glossProposeOpen, gp_term:s.gp_term, gp_def:s.gp_def, glossProposeSent:s.glossProposeSent,
+      toggleGlossPropose:()=>this.setState(st=>({ glossProposeOpen:!st.glossProposeOpen, glossProposeSent:false })),
+      onGpTerm:(e)=>this.setState({ gp_term:e.target.value }), onGpDef:(e)=>this.setState({ gp_def:e.target.value }),
+      glossProposeValid: !!(s.gp_term.trim() && s.gp_def.trim()),
+      sendGlossPropose:()=>{ if(s.gp_term.trim() && s.gp_def.trim()){ this.setState({ glossProposeSent:true, glossProposeOpen:false, gp_term:"", gp_def:"" }); } },
+      // hall of fame + community + stats
+      hall, podium, announcements:ANNOUNCEMENTS, stats:dynStats, charter:CHARTER,
+      // journal
+      jTalks: s.jtab==="talks", jClips: s.jtab==="clips", jStudies: s.jtab==="studies", jBlocked: s.jtab==="blocked",
+      jChips: [
+        { label:"שיחות · "+talks.length, style:this.chip(s.jtab==="talks"), onClick:()=>this.setState({ jtab:"talks" }) },
+        { label:"קטעים לשימוש חוזר · "+clips.length, style:this.chip(s.jtab==="clips"), onClick:()=>this.setState({ jtab:"clips" }) },
+        { label:"מחקרים שמורים · "+savedStudies.length, style:this.chip(s.jtab==="studies"), onClick:()=>this.setState({ jtab:"studies" }) },
+        { label:"הורים חסומים · "+blocked.length, style:this.chip(s.jtab==="blocked"), onClick:()=>this.setState({ jtab:"blocked" }) },
+      ],
+      talks, talksEmpty: talks.length===0,
+      clips: clipsF, clipsEmpty: clips.length===0, clipsNoResults: clips.length>0 && clipsF.length===0,
+      savedStudies: savedStudiesF, savedStudiesEmpty: savedStudies.length===0, sStudiesNoResults: savedStudies.length>0 && savedStudiesF.length===0,
+      blocked, blockedEmpty: blocked.length===0,
+      draftTalk: s.draftTalk, onDraftTalk:(e)=>this.setState({ draftTalk:e.target.value }), addTalk:()=>this.addTalk(),
+      draftClipLabel: s.draftClipLabel, onDraftClipLabel:(e)=>this.setState({ draftClipLabel:e.target.value }),
+      draftClipText: s.draftClipText, onDraftClipText:(e)=>this.setState({ draftClipText:e.target.value }), addClip:()=>this.addClip(),
+      draftStudyTitle: s.draftStudyTitle, onDraftStudyTitle:(e)=>this.setState({ draftStudyTitle:e.target.value }),
+      draftStudySource: s.draftStudySource, onDraftStudySource:(e)=>this.setState({ draftStudySource:e.target.value }),
+      draftStudySum: s.draftStudySum, onDraftStudySum:(e)=>this.setState({ draftStudySum:e.target.value }), addOwnStudy:()=>this.addOwnStudy(),
+      draftBlockName: s.draftBlockName, onDraftBlockName:(e)=>this.setState({ draftBlockName:e.target.value }),
+      draftBlockReason: s.draftBlockReason, onDraftBlockReason:(e)=>this.setState({ draftBlockReason:e.target.value }), addBlocked:()=>this.addBlocked(),
+      searchClips: s.searchClips, onSearchClips:(e)=>this.setState({ searchClips:e.target.value }),
+      searchSStudies: s.searchSStudies, onSearchSStudies:(e)=>this.setState({ searchSStudies:e.target.value }),
+      goStudiesTool: ()=>openTool("studies"),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+/* Zrikademia — landing page theme.
+   Takes the shared design tokens (colors / spacing / radius from ../styles.css) and
+   dresses them for a Hebrew RTL emotional product: heavy Rubik display + Heebo body,
+   plus palette overrides applied at runtime by the page (see index.html). */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,500;0,700;0,900;1,500&family=Heebo:wght@400;500;700&display=swap");
+
+:root {
+  /* Override the two font tokens for Hebrew. Bundle components read these,
+     so Buttons / Cards / Badges re-theme automatically. */
+  --font-display: "Rubik", system-ui, sans-serif;
+  --font-sans: "Heebo", system-ui, sans-serif;
+
+  /* Soft warmth accents available to the page (peach is illustrative only). */
+  --z-peach: #ffc091;
+  --z-cyan: #38c8ff;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas-soft);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+html { overflow-x: hidden; max-width: 100%; }
+
+/* Scroll-reveal: content paints in from the start edge (RTL = from the right). */
+.reveal {
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 600ms cubic-bezier(.22,.61,.36,1), transform 600ms cubic-bezier(.22,.61,.36,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .bob { animation: none !important; }
+  .q-bubbles { display: none !important; }
+}
+/* Floating hero question bubbles. On phones they shrink and tuck into Zriki's
+   corners (staggered timing keeps at most ~1–2 on screen at once, so no crowding). */
+@media (max-width: 760px) {
+  .qb { max-width: 44vw !important; font-size: 12px !important; padding: 7px 11px !important;
+        line-height: 1.3 !important; box-shadow: 0 8px 20px rgba(15,35,92,0.18) !important; }
+  .qb-0 { top: 2% !important;    inset-inline-end: 0 !important;   inset-inline-start: auto !important; }
+  .qb-1 { top: 14% !important;   inset-inline-start: 0 !important; inset-inline-end: auto !important; }
+  .qb-2 { bottom: 20% !important; inset-inline-start: 0 !important; inset-inline-end: auto !important; }
+  .qb-3 { bottom: 4% !important;  inset-inline-end: 0 !important;   inset-inline-start: auto !important; }
+}
+@keyframes qbubble {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.94); }
+  6%   { opacity: 1; transform: translateY(0) scale(1); }
+  30%  { opacity: 1; transform: translateY(0) scale(1); }
+  38%  { opacity: 0; transform: translateY(10px) scale(0.94); }
+  100% { opacity: 0; transform: translateY(10px) scale(0.94); }
+}
+.qb { opacity: 0; animation: qbubble 12s ease-in-out infinite; will-change: opacity, transform; }
+
+/* Zriki's gentle hover bob */
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
+.bob { animation: bob 4.5s ease-in-out infinite; transform-origin: center; }
+
+/* Superhero float — pure vertical hover */
+@keyframes heroFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+.hero-float { animation: heroFloat 3.6s ease-in-out infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .hero-float { animation: none !important; } }
+
+/* Diagonal running manifesto text behind the hero */
+@keyframes drift-a { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes drift-b { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.hero-bg {
+  position: absolute; inset: -25% -30%; z-index: 0; pointer-events: none; user-select: none;
+  display: flex; flex-direction: column; gap: 4px; justify-content: center;
+  transform: rotate(-15deg);
+}
+.hero-bg .row {
+  white-space: nowrap; font-family: var(--font-display); font-weight: 900;
+  font-size: 44px; line-height: 1.5; letter-spacing: 1px; color: var(--color-ink);
+  opacity: 0.05; will-change: transform;
+}
+.hero-bg .row.a { animation: drift-a 40s linear infinite; }
+.hero-bg .row.b { animation: drift-b 52s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-bg .row { animation: none !important; } }
+
+/* Link reset */
+a { color: inherit; }
+
+/* ---- Mobile tuning ---- */
+@media (max-width: 760px) {
+  /* tighter horizontal padding so cards/sections breathe on small screens */
+  section { padding-left: 18px !important; padding-right: 18px !important; }
+  nav { padding-left: 16px !important; padding-right: 16px !important; }
+  /* stack the nav into clean centered rows instead of a spread-out wrap */
+  .znav { flex-direction: column !important; align-items: stretch !important; gap: 12px !important; }
+  .znav-brand { justify-content: center !important; }
+  .znav-actions { justify-content: center !important; width: 100%; }
+  .znav-actions button { flex: 1 1 auto; }
+  /* the toggle spans full width and its two options split evenly */
+  .znav-toggle { display: flex !important; width: 100%; }
+  .znav-toggle button { flex: 1 1 0; padding-left: 8px !important; padding-right: 8px !important; }
+}
+@media (max-width: 600px) {
+  /* the diagonal manifesto text is huge on desktop — shrink so it doesn't dominate */
+  .hero-bg .row { font-size: 30px; }
+  /* palette dock can crowd the CTA on phones — make it more compact */
+  .palette-dock { inset-block-end: 12px; inset-inline-start: 12px; padding: 6px 10px 6px 8px; }
+  .palette-dock b { display: none; }
+}
+/* The scroll-reveal offset must never create horizontal scroll */
+.reveal { will-change: transform; }
+/* keep nav action buttons on a single line each */
+.znav-actions button { white-space: nowrap; }
