@@ -64,7 +64,7 @@
 
   <main class="z-main" style="max-width:1280px;margin:0 auto;padding:30px 26px 64px;">
     <div style="margin-bottom:22px;">
-      <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 13px;border-radius:9999px;margin-bottom:12px;">מהיום, מי שמפחד מחיסונים <u>רק</u>&nbsp;הווירוסים והחיידקים</span>
+      <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 13px;border-radius:9999px;margin-bottom:12px;">מהיום, מי שמפחד מחיסונים הם&nbsp;<u>רק</u>&nbsp;הווירוסים והחיידקים</span>
       <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.06;letter-spacing:-1px;margin:0;">ספריית המחלות והחיסונים</h1>
       <p style="font-size:17px;line-height:1.6;color:var(--color-body);margin:10px 0 0;max-width:640px;">כאן אפשר להתעמק בקצב שלכם במחלות ובחיסונים השונים מפניהם. בחרו מחלה מהרשימה — וקראו מה היא עושה, מה החיסון מציע, והשוו בעצמכם מה עדיף. <br>ניתן לבחור מלוח החיסונים חיסון ספציפי ולגשת דרכו למחלות נגדן הוא מחסן.</p>
     </div>
@@ -101,6 +101,10 @@
         </sc-for>
       </div>
     </div>
+    </div>
+
+    <div style="margin:-6px 0 18px;font-size:12px;color:var(--color-mute);line-height:1.5;max-width:760px;">
+      <span style="color:#9a1f3a;font-weight:700;">בקסרו*</span> (מנינגוקוק B): מומלץ על ידי משרד הבריאות מגיל חודשיים, אך אינו כלול בשגרה הממומנת — ניתן בקופת חולים בתשלום (ייתכן סבסוד בביטוח משלים).
     </div>
 
     <!-- filters -->
@@ -475,7 +479,7 @@
 const VAX_HE = {
   "MMRV":"המרובע (MMRV)", "IPV":"פוליו (IPV)", "Rotavirus":"רוטה-וירוס", "Hep B":"צהבת B",
   "Hep A":"צהבת A", "HPV":"HPV", "שפעת":"שפעת", "DTaP":"המחומש (DTaP)", "Hib":"Hib",
-  "PCV":"פנאומוקוק (PCV)", "ACWY":"מנינגוקוק (ACWY)",
+  "PCV":"פנאומוקוק (PCV)", "ACWY":"מנינגוקוק (ACWY)", "Men B":"מנינגוקוק B (בקסרו)", "RSV":"RSV",
 };
 
 const DATA = [
@@ -649,6 +653,23 @@ const DATA = [
       { cat:"סיבוכים (דלקת ריאות)", sick:"סיכון ממשי", vax:"מופחת" },
       { cat:"תופעת לוואי", sick:"—", vax:"חום קל ליום" },
     ] },
+  { name:"rsv", he:"RSV", vaccine:"RSV", kind:"virus", color:"#46a35e", tag:"הגורם המוביל לאשפוז תינוקות בחורף",
+    what:"נגיף נשימתי נפוץ מאוד שכמעט כל תינוק פוגש עד גיל שנתיים. אצל רובנו זו הצטננות חולפת, אבל אצל תינוקות קטנים הוא יורד אל הסימפונות הזעירים (ברונכיוליטיס) ומקשה מאוד על הנשימה — עד כדי אשפוז.",
+    spread:"עובר בקלות בטיפות נשימה ובמגע במשטחים ובצעצועים, ונפוץ במיוחד בסוף הסתיו ובחורף. תינוק נדבק לרוב מבני משפחה או מאח גדול שחזר מהגן עם 'נזלת'.",
+    prevents:"מנה אחת של נוגדן חד-שבטי (בייפורטוס), הניתנת בלידה או לפני החורף הראשון, מפחיתה בכ-80% את האשפוזים מ-RSV לאורך כל עונת הנגיף.",
+    faqs:[
+      { q:"זו 'רק' הצטננות — למה צריך להתערב?", a:"אצל ילד גדול או מבוגר זו באמת לרוב הצטננות. אבל אצל תינוק בן חודשיים הנשימה עלולה להיחסם, ו-RSV הוא הסיבה השכיחה ביותר לאשפוז תינוקות בחורף. ההגנה נועדה בדיוק למקרים האלה." },
+      { q:"זה חיסון רגיל?", a:"לא בדיוק, ואנחנו אומרים את זה בכנות: זו לא זריקה שמאמנת את מערכת החיסון של התינוק, אלא נוגדן מוכן שניתן ישירות ומגן כמעט מיד. בגלל זה נותנים אותו פעם אחת, ממש לפני עונת הנגיף." },
+      { q:"מתי בדיוק נותנים אותו?", a:"רוב התינוקות מקבלים אותו בבית החולים כבר לאחר הלידה, לפני השחרור. תינוקות שנולדו באביב ובקיץ (בין 1.4 ל-31.7) מקבלים אותו בטיפת חלב יחד עם חיסוני השגרה, לקראת החורף. לתינוקות בסיכון תינתן מנה נוספת גם בעונת ה-RSV השנייה לחייהם." },
+    ],
+    benefits:["מפחית כ-80% מהאשפוזים בגלל RSV","מנה אחת שמגנה לכל עונת הנגיף","מגן כמעט מיד — נוגדן מוכן, לא תלוי בתגובה חיסונית","ניתן כבר בלידה, בגיל הפגיע ביותר"],
+    research:"אושר לאחר מחקרים בעשרות אלפי תינוקות, ומאז ניתן למיליוני תינוקות בעולם — עם ירידה עקבית באשפוזים ובפניות למיון בעונות הראשונות.",
+    sideEffects:["כאב ואדמומיות קלים במקום ההזרקה","לעיתים רוגזנות קלה ליום-יומיים"],
+    h2h:[
+      { cat:"אשפוז בגלל קשיי נשימה", sick:"הסיבה השכיחה לאשפוז תינוקות בחורף", vax:"מופחת בכ-80%" },
+      { cat:"ברונכיוליטיס (סימפונות)", sick:"שכיח בתינוקות שנדבקים", vax:"מופחת מאוד" },
+      { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי קל" },
+    ] },
   { name:"pertussis", he:"שעלת", vaccine:"DTaP", kind:"bact", color:"#5b7a99", tag:"שיעול שמקשה לנשום",
     what:"חיידק שגורם להתקפי שיעול קיצוניים, עד כדי קושי לשאוף אוויר. מסוכן במיוחד לתינוקות, שעלולים אף להפסיק לנשום.",
     spread:"מדבק מאוד, עובר בטיפות באוויר. לרוב תינוק נדבק ממבוגר בבית, שאצלו זה נראה כמו שיעול ממושך בלבד.",
@@ -734,18 +755,18 @@ const DATA = [
       { cat:"דלקת ריאות או אשפוז", sick:"שכיח", vax:"מופחת" },
       { cat:"תופעת לוואי", sick:"—", vax:"כאב מקומי או חום קל" },
     ] },
-  { name:"meningococcus", he:"מנינגוקוק", vaccine:"ACWY", kind:"bact", color:"#9a1f3a", tag:"מתדרדר תוך שעות",
+  { name:"meningococcus", he:"מנינגוקוק", vaccine:"Men B", kind:"bact", color:"#9a1f3a", tag:"'החיידק האלים' — מתדרדר תוך שעות",
     what:"חיידק שגורם לדלקת קרום המוח ולאלח דם — מחלה נדירה אך אלימה, שעלולה להתדרדר ממצב של ילד בריא לסכנת חיים תוך שעות, ולהשאיר נזק קבוע.",
     spread:"עובר ברוק ובטיפות במגע קרוב — נשיקות, כלים משותפים, מגורים צפופים. שכיח יותר אצל מתבגרים.",
-    prevents:"החיסון (Men ACWY) מכסה את הזנים השכיחים ומונע את המחלה המהירה והקטלנית הזו, ולכן הוא ניתן בגיל ההתבגרות.",
+    prevents:"אצל תינוקות ופעוטות בישראל רוב התחלואה נגרמת מזן B. החיסון בקסרו (Men B) מומלץ על ידי משרד הבריאות מגיל חודשיים, ומגן בדיוק בשנות הסיכון הגבוה ביותר. למתבגרים ולקבוצות סיכון קיים גם חיסון נפרד נגד הזנים A, C, W, Y.",
     faqs:[
-      { q:"זה כל כך נדיר, לא שווה לחסן בשביל זה?", a:"זה באמת נדיר — וזה מה שמטעה. כשזה כן קורה, זה מתדרדר תוך שעות לפני שמספיקים להגיב. בגלל המהירות והחומרה, מניעה מראש היא הדרך היחידה שעוזרת." },
-      { q:"למה דווקא בגיל ההתבגרות?", a:"מתבגרים נמצאים בסיכון גבוה יותר לשאת ולהדביק, ומגורים צפופים מגבירים זאת. החיסון בגיל הזה מגן עליהם ועל סביבתם." },
-      { q:"איך מזהים את זה בזמן?", a:"הסימנים יכולים להידמות לשפעת בהתחלה ואז להחמיר מהר. החיסון חוסך את ההימור הזה — הוא מונע מראש." },
+      { q:"זה כל כך נדיר, לא שווה לחסן בשביל זה?", a:"זה באמת נדיר — וזה מה שמטעה. כשזה כן קורה, זה מתדרדר תוך שעות לפני שמספיקים להגיב. הסיכון הגבוה ביותר הוא דווקא אצל תינוקות, ובגלל המהירות והחומרה מניעה מראש היא הדרך היחידה שעוזרת." },
+      { q:"בקסרו בטיפת חלב?", a:"לא. בקסרו מומלץ על ידי משרד הבריאות מגיל חודשיים, אבל הוא עדיין לא חלק משגרת החיסונים הממומנת ואינו ניתן בטיפת חלב. אפשר לקבל אותו בקופת חולים בתשלום, עם הפניה מהרופא/ה — וייתכן סבסוד בביטוח משלים." },
+      { q:"כמה מנות צריך ומתי?", a:"כשמתחילים בגיל חודשיים: מנה ראשונה בחודשיים, שנייה בגיל 4 חודשים, ומנת דחף בגיל שנה. מומלץ להפריד אותו בכ-3 ימים מחיסוני השגרה, כדי להפחית חום." },
     ],
-    benefits:["מונע מחלה אלימה שמתדרדרת תוך שעות","מכסה את הזנים השכיחים (ACWY)","מפחית נשאות והדבקה בקרב מתבגרים"],
-    research:"מדינות שהכניסו חיסון שגרתי ראו ירידה ניכרת בתחלואה המנינגוקוקית.",
-    sideEffects:["כאב ואדמומיות במקום הזריקה","לעיתים חום קל או כאב ראש חולפים"],
+    benefits:["מגן מפני זן B — הגורם לרוב התחלואה בילדים בישראל","מומלץ כבר מגיל חודשיים, בשנות הסיכון הגבוה","מונע מחלה אלימה שמתדרדרת תוך שעות"],
+    research:"במדינות שהכניסו את בקסרו לשגרה (כמו בריטניה) נצפתה ירידה ניכרת בתחלואה מזן B בקרב תינוקות.",
+    sideEffects:["כאב ואדמומיות במקום הזריקה","חום שכיח יחסית, בעיקר כשניתן עם חיסונים אחרים — לכן מפרידים"],
     h2h:[
       { cat:"אלח דם מהיר", sick:"מסכן חיים תוך שעות", vax:"נמנע" },
       { cat:"נזק קבוע (קטיעות, שמיעה)", sick:"אצל חלק מהשורדים", vax:"נמנע" },
@@ -754,19 +775,21 @@ const DATA = [
 ];
 
 const SCHEDULE = [
-  { key:"birth",  label:"לידה",       vax:["Hep B"] },
-  { key:"2m",     label:"חודשיים",    vax:["DTaP","IPV","Hib","PCV","Rotavirus"] },
-  { key:"4m",     label:"4 חודשים",   vax:["DTaP","IPV","Hib","PCV","Rotavirus"] },
-  { key:"6m",     label:"6 חודשים",   vax:["DTaP","IPV","Hib","PCV","Hep B"] },
-  { key:"1y",     label:"גיל שנה",    vax:["MMRV","PCV","Hep A"] },
-  { key:"2y",     label:"גיל שנתיים", vax:["Hep A","MMRV"] },
-  { key:"grade1", label:"כיתה א׳",    vax:["MMRV","DTaP","IPV"] },
-  { key:"grade8", label:"כיתה ח׳",    vax:["HPV","ACWY"] },
+  { key:"birth",  label:"לידה",       vax:["Hep B","RSV"] },
+  { key:"1m",     label:"חודש",       vax:["Hep B"] },
+  { key:"2m",     label:"חודשיים",    vax:["DTaP","IPV","Hib","PCV","Rotavirus","Men B"], opt:["Men B"] },
+  { key:"4m",     label:"4 חודשים",   vax:["DTaP","IPV","Hib","PCV","Rotavirus","Men B"], opt:["Men B"] },
+  { key:"6m",     label:"6 חודשים",   vax:["DTaP","IPV","Hib","Rotavirus","Hep B"] },
+  { key:"1y",     label:"גיל שנה",    vax:["DTaP","IPV","Hib","PCV","MMRV","Men B"], opt:["Men B"] },
+  { key:"18m",    label:"שנה וחצי",   vax:["MMRV","Hep A"] },
+  { key:"2y",     label:"גיל שנתיים", vax:["Hep A"] },
+  { key:"grade2", label:"כיתה ב׳",    vax:["DTaP","IPV"] },
+  { key:"grade8", label:"כיתה ח׳",    vax:["DTaP","HPV"] },
   { key:"winter", label:"כל חורף",    vax:["שפעת"] },
 ];
 
-const EFF = { measles:97, mumps:88, rubella:97, varicella:90, polio:99, rotavirus:85, hepB:95, hepA:95, hpv:90, influenza:60, pertussis:85, diphtheria:97, tetanus:99, hib:95, pneumococcus:90, meningococcus:90 };
-const STUDIED = { measles:1200000, mumps:1100000, rubella:900000, varicella:700000, polio:1000000, rotavirus:700000, hepB:1000000, hepA:500000, hpv:1000000, influenza:2000000, pertussis:800000, diphtheria:600000, tetanus:600000, hib:600000, pneumococcus:900000, meningococcus:400000 };
+const EFF = { measles:97, mumps:88, rubella:97, varicella:90, polio:99, rotavirus:85, hepB:95, hepA:95, hpv:90, influenza:60, rsv:80, pertussis:85, diphtheria:97, tetanus:99, hib:95, pneumococcus:90, meningococcus:90 };
+const STUDIED = { measles:1200000, mumps:1100000, rubella:900000, varicella:700000, polio:1000000, rotavirus:700000, hepB:1000000, hepA:500000, hpv:1000000, influenza:2000000, rsv:250000, pertussis:800000, diphtheria:600000, tetanus:600000, hib:600000, pneumococcus:900000, meningococcus:400000 };
 
 const SOURCES = [
   { icon:"book",  title:"מחקרים שעברו ביקורת עמיתים", who:"מאות מחקרים שפורסמו וניתנים לבדיקה" },
@@ -963,7 +986,15 @@ class Component extends DCLogic {
       border: sel ? "3px solid #2bc4ba" : "2.5px solid rgba(21,35,92,0.22)",
       boxShadow: sel ? "0 0 0 5px rgba(43,196,186,0.18)" : "none" };
   }
-  tlChipStyle(hl){
+  tlChipStyle(hl, isOpt){
+    if(isOpt){
+      return { cursor:"pointer", border: hl ? "1.5px solid #9a1f3a" : "1.5px dashed #c58f9b", borderRadius:"8px", padding:"3.5px 8px", fontFamily:"var(--font-sans)",
+        fontWeight:700, fontSize:"11.5px", whiteSpace:"nowrap", transition:"all .35s cubic-bezier(.22,.61,.36,1)",
+        background: hl ? "#9a1f3a" : "#fbeef1",
+        color: hl ? "#fff" : "#8a2438",
+        transform: hl ? "translateY(-1px)" : "none",
+        boxShadow: hl ? "0 6px 14px rgba(154,31,58,0.28)" : "none" };
+    }
     return { cursor:"pointer", border:"none", borderRadius:"8px", padding:"4px 9px", fontFamily:"var(--font-sans)",
       fontWeight:700, fontSize:"11.5px", whiteSpace:"nowrap", transition:"all .35s cubic-bezier(.22,.61,.36,1)",
       background: hl ? "#2bc4ba" : "#eef3f7",
@@ -1021,7 +1052,9 @@ class Component extends DCLogic {
         onClick:()=>this.selectAge(st.key),
         chips: st.vax.map((v)=>{
           const hl = (age !== "all" && st.key === age) || (vaccine !== "all" && v === vaccine);
-          return { v, short:VAX_HE[v] || v, style:this.tlChipStyle(hl), onClick:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.selectVaccine(v); } };
+          const isOpt = !!(st.opt && st.opt.indexOf(v) >= 0);
+          const short = v === "Men B" ? "בקסרו*" : (VAX_HE[v] || v);
+          return { v, short, style:this.tlChipStyle(hl, isOpt), onClick:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.selectVaccine(v); } };
         }),
       };
     });

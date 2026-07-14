@@ -1734,7 +1734,7 @@ const P = {
   },
   meningococcus: {
     he: "מנינגוקוק",
-    vaccine: "Men ACWY",
+    vaccine: "Men B (בקסרו)",
     kind: "bact",
     color: "#9a1f3a",
     render: () => /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("g", {
@@ -1808,9 +1808,50 @@ const P = {
       type: "fang"
     })),
     note: "כדור עם חור בגולגולת שממנו בולט מוח ורוד, עיניים מסוחררות — מנינגוקוק, גורם לדלקת קרום המוח האלימה."
+  },
+  rsv: {
+    he: "RSV",
+    vaccine: "RSV",
+    kind: "virus",
+    color: "#46a35e",
+    render: () => /*#__PURE__*/React.createElement("g", null,
+      /*#__PURE__*/React.createElement(Corona, { color: "#46a35e", knobs: 12, r1: 24, r2: 36 }),
+      /*#__PURE__*/React.createElement("circle", { cx: "50", cy: "53", r: "34", fill: "#46a35e" }),
+      /*#__PURE__*/React.createElement("path", {
+        d: "M50 21 q-3 -13 7 -14 q9 -1 4 7 q-3 4 -7 2",
+        fill: "none", stroke: "#2f7a45", strokeWidth: "4", strokeLinecap: "round"
+      }),
+      /*#__PURE__*/React.createElement("ellipse", { cx: "27", cy: "62", rx: "8", ry: "5.5", fill: "#ec8fa6", opacity: "0.55" }),
+      /*#__PURE__*/React.createElement("ellipse", { cx: "73", cy: "62", rx: "8", ry: "5.5", fill: "#ec8fa6", opacity: "0.55" }),
+      /*#__PURE__*/React.createElement("g", {
+        stroke: "#46a35e", strokeWidth: "6", strokeLinecap: "round", fill: "none"
+      }, /*#__PURE__*/React.createElement("path", { d: "M74 66 Q84 66 89 55" })),
+      /*#__PURE__*/React.createElement("g", { transform: "rotate(28 89 46)" },
+        /*#__PURE__*/React.createElement("path", {
+          d: "M84 30 Q84 26 89 26 Q94 26 94 30 L92.5 33 L85.5 33 Z",
+          fill: "#f0c98a", stroke: "#d9ab63", strokeWidth: "0.8"
+        }),
+        /*#__PURE__*/React.createElement("rect", { x: "83.5", y: "32.5", width: "11", height: "4", rx: "1", fill: "#7fb08a" }),
+        /*#__PURE__*/React.createElement("rect", { x: "83", y: "36", width: "12", height: "24", rx: "4.5", fill: "#eef5f8", stroke: "#c6d7de", strokeWidth: "1" }),
+        /*#__PURE__*/React.createElement("path", { d: "M83.4 48 L94.6 48 L94.6 55.5 Q94.6 60 89 60 Q83.4 60 83.4 55.5 Z", fill: "#fbeecb" }),
+        /*#__PURE__*/React.createElement("g", { stroke: "#c6d7de", strokeWidth: "0.9", strokeLinecap: "round" },
+          /*#__PURE__*/React.createElement("line", { x1: "91", y1: "40", x2: "94", y2: "40" }),
+          /*#__PURE__*/React.createElement("line", { x1: "91", y1: "44", x2: "94", y2: "44" }))),
+      /*#__PURE__*/React.createElement(Eyes, { cy: 49, look: 2 }),
+      /*#__PURE__*/React.createElement(Brows, { cy: 38, type: "angry" }),
+      /*#__PURE__*/React.createElement("path", {
+        d: "M39 66 Q50 75 61 66 Q50 70 39 66 Z", fill: INK
+      }),
+      /*#__PURE__*/React.createElement("rect", { x: "47", y: "66", width: "6", height: "4.5", rx: "1", fill: "#ffffff" }),
+      /*#__PURE__*/React.createElement("path", { d: "M23 78 Q50 88 77 78 L79 89 Q50 98 21 89 Z", fill: "#ffffff", stroke: "#d7e0e6", strokeWidth: "1.2" }),
+      /*#__PURE__*/React.createElement("path", { d: "M23 78 Q50 88 77 78 L77 81.5 Q50 91 23 81.5 Z", fill: "#eef3f6" }),
+      /*#__PURE__*/React.createElement("line", { x1: "44", y1: "86", x2: "56", y2: "86", stroke: "#c2ccd4", strokeWidth: "2.4", strokeLinecap: "round" }),
+      /*#__PURE__*/React.createElement("circle", { cx: "44", cy: "86", r: "2", fill: "#aab7c2" }),
+      /*#__PURE__*/React.createElement("circle", { cx: "56", cy: "86", r: "2.4", fill: "none", stroke: "#ffd166", strokeWidth: "1.8" })),
+    note: "כדור נגיפי ירוק בדמות תינוק מרושע — ראש עגול וגדול עם תלתל שיער, לחיים ורודות, גבות זועפות וחיוך ערמומי עם שן חלב אחת, לבוש חיתול ומנופף בבקבוק תינוק. RSV, הגורם המוביל לאשפוז תינוקות בחורף."
   }
 };
-const ORDER = ["measles", "mumps", "rubella", "varicella", "polio", "rotavirus", "hepB", "hepA", "hpv", "influenza", "pertussis", "diphtheria", "tetanus", "hib", "pneumococcus", "meningococcus"];
+const ORDER = ["measles", "mumps", "rubella", "varicella", "polio", "rotavirus", "hepB", "hepA", "hpv", "influenza", "rsv", "pertussis", "diphtheria", "tetanus", "hib", "pneumococcus", "meningococcus"];
 
 /**
  * One pathogen mascot from Israel's routine vaccination schedule.
@@ -3254,6 +3295,7 @@ const PATHOGEN_COLOR = {
   varicella: "#7fb8e0",
   hpv: "#b5468a",
   influenza: "#6a86d6",
+  rsv: "#46a35e",
   pertussis: "#5b7a99",
   diphtheria: "#8089a0",
   tetanus: "#b5651d",
@@ -3508,28 +3550,34 @@ window.RoguesGallery = RoguesGallery;
 // each vaccine = [short Hebrew nickname, full description shown on hover]
 const SCHEDULE = [{
   age: "לידה",
-  v: [["צהבת B", "חיסון נגד צהבת נגיפית מסוג B"]]
+  v: [["צהבת B", "מנה ראשונה מתוך שלוש"], ["RSV", "נוגדן בייפורטוס — רוב התינוקות מקבלים בבית החולים לאחר הלידה"]]
+}, {
+  age: "חודש",
+  v: [["צהבת B", "מנה שנייה מתוך שלוש"]]
 }, {
   age: "חודשיים",
-  v: [["המחומשת", "דיפתריה, טטנוס, שעלת, פוליו ו‑Hib"], ["פנאומוקוק", "PCV — דלקת ריאות וקרום המוח"], ["רוטה‑וירוס", "חיסון בטיפות נגד שלשול נגיפי"]]
+  v: [["המחומשת", "דיפתריה, טטנוס, שעלת, פוליו ו‑Hib"], ["פנאומוקוק", "PCV — דלקת ריאות וקרום המוח"], ["רוטה‑וירוס", "חיסון בטיפות נגד שלשול נגיפי"], ["בקסרו*", "מנינגוקוק B — מומלץ מגיל חודשיים, בתשלום בקופת חולים (לא בשגרה הממומנת)"]]
 }, {
   age: "4 חודשים",
-  v: [["המחומשת", "מנה שנייה"], ["פנאומוקוק", "מנה שנייה"], ["רוטה‑וירוס", "מנה שנייה"]]
+  v: [["המחומשת", "מנה שנייה"], ["פנאומוקוק", "מנה שנייה"], ["רוטה‑וירוס", "מנה שנייה"], ["בקסרו*", "מנינגוקוק B — מנה שנייה, בתשלום בקופת חולים"]]
 }, {
   age: "6 חודשים",
-  v: [["המחומשת", "מנה שלישית"], ["פנאומוקוק", "מנה שלישית"], ["צהבת B", "מנה שלישית"]]
+  v: [["המחומשת", "מנה שלישית"], ["רוטה‑וירוס", "מנה שלישית"], ["צהבת B", "מנה שלישית"]]
 }, {
   age: "גיל שנה",
-  v: [["המרובעת", "חצבת, חזרת, אדמת ואבעבועות רוח (MMRV)"], ["פנאומוקוק", "מנה מחזקת"], ["צהבת A", "מנה ראשונה"]]
+  v: [["המחומשת", "מנה רביעית ומסכמת"], ["פנאומוקוק", "מנה מחזקת"], ["המרובעת", "חצבת, חזרת, אדמת ואבעבועות רוח (MMRV) — מנה ראשונה"], ["בקסרו*", "מנינגוקוק B — מנת דחף, בתשלום בקופת חולים"]]
+}, {
+  age: "גיל שנה וחצי",
+  v: [["המרובעת", "מנה שנייה (הוקדמה מכיתה א׳ ב‑2026)"], ["צהבת A", "מנה ראשונה"]]
 }, {
   age: "גיל שנתיים",
-  v: [["צהבת A", "מנה שנייה"], ["המרובעת", "מנה משלימה במקרים מסוימים"]]
+  v: [["צהבת A", "מנה שנייה ומסכמת"]]
 }, {
-  age: "כיתה א׳",
-  v: [["המרובעת", "מנה שנייה — חצבת, חזרת, אדמת ואבעבועות"], ["המשולשת", "דיפתריה, טטנוס, שעלת ופוליו"]]
+  age: "כיתה ב׳",
+  v: [["המרובעונת", "דיפתריה, טטנוס, שעלת ופוליו — מנת דחף"], ["שפעת", "מומלץ מדי שנה לקראת החורף"]]
 }, {
   age: "כיתה ח׳",
-  v: [["HPV", "נגיף הפפילומה — מונע סוגי סרטן"], ["מנינגוקוק", "Men ACWY — דלקת קרום המוח"]]
+  v: [["המשולשת", "דיפתריה, טטנוס ושעלת (Tdap) — מנת דחף"], ["HPV", "נגיף הפפילומה — מונע סוגי סרטן"]]
 }];
 function WideSchedule({
   standalone
@@ -3635,7 +3683,7 @@ function WideSchedule({
       marginTop: 14,
       textAlign: "center"
     }
-  }, "* \u05DC\u05D5\u05D7 \u05DE\u05E7\u05D5\u05E6\u05E8 \u05DC\u05D4\u05DE\u05D7\u05E9\u05D4. \u05D4\u05DC\u05D5\u05D7 \u05D4\u05DE\u05DC\u05D0 \u05D5\u05D4\u05DE\u05D3\u05D5\u05D9\u05E7 \u05EA\u05DC\u05D5\u05D9 \u05D1\u05D4\u05DE\u05DC\u05E6\u05D5\u05EA \u05DE\u05E9\u05E8\u05D3 \u05D4\u05D1\u05E8\u05D9\u05D0\u05D5\u05EA \u05D4\u05E2\u05D3\u05DB\u05E0\u05D9\u05D5\u05EA \u05D5\u05D1\u05D4\u05EA\u05D0\u05DE\u05D4 \u05D0\u05D9\u05E9\u05D9\u05EA.")));
+  }, "* \u05D1\u05E7\u05E1\u05E8\u05D5 (\u05DE\u05E0\u05D9\u05E0\u05D2\u05D5\u05E7\u05D5\u05E7 B): \u05DE\u05D5\u05DE\u05DC\u05E5 \u05DE\u05D2\u05D9\u05DC \u05D7\u05D5\u05D3\u05E9\u05D9\u05D9\u05DD \u05D0\u05DA \u05D0\u05D9\u05E0\u05D5 \u05D1\u05E9\u05D2\u05E8\u05D4 \u05D4\u05DE\u05DE\u05D5\u05DE\u05E0\u05EA \u2014 \u05E0\u05D9\u05EA\u05DF \u05D1\u05E7\u05D5\u05E4\u05EA \u05D7\u05D5\u05DC\u05D9\u05DD \u05D1\u05EA\u05E9\u05DC\u05D5\u05DD. \u05D4\u05DC\u05D5\u05D7 \u05DE\u05E7\u05D5\u05E6\u05E8 \u05DC\u05D4\u05DE\u05D7\u05E9\u05D4; \u05D4\u05DC\u05D5\u05D7 \u05D4\u05DE\u05DC\u05D0 \u05D5\u05D4\u05DE\u05D3\u05D5\u05D9\u05E7 \u05EA\u05DC\u05D5\u05D9 \u05D1\u05D4\u05DE\u05DC\u05E6\u05D5\u05EA \u05DE\u05E9\u05E8\u05D3 \u05D4\u05D1\u05E8\u05D9\u05D0\u05D5\u05EA \u05D4\u05E2\u05D3\u05DB\u05E0\u05D9\u05D5\u05EA \u05D5\u05D1\u05D4\u05EA\u05D0\u05DE\u05D4 \u05D0\u05D9\u05E9\u05D9\u05EA.")));
 }
 window.WideSchedule = WideSchedule;
 
