@@ -918,24 +918,29 @@
         <!-- BLOCKED PARENTS -->
         <sc-if value="{{ jBlocked }}" hint-placeholder-val="{{ false }}">
           <div style="background:var(--color-ink);border-radius:18px;padding:16px 18px;margin-bottom:16px;">
-            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-primary);margin-bottom:4px;">רשימת החסומים שלי</div>
-            <div style="font-size:13.5px;line-height:1.55;color:rgba(234,241,246,0.78);">מתעדים כאן טרולים או פונים פוגעניים שחסמתם — לרפרנס ולהעברה לצוות. אין חובה להתמודד עם התנהגות לא מכבדת.</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-primary);margin-bottom:4px;">יומן אירועים — אנונימי לחלוטין</div>
+            <div style="font-size:13.5px;line-height:1.55;color:rgba(234,241,246,0.78);">מתעדים כאן אירועים שבהם עצרתם שיחה, בלי שום פרט מזהה — לא שמות, לא קישורים ולא צילומי מסך. רק סוג האירוע, כדי לזהות דפוסים ולהגן על המלווים. אין חובה להתמודד עם התנהגות לא מכבדת.</div>
           </div>
           <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:18px;padding:16px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;">
-            <input value="{{ draftBlockName }}" onInput="{{ onDraftBlockName }}" placeholder="שם / כינוי / מזהה (למשל: פרופיל פייסבוק)" class="vh-input" style="font-family:var(--font-sans);font-size:15px;font-weight:700;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:12px 14px;">
-            <textarea value="{{ draftBlockReason }}" onInput="{{ onDraftBlockReason }}" placeholder="סיבת החסימה (איום, קללות, טרול חוזר…)" rows="2" class="vh-ta" style="font-family:var(--font-sans);font-size:14.5px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 13px;resize:vertical;"></textarea>
-            <button onClick="{{ addBlocked }}" style="align-self:flex-start;cursor:pointer;border:none;border-radius:12px;padding:11px 20px;font-family:var(--font-sans);font-size:14px;font-weight:700;background:var(--color-negative-deep);color:#fff;">הוספה לרשימה</button>
+            <div style="font-size:12.5px;font-weight:700;color:var(--color-ink-deep);">סוג האירוע</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <sc-for list="{{ blockCats }}" as="bc" hint-placeholder-count="5">
+                <button onClick="{{ bc.onClick }}" class="vh-chip" style="{{ bc.style }}">{{ bc.label }}</button>
+              </sc-for>
+            </div>
+            <textarea value="{{ draftBlockReason }}" onInput="{{ onDraftBlockReason }}" placeholder="מה קרה — בלי שמות או פרטים מזהים (רשות)" rows="2" class="vh-ta" style="font-family:var(--font-sans);font-size:14.5px;color:var(--color-ink);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.2);border-radius:12px;padding:11px 13px;resize:vertical;"></textarea>
+            <button onClick="{{ addBlocked }}" style="align-self:flex-start;cursor:pointer;border:none;border-radius:12px;padding:11px 20px;font-family:var(--font-sans);font-size:14px;font-weight:700;background:var(--color-negative-deep);color:#fff;">תיעוד האירוע</button>
           </div>
           <sc-if value="{{ blockedEmpty }}" hint-placeholder-val="{{ true }}">
-            <div style="text-align:center;color:var(--color-mute);background:var(--color-canvas);border:1px dashed rgba(21,35,92,0.18);border-radius:18px;padding:34px 20px;font-size:14.5px;line-height:1.6;">הרשימה ריקה — וזה בסדר גמור.<br>אם נתקלתם בטרול או באיום — חסמו, תעדו כאן והמשיכו הלאה.</div>
+            <div style="text-align:center;color:var(--color-mute);background:var(--color-canvas);border:1px dashed rgba(21,35,92,0.18);border-radius:18px;padding:34px 20px;font-size:14.5px;line-height:1.6;">אין אירועים מתועדים — וזה מצוין.<br>אם נתקלתם בטרול או באיום — עצרו, תעדו כאן באופן אנונימי והמשיכו הלאה.</div>
           </sc-if>
           <sc-for list="{{ blocked }}" as="b" hint-placeholder-count="1">
             <div style="background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:16px;padding:16px 18px;margin-bottom:10px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(208,50,56,0.09);color:var(--color-negative-deep);display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg></span>
                 <div style="flex:1;min-width:0;">
-                  <div style="font-family:var(--font-display);font-weight:700;font-size:15.5px;color:var(--color-ink);line-height:1.2;">{{ b.name }}</div>
-                  <div style="font-size:12px;color:var(--color-mute);">נחסם {{ b.date }}</div>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:15.5px;color:var(--color-ink);line-height:1.2;">{{ b.cat }}</div>
+                  <div style="font-size:12px;color:var(--color-mute);">אירוע {{ b.ref }} · תועד {{ b.date }}</div>
                 </div>
                 <button onClick="{{ b.onDelete }}" title="הסרה" style="cursor:pointer;background:transparent;border:none;color:var(--color-mute);display:flex;padding:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
               </div>
@@ -954,6 +959,7 @@
 const STORE = "zrikademia_vol_hub_v1";
 const DEMO_USER = "mentor";
 const DEMO_PASS = "zriki2026";
+const INCIDENT_CATS = ["איום או הפחדה","קללות או השפלה","טרול חוזר","מחוץ לנושא","אחר"];
 
 const CHAPTERS = [
   { id:"eligibility", title:"מי יכול/ה ללוות", sub:"כשירות והכשרה", body:[
@@ -975,7 +981,7 @@ const CHAPTERS = [
   { id:"safety", title:"טרולים והורים מאיימים", sub:"מתי חוסמים ומדווחים", body:[
     "לא כל פנייה היא בתום לב. יש טרולים, מתגרים ופרובוקטורים שמטרתם להתיש — ואין עלינו חובה להיגרר אחריהם.",
     "אם הורה מאיים, מקלל, משפיל או חוצה גבול אישי — אין חובה להמשיך. עוצרים בנימוס: ״אני כאן לשיחה מכבדת; אם זה לא אפשרי, אני מסיים/ת כאן.״",
-    "חוסמים, מתעדים את המקרה ומעבירים לצוות — ביומן יש מדור ״הורים חסומים״ לריכוז המקרים. זה עוזר לזהות דפוסים ולהגן על שאר המלווים.",
+    "עוצרים ומתעדים את המקרה — ביומן יש יומן אירועים אנונימי (בלי שמות או פרטים מזהים) שעוזר לזהות דפוסים ולהגן על שאר המלווים.",
     "הבטיחות הרגשית שלכם קודמת. טרול אחד לא שווה יום שלם — עדיף לשחרר ולהמשיך להורה הבא שבאמת מתלבט." ]},
   { id:"privacy", title:"פרטיות וכבוד", sub:"סודיות המידע", body:[
     "פרטי ההורה נשארים חסויים. לא משתפים סיפורים מזהים, צילומי מסך או פרטים אישיים — לא בפומבי ולא בקבוצת המתנדבים.",
@@ -1209,7 +1215,7 @@ class Component extends DCLogic {
         ? { talks:s.journal.talks||[], clips:s.journal.clips||[], studies:s.journal.studies||[], blocked:s.journal.blocked||[] }
         : { talks:[], clips:[], studies:[], blocked:[] },
       jtab:"talks", draftTalk:"", draftSnippet:{}, draftClipLabel:"", draftClipText:"",
-      draftBlockName:"", draftBlockReason:"", draftStudyTitle:"", draftStudySource:"", draftStudySum:"",
+      draftBlockCat:INCIDENT_CATS[0], draftBlockReason:"", draftStudyTitle:"", draftStudySource:"", draftStudySum:"",
       searchClips:"", searchSStudies:"",
       userMyths: Array.isArray(s.userMyths) ? s.userMyths : [],
       mythFormOpen:false, mf_claim:"", mf_type:"", mf_truth:"",
@@ -1271,10 +1277,10 @@ class Component extends DCLogic {
     this.setState({ draftStudyTitle:"", draftStudySource:"", draftStudySum:"" });
   }
   addBlocked(){
-    const n=this.state.draftBlockName.trim(); if(!n) return;
+    const cat=this.state.draftBlockCat||INCIDENT_CATS[0];
     const d = new Date().toLocaleDateString("he-IL", { day:"numeric", month:"long" });
-    this._saveJournal((j)=>{ j.blocked.unshift({ id:this._uid(), name:n, reason:this.state.draftBlockReason.trim(), date:d }); });
-    this.setState({ draftBlockName:"", draftBlockReason:"" });
+    this._saveJournal((j)=>{ j.blocked.unshift({ id:this._uid(), cat, reason:this.state.draftBlockReason.trim(), date:d }); });
+    this.setState({ draftBlockCat:INCIDENT_CATS[0], draftBlockReason:"" });
   }
   deleteBlocked(id){ this._saveJournal((j)=>{ j.blocked=j.blocked.filter(x=>x.id!==id); }); }
   lockEnabled(){ return this.props.lockToolsUntilTrained !== false; }
@@ -1540,7 +1546,7 @@ class Component extends DCLogic {
     const clipsF = qC ? clips.filter(c=> inc(c.label,qC)||inc(c.text,qC)) : clips;
     const qSS = s.searchSStudies.trim().toLowerCase();
     const savedStudiesF = qSS ? savedStudies.filter(x=> inc(x.title,qSS)||inc(x.source,qSS)||inc(x.sum,qSS)) : savedStudies;
-    const blocked = (s.journal.blocked||[]).map((b)=>({ id:b.id, name:b.name, reason:b.reason, date:b.date, onDelete:()=>this.deleteBlocked(b.id) }));
+    const blocked = (s.journal.blocked||[]).map((b)=>({ id:b.id, cat:b.cat||b.name||"אירוע", ref:"#"+String(b.id).slice(-4).toUpperCase(), reason:b.reason, date:b.date, onDelete:()=>this.deleteBlocked(b.id) }));
 
     const cats = CATS.map((c)=>({ label:c.label, style:this.chip(s.cat===c.id), onClick:()=>this.setState({ cat:c.id, openVaccine:null }) }));
 
@@ -1660,7 +1666,7 @@ class Component extends DCLogic {
         { label:"שיחות · "+talks.length, style:this.chip(s.jtab==="talks"), onClick:()=>this.setState({ jtab:"talks" }) },
         { label:"קטעים לשימוש חוזר · "+clips.length, style:this.chip(s.jtab==="clips"), onClick:()=>this.setState({ jtab:"clips" }) },
         { label:"מחקרים שמורים · "+savedStudies.length, style:this.chip(s.jtab==="studies"), onClick:()=>this.setState({ jtab:"studies" }) },
-        { label:"הורים חסומים · "+blocked.length, style:this.chip(s.jtab==="blocked"), onClick:()=>this.setState({ jtab:"blocked" }) },
+        { label:"אירועים שתועדו · "+blocked.length, style:this.chip(s.jtab==="blocked"), onClick:()=>this.setState({ jtab:"blocked" }) },
       ],
       talks, talksEmpty: talks.length===0,
       clips: clipsF, clipsEmpty: clips.length===0, clipsNoResults: clips.length>0 && clipsF.length===0,
@@ -1672,7 +1678,7 @@ class Component extends DCLogic {
       draftStudyTitle: s.draftStudyTitle, onDraftStudyTitle:(e)=>this.setState({ draftStudyTitle:e.target.value }),
       draftStudySource: s.draftStudySource, onDraftStudySource:(e)=>this.setState({ draftStudySource:e.target.value }),
       draftStudySum: s.draftStudySum, onDraftStudySum:(e)=>this.setState({ draftStudySum:e.target.value }), addOwnStudy:()=>this.addOwnStudy(),
-      draftBlockName: s.draftBlockName, onDraftBlockName:(e)=>this.setState({ draftBlockName:e.target.value }),
+      blockCats: INCIDENT_CATS.map((c)=>({ label:c, style:this.chip(s.draftBlockCat===c), onClick:()=>this.setState({ draftBlockCat:c }) })),
       draftBlockReason: s.draftBlockReason, onDraftBlockReason:(e)=>this.setState({ draftBlockReason:e.target.value }), addBlocked:()=>this.addBlocked(),
       searchClips: s.searchClips, onSearchClips:(e)=>this.setState({ searchClips:e.target.value }),
       searchSStudies: s.searchSStudies, onSearchSStudies:(e)=>this.setState({ searchSStudies:e.target.value }),

@@ -73,9 +73,16 @@
     <div style="position:relative;margin-top:120px;">
       <img src="assets/zriki-learning.svg" alt="זריקי לומד מתוך ספר החיסונים" style="position:absolute;bottom:100%;right:calc(640px + 28px);width:200px;height:auto;z-index:0;pointer-events:none;">
       <div style="position:relative;z-index:1;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:20px;padding:18px 8px 16px;margin-bottom:18px;overflow-x:auto;">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 16px 12px;">
         <span style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--color-ink);">לוח החיסונים לפי גיל</span>
         <span style="font-size:12.5px;color:var(--color-mute);">בחרו גיל או חיסון — כאן או מהתפריטים למטה</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 16px 14px;">
+        <span style="font-size:12.5px;font-weight:700;color:var(--color-ink-deep);">שנת הלידה של הילד/ה:</span>
+        <div style="display:flex;background:var(--color-canvas-soft);border-radius:9999px;padding:4px;gap:4px;">
+          <button onClick="{{ setCohortAfter }}" style="{{ cohortAfterStyle }}">מ-1.1.2025 ואילך</button>
+          <button onClick="{{ setCohortBefore }}" style="{{ cohortBeforeStyle }}">לפני 1.1.2025</button>
+        </div>
       </div>
       <div style="display:flex;min-width:max-content;align-items:flex-start;">
         <sc-for list="{{ timeline }}" as="st" hint-placeholder-count="9">
@@ -101,6 +108,11 @@
         </sc-for>
       </div>
     </div>
+    </div>
+
+    <div style="margin:2px 0 10px;display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--color-ink-deep);line-height:1.55;max-width:760px;background:var(--color-primary-pale);border-radius:12px;padding:10px 14px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+      <span>{{ cohortNote }}</span>
     </div>
 
     <div style="margin:-6px 0 18px;font-size:12px;color:var(--color-mute);line-height:1.5;max-width:760px;">
@@ -177,6 +189,28 @@
                 <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--color-ink-deep);">מה החיסון מונע?</h3>
               </div>
               <p style="margin:0;font-size:16px;line-height:1.7;color:var(--color-ink-deep);">{{ aDetail.prevents }}</p>
+              <div style="position:relative;margin-top:12px;" onMouseEnter="{{ openCitePrevents }}" onMouseLeave="{{ closeCite }}">
+                <button onClick="{{ toggleCitePrevents }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.18);border-radius:9999px;padding:5px 12px;font-family:var(--font-sans);font-size:12.5px;font-weight:700;color:var(--color-ink-deep);">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  מקור
+                </button>
+                <sc-if value="{{ citePreventsOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;z-index:30;top:calc(100% + 4px);inset-inline-start:0;width:min(360px,82vw);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.12);border-radius:16px;box-shadow:0 18px 44px rgba(15,35,92,0.2);padding:16px 18px;text-align:start;" onMouseEnter="{{ openCitePrevents }}" onMouseLeave="{{ closeCite }}">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                      <span style="font-size:11px;font-weight:700;letter-spacing:0.4px;color:#0B5A55;background:var(--color-primary-pale);border-radius:9999px;padding:3px 10px;">מקור · דוגמה למילוי</span>
+                      <button onClick="{{ closeCite }}" title="סגירה" style="cursor:pointer;background:transparent;border:none;color:var(--color-mute);display:flex;padding:2px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+                    </div>
+                    <div style="font-size:11px;font-weight:700;color:var(--color-mute);margin-bottom:3px;">ציטוט מהמחקר (מקור)</div>
+                    <div dir="ltr" style="font-size:13.5px;line-height:1.6;color:var(--color-ink);font-style:italic;text-align:left;">"In two-dose recipients, measles-containing vaccine effectiveness was approximately 97%."</div>
+                    <div style="font-size:11px;font-weight:700;color:var(--color-mute);margin:11px 0 3px;">תרגום לעברית</div>
+                    <div style="font-size:13.5px;line-height:1.6;color:var(--color-ink);">"בקרב מי שקיבלו שתי מנות, יעילות החיסון המכיל חצבת עמדה על כ-97%."</div>
+                    <div style="display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(21,35,92,0.08);font-size:12px;font-weight:700;color:var(--color-ink-deep);">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"></path></svg>
+                      <span>שם המחקר · כתב עת, שנה — יוחלף על ידי צוות התוכן</span>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
             </div>
 
             <!-- prominent jump to vaccine info -->
@@ -275,6 +309,28 @@
               <div>
                 <div style="font-size:13px;font-weight:700;letter-spacing:0.4px;color:var(--color-ink-deep);margin-bottom:3px;">מה אומר המחקר</div>
                 <p style="margin:0;font-size:15px;line-height:1.65;color:var(--color-body);">{{ aDetail.research }}</p>
+                <div style="position:relative;margin-top:12px;" onMouseEnter="{{ openCiteResearch }}" onMouseLeave="{{ closeCite }}">
+                  <button onClick="{{ toggleCiteResearch }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.18);border-radius:9999px;padding:5px 12px;font-family:var(--font-sans);font-size:12.5px;font-weight:700;color:var(--color-ink-deep);">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    מקור
+                  </button>
+                  <sc-if value="{{ citeResearchOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;z-index:30;top:calc(100% + 4px);inset-inline-start:0;width:min(360px,82vw);background:var(--color-canvas);border:1px solid rgba(21,35,92,0.12);border-radius:16px;box-shadow:0 18px 44px rgba(15,35,92,0.2);padding:16px 18px;text-align:start;" onMouseEnter="{{ openCiteResearch }}" onMouseLeave="{{ closeCite }}">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                        <span style="font-size:11px;font-weight:700;letter-spacing:0.4px;color:#0B5A55;background:var(--color-primary-pale);border-radius:9999px;padding:3px 10px;">מקור · דוגמה למילוי</span>
+                        <button onClick="{{ closeCite }}" title="סגירה" style="cursor:pointer;background:transparent;border:none;color:var(--color-mute);display:flex;padding:2px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+                      </div>
+                      <div style="font-size:11px;font-weight:700;color:var(--color-mute);margin-bottom:3px;">ציטוט מהמחקר (מקור)</div>
+                      <div dir="ltr" style="font-size:13.5px;line-height:1.6;color:var(--color-ink);font-style:italic;text-align:left;">"Across large post-licensure studies, routine vaccination was associated with a sustained decline in disease incidence."</div>
+                      <div style="font-size:11px;font-weight:700;color:var(--color-mute);margin:11px 0 3px;">תרגום לעברית</div>
+                      <div style="font-size:13.5px;line-height:1.6;color:var(--color-ink);">"במחקרים גדולים שלאחר האישור, חיסון שגרתי נקשר לירידה מתמשכת בהיארעות המחלה."</div>
+                      <div style="display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(21,35,92,0.08);font-size:12px;font-weight:700;color:var(--color-ink-deep);">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"></path></svg>
+                        <span>שם המחקר · כתב עת, שנה — יוחלף על ידי צוות התוכן</span>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
               </div>
             </div>
 
@@ -806,7 +862,7 @@ const VAX_MYTHS = [
 class Component extends DCLogic {
   constructor(props){
     super(props);
-    this.state = { filter:"all", vaccine:"all", age:"all", q:"", aSel:"measles", txt:"measles", prevMascot:null, swap:0, txtFade:"in", transitioning:false, detailTab:"disease", openFaq:null, railOpen:false };
+    this.state = { filter:"all", vaccine:"all", age:"all", q:"", aSel:"measles", txt:"measles", prevMascot:null, swap:0, txtFade:"in", transitioning:false, detailTab:"disease", openFaq:null, railOpen:false, cohort:"after", cite:null };
   }
 
   componentDidMount(){
@@ -1011,9 +1067,15 @@ class Component extends DCLogic {
   selectVaccine(v){ this.setState((s)=>({ vaccine: s.vaccine === v ? "all" : v, age:"all" })); }
 
   renderVals(){
-    const { filter, vaccine, age, q, aSel, txt, prevMascot, transitioning, detailTab, openFaq, railOpen } = this.state;
+    const { filter, vaccine, age, q, aSel, txt, prevMascot, transitioning, detailTab, openFaq, railOpen, cohort, cite } = this.state;
     const qq = (q||"").trim();
-    const ageStage = age === "all" ? null : SCHEDULE.find((s)=>s.key === age);
+    const cohortAfter = cohort !== "before";
+    const SCHED = SCHEDULE.map((s)=>({ key:s.key, label:s.label, vax:s.vax.slice(), opt:s.opt?s.opt.slice():undefined }));
+    if(!cohortAfter){
+      const m18 = SCHED.find((s)=>s.key==="18m"); if(m18){ m18.vax = m18.vax.filter((v)=>v!=="MMRV"); }
+      const gi = SCHED.findIndex((s)=>s.key==="grade2"); if(gi>=0){ SCHED.splice(gi,0,{ key:"grade1", label:"כיתה א׳", vax:["MMRV"] }); }
+    }
+    const ageStage = age === "all" ? null : SCHED.find((s)=>s.key === age);
     const ageVax = ageStage ? ageStage.vax : null;
 
     const list = DATA.filter((p)=>{
@@ -1037,16 +1099,16 @@ class Component extends DCLogic {
     DATA.forEach((p)=>{ seen[p.vaccine] = (seen[p.vaccine]||0) + 1; });
     const vaccineOptions = [{ key:"all", label:"בחר חיסון" }];
     Object.keys(seen).forEach((v)=>{ vaccineOptions.push({ key:v, label:(VAX_HE[v]||v) + " · " + seen[v] + " מחלות" }); });
-    const ageOptions = [{ key:"all", label:"לפי גיל הילד" }].concat(SCHEDULE.map((s)=>({ key:s.key, label:s.label })));
+    const ageOptions = [{ key:"all", label:"לפי גיל הילד" }].concat(SCHED.map((s)=>({ key:s.key, label:s.label })));
 
     // timeline
-    const timeline = SCHEDULE.map((st, i)=>{
+    const timeline = SCHED.map((st, i)=>{
       const stageSel = (age !== "all" && st.key === age) || (vaccine !== "all" && st.vax.indexOf(vaccine) >= 0);
       const isRecur = st.key === "winter";
-      const nextRecur = SCHEDULE[i+1] && SCHEDULE[i+1].key === "winter";
+      const nextRecur = SCHED[i+1] && SCHED[i+1].key === "winter";
       return {
-        key:st.key, label:st.label, isFirst:i === 0, isLast:i === SCHEDULE.length - 1,
-        notFirst:(i !== 0) && !isRecur, notLast:(i !== SCHEDULE.length - 1) && !nextRecur,
+        key:st.key, label:st.label, isFirst:i === 0, isLast:i === SCHED.length - 1,
+        notFirst:(i !== 0) && !isRecur, notLast:(i !== SCHED.length - 1) && !nextRecur,
         recurring:isRecur, notRecurring:!isRecur, recurColor: stageSel ? "#2bc4ba" : "#8089a0",
         labelStyle:this.tlLabelStyle(stageSel), dotStyle:this.tlDotStyle(stageSel),
         onClick:()=>this.selectAge(st.key),
@@ -1097,9 +1159,19 @@ class Component extends DCLogic {
       aDetail, mascotSvg, outSvg, mascotBorder, transitioning,
       txtClass:this.txtClass(),
       vaccineMyths, sources,
+      cohortAfter, setCohortAfter:()=>this.setState({ cohort:"after" }), setCohortBefore:()=>this.setState({ cohort:"before" }),
+      cohortAfterStyle:this.segStyle(cohortAfter), cohortBeforeStyle:this.segStyle(!cohortAfter),
+      cohortNote: cohortAfter
+        ? "המנה השנייה של המרובע (MMRV) ניתנת בגיל שנה וחצי — לילדים שנולדו מ-1.1.2025 ואילך."
+        : "לילדים שנולדו לפני 1.1.2025, המנה השנייה של המרובע (MMRV) ניתנת בכיתה א׳ — ולא בגיל שנה וחצי.",
+      citePreventsOpen: cite==="prevents", citeResearchOpen: cite==="research",
+      toggleCitePrevents:()=>this.setState((s)=>({ cite:s.cite==="prevents"?null:"prevents" })),
+      toggleCiteResearch:()=>this.setState((s)=>({ cite:s.cite==="research"?null:"research" })),
+      openCitePrevents:()=>this.setState({ cite:"prevents" }), openCiteResearch:()=>this.setState({ cite:"research" }),
+      closeCite:()=>this.setState({ cite:null }),
       isDisease: detailTab === "disease", isVaccine: detailTab === "vaccine",
-      showDisease:()=>this.setState({ detailTab:"disease" }),
-      showVaccine:()=>this.setState({ detailTab:"vaccine" }),
+      showDisease:()=>this.setState({ detailTab:"disease", cite:null }),
+      showVaccine:()=>this.setState({ detailTab:"vaccine", cite:null }),
       tabDisease:this.segStyle(detailTab === "disease"),
       tabVaccine:this.segStyle(detailTab === "vaccine"),
     };
