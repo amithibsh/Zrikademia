@@ -16,6 +16,7 @@
 
 <x-dc>
 <helmet>
+<title>מה יש בתוך המזרק - זריקדמיה</title>
 <link rel="stylesheet" href="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/styles.css">
 <script src="_ds/zrikademia-design-system-03c07a16-408d-4254-a1c2-8bb335e82206/_ds_bundle.js"></script>
 <script src="site-footer.js"></script>
@@ -24,35 +25,102 @@
   html,body{margin:0;padding:0;}
   body{background:var(--color-canvas-soft);font-family:var(--font-sans,"Heebo",sans-serif);-webkit-font-smoothing:antialiased;}
   a{color:inherit;}
+  .ing button{font-family:inherit;}
   @keyframes ingFade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
   @keyframes ingSwap{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
   .ing-anim{animation:ingFade .42s cubic-bezier(.22,.61,.36,1);}
   .ing-chip-card{transition:box-shadow .16s ease, border-color .16s ease, transform .16s ease;}
-  .ing-chip:hover .ing-chip-card{box-shadow:0 14px 30px rgba(15,35,92,0.16);border-color:var(--color-primary);transform:scale(1.04);}
-  .ing-backdrop{transition:opacity .28s ease;}
+  .ing-chip:hover .ing-chip-card,.ing-chip:focus-visible .ing-chip-card{box-shadow:0 14px 30px rgba(15,35,92,0.16);border-color:var(--color-primary);transform:scale(1.04);}
+  .ing-chip:focus-visible{outline:none;}
   .ing-panel{transition:transform .34s cubic-bezier(.22,.61,.36,1);}
-  .ing-row{transition:background .14s ease;}
-  .ing-row.clickable{cursor:pointer;}
-  .ing-row.clickable:hover{background:var(--color-primary-pale) !important;}
-  @media (prefers-reduced-motion: reduce){ .ing-anim,.ing-chip-card{animation:none;} .ing-chip-card,.ing-panel,.ing-backdrop,.ing-row{transition:none;} }
+
+  .ing-sel{appearance:none;-webkit-appearance:none;cursor:pointer;background:var(--color-canvas);border:1px solid var(--color-primary);border-radius:12px;padding:11px 40px 11px 16px;font-family:inherit;font-size:15px;font-weight:700;color:var(--color-ink);min-width:270px;max-width:92vw;}
+
+  .ing-card{max-width:680px;margin:22px auto 0;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:22px;padding:22px 22px 12px;}
+  .ing-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0;}
+  .ing-tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--color-ink);background:var(--color-canvas-soft);border-radius:9999px;padding:5px 11px;}
+  .ing-note{margin:12px 0 0;font-size:13.5px;line-height:1.6;color:var(--color-body);background:var(--color-primary-pale);border-radius:12px;padding:10px 13px;}
+  .ing-grp{margin-top:16px;}
+  .ing-grp-h{font-size:12.5px;font-weight:700;color:var(--color-mute);padding:0 12px 4px;}
+  .ing-row{display:flex;align-items:center;gap:11px;width:100%;text-align:start;background:none;border:none;border-bottom:1px solid rgba(21,35,92,0.06);padding:11px 12px;border-radius:12px;cursor:pointer;color:var(--color-ink);transition:background .14s ease;}
+  .ing-row:hover,.ing-row:focus-visible{background:var(--color-primary-pale);outline:none;}
+  .ing-dot{flex:0 0 auto;width:10px;height:10px;border-radius:9999px;}
+  .ing-rname{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.35;}
+  .ing-ramt{flex:0 0 auto;max-width:44%;font-size:12.5px;color:var(--color-mute);text-align:end;line-height:1.35;}
+  .ing-chev{flex:0 0 auto;}
+
+  .ing-az{max-width:880px;margin:44px auto 0;}
+  .ing-h2{font-family:var(--font-display);font-weight:800;font-size:clamp(22px,3.4vw,30px);letter-spacing:-0.5px;margin:0;color:var(--color-ink);}
+  .ing-lede{margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--color-body);max-width:600px;}
+  .ing-search{display:flex;align-items:center;gap:9px;margin-top:18px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.14);border-radius:14px;padding:0 14px;}
+  .ing-search:focus-within{border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-pale);}
+  .ing-search input{flex:1;min-width:0;border:none;background:none;outline:none;font-family:inherit;font-size:15.5px;color:var(--color-ink);padding:13px 0;}
+  .ing-cats{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;}
+  .ing-cat{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(21,35,92,0.12);background:var(--color-canvas);color:var(--color-ink);border-radius:9999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;}
+  .ing-cat.on{background:var(--color-ink);color:#fff;border-color:var(--color-ink);}
+  .ing-cat:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;}
+  .ing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-top:14px;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:22px;padding:10px 12px;}
+  .ing-arow{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:start;background:none;border:none;border-bottom:1px solid rgba(21,35,92,0.06);padding:12px 10px;border-radius:12px;cursor:pointer;color:var(--color-ink);}
+  .ing-arow:hover,.ing-arow:focus-visible{background:var(--color-primary-pale);outline:none;}
+  .ing-arow .ing-dot{margin-top:6px;}
+  .ing-an{display:block;font-size:15px;font-weight:700;line-height:1.3;}
+  .ing-as{display:block;font-size:12.5px;color:var(--color-mute);margin-top:2px;line-height:1.4;}
+  .ing-cnt{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--color-ink-deep);background:var(--color-canvas-soft);border-radius:9999px;padding:3px 9px;margin-top:2px;}
+  .ing-empty{grid-column:1/-1;padding:26px 10px;text-align:center;font-size:14.5px;color:var(--color-mute);}
+
+  .ing-rare{max-width:880px;margin:28px auto 0;display:flex;gap:16px;align-items:center;background:var(--color-ink);color:#fff;border-radius:22px;padding:20px 24px;}
+  .ing-rare b{font-family:var(--font-display);font-size:clamp(26px,4vw,36px);font-weight:900;flex:0 0 auto;color:var(--color-primary);}
+  .ing-rare p{margin:0;font-size:14.5px;line-height:1.6;color:rgba(234,241,246,0.86);}
+  .ing-rare a{color:#fff;font-weight:700;}
+
+  .ing-sec{margin-top:22px;}
+  .ing-sec h3{font-family:var(--font-display);font-weight:700;font-size:17px;margin:0 0 8px;color:var(--color-ink);display:flex;align-items:center;gap:8px;}
+  .ing-sec p{margin:0;font-size:15.5px;line-height:1.7;color:var(--color-body);}
+  .ing-safe{margin-top:20px;background:var(--color-primary-pale);border-radius:18px;padding:18px 20px;}
+  .ing-safe .stat{font-family:var(--font-display);font-weight:900;font-size:19px;line-height:1.25;color:var(--color-ink-deep);margin-bottom:6px;}
+  .ing-safe p{margin:0;font-size:15px;line-height:1.7;color:var(--color-ink-deep);}
+  .ing-who{margin-top:14px;border:1px solid #f0d29a;background:#fff7e6;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6;color:#5c4100;}
+  .ing-who b{display:block;font-size:13px;margin-bottom:3px;color:#8a5a00;}
+  .ing-amt{margin-top:14px;font-size:14px;color:var(--color-ink);background:var(--color-canvas-soft);border-radius:12px;padding:10px 13px;}
+  .ing-uses{display:flex;flex-wrap:wrap;gap:7px;}
+  .ing-use{border:1px solid rgba(21,35,92,0.14);background:var(--color-canvas);border-radius:9999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--color-ink);cursor:pointer;}
+  .ing-use.cur{background:var(--color-ink);border-color:var(--color-ink);color:#fff;}
+  .ing-use:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;}
+  .ing-st{border:1px solid rgba(21,35,92,0.09);border-radius:16px;padding:14px 15px;margin-top:10px;}
+  .ing-st-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;}
+  .ing-st-a{font-weight:800;font-size:14.5px;color:var(--color-ink);}
+  .ing-st-k{font-size:12px;font-weight:600;color:var(--color-ink-deep);background:var(--color-primary-pale);border-radius:9999px;padding:2px 9px;}
+  .ing-st-k.crit{background:#fff3df;color:#7a4b00;}
+  .ing-st p{margin:8px 0 0;font-size:14.5px;line-height:1.65;color:var(--color-body);}
+  .ing-st-t{direction:ltr;text-align:left;font-size:12px;color:var(--color-mute);margin-top:6px;line-height:1.45;}
+  .ing-st-l{display:flex;gap:12px;margin-top:8px;font-size:13px;font-weight:700;}
+  .ing-st-l a{color:var(--color-ink-deep);}
+  .ing-none{font-size:14px;color:var(--color-mute);line-height:1.6;}
+
+  @media (prefers-reduced-motion: reduce){ .ing-anim,.ing-chip-card{animation:none;} .ing-chip-card,.ing-panel,.ing-row{transition:none;} }
   @media (max-width: 880px){
     .ing-stage{ height:472px !important; }
     .ing-syringe{ transform:translate(-50%,-50%) scale(0.66) !important; }
-    .ing-chip{ width:41% !important; max-width:168px !important; }
+    .ing-chip{ max-width:168px !important; }
     .ing-chip-card{ padding:8px 11px !important; }
+    .ing-grid{ grid-template-columns:1fr; }
   }
   @media (max-width: 430px){
-    .ing-stage{ height:452px !important; }
+    .ing-stage{ height:410px !important; }
     .ing-syringe{ transform:translate(-50%,-50%) scale(0.56) !important; }
-    .ing-chip{ width:43% !important; }
+    .ing-chip{ max-width:128px !important; }
     .ing-chip .ing-role{ display:none !important; }
+    .ing-chip-card{ padding:7px 10px !important; gap:7px !important; }
+    .ing-chip-card span span:first-child{ font-size:13.5px !important; }
+    .ing-rare{ flex-direction:column; align-items:flex-start; }
+    .ing-ramt{ max-width:40%; }
   }
 </style>
 </helmet>
 
 <div dir="rtl" class="ing" style="min-height:100%;background:var(--color-canvas-soft);color:var(--color-ink);font-family:var(--font-sans);">
 
-  <header style="position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--color-ink);padding:13px 26px;border-bottom:1px solid rgba(255,255,255,0.10);">
+  <header style="position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--color-ink);padding:13px 26px;border-bottom:1px solid rgba(255,255,255,0.08);">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
       <img src="assets/logo-zriki-navy.svg" alt="זריקדמיה" style="height:34px;width:auto;display:block;">
       <span style="font-size:13px;font-weight:600;color:rgba(234,241,246,0.6);">מרכז המידע · מרכיבי החיסון</span>
@@ -65,25 +133,28 @@
 
   <section style="padding:36px 26px 4px;">
     <div style="max-width:720px;margin:0 auto;text-align:center;">
-      <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-ink-deep);background:var(--color-primary-pale);padding:6px 14px;border-radius:9999px;margin-bottom:16px;">שקוף לגמרי · כל רכיב מוסבר</span>
       <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,5vw,48px);line-height:1.05;letter-spacing:-1.2px;margin:0;">מה באמת יש בתוך המזרק?</h1>
-      <p style="font-size:clamp(15px,2.2vw,18px);line-height:1.6;color:var(--color-body);margin:13px auto 0;max-width:520px;">בחרו חיסון וראו מה מרכיב אותו. לחצו על כל רכיב כדי להבין למה הוא שם — עם המקורות.</p>
+      <p style="font-size:clamp(15px,2.2vw,18px);line-height:1.6;color:var(--color-body);margin:13px auto 0;max-width:560px;">כאן מופיעים תכשירים הקשורים לחיסוני הילדות בישראל. הרשימות מבוססות על עלוני תכשירים; ליד נתון שמקורו בחו״ל מצוינת מדינת המקור. לחצו על רכיב כדי להבין מה תפקידו ומה ידוע עליו.</p>
+      <p style="font-size:12.5px;color:var(--color-mute);margin:10px 0 0;">{{ status }} · עודכן {{ updated }}</p>
     </div>
   </section>
 
   <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px 26px 0;">
-    <span style="font-size:13.5px;font-weight:700;color:var(--color-mute);">בחרו חיסון:</span>
-    <select value="{{ vaccine }}" onChange="{{ onVaccine }}" style="appearance:none;-webkit-appearance:none;cursor:pointer;background:var(--color-canvas);border:1px solid var(--color-primary);border-radius:12px;padding:10px 40px 10px 16px;font-size:15px;font-weight:700;color:var(--color-ink-deep);background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2214%22 fill=%22none%22 stroke=%22%230b5a55%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m6 9 6 6 6-6%22/></svg>');background-repeat:no-repeat;background-position:left 14px center;">
-      <sc-for list="{{ vaxOptions }}" as="o" hint-placeholder-count="11">
-        <option value="{{ o.key }}">{{ o.label }}</option>
+    <label for="ingVax" style="font-size:13.5px;font-weight:700;color:var(--color-mute);">בחרו תכשיר:</label>
+    <span style="position:relative;display:inline-block;">
+    <select id="ingVax" class="ing-sel" value="{{ vaccine }}" onChange="{{ onVaccine }}">
+      <sc-for list="{{ vaxOptions }}" as="o" hint-placeholder-count="19">
+        <option value="{{ o.key }}">{{ o.text }}</option>
       </sc-for>
     </select>
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15235c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:15px;top:50%;transform:translateY(-50%);pointer-events:none;"><path d="M6 9l6 6 6-6"/></svg>
+    </span>
   </div>
 
   <main style="max-width:1080px;margin:0 auto;padding:6px 22px 56px;">
     <div class="ing-stage" ref="{{ stageRef }}" style="position:relative;height:560px;max-width:720px;margin:0 auto;">
 
-      <svg class="ing-lines" ref="{{ svgRef }}" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible;">
+      <svg class="ing-lines" ref="{{ svgRef }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible;">
         <sc-for list="{{ curIngs }}" as="g" hint-placeholder-count="4">
           <line class="ing-lead" data-k="{{ g.key }}" stroke="{{ g.leadStroke }}" stroke-width="{{ g.leadWidth }}" stroke-dasharray="5 6" stroke-linecap="round"></line>
         </sc-for>
@@ -95,14 +166,13 @@
         </sc-for>
       </svg>
 
-      <!-- syringe -->
-      <div class="ing-syringe" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center;z-index:2;width:132px;">
+      <div class="ing-syringe" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center;z-index:2;width:132px;">
         <div style="width:132px;margin:0 auto;">
           <div style="width:56px;height:12px;border-radius:8px;background:linear-gradient(#1b2d70,#15235c);margin:0 auto;"></div>
           <div style="width:9px;height:44px;background:linear-gradient(90deg,#20306e,#4260a0,#20306e);margin:0 auto;border-radius:3px;"></div>
           <div style="width:120px;height:10px;border-radius:6px 6px 3px 3px;background:linear-gradient(#2b3f86,#1b2d70);margin:0 auto;"></div>
         </div>
-        <div class="ing-barrel" ref="{{ barrelRef }}" style="position:relative;width:132px;height:290px;margin:0 auto;border:3px solid var(--color-ink);border-radius:6px 6px 16px 16px;background:#fff;overflow:hidden;box-shadow:0 18px 40px rgba(15,35,92,0.14);touch-action:none;">
+        <div class="ing-barrel" ref="{{ barrelRef }}" style="position:relative;width:132px;height:290px;margin:0 auto;border:3px solid var(--color-ink);border-radius:6px 6px 16px 16px;background:#fff;overflow:hidden;">
           <canvas ref="{{ canvasRef }}" width="264" height="580" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
           <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(21,35,92,0.06) 100%);"></div>
           <div style="position:absolute;top:9px;bottom:9px;right:16px;width:9px;border-radius:9999px;pointer-events:none;background:linear-gradient(rgba(255,255,255,0.6),rgba(255,255,255,0.06));"></div>
@@ -122,21 +192,14 @@
           <path d="M63.6 119 L68.4 110 L68.4 119 Z" fill="#8794ad"/>
           <defs><linearGradient id="ingSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa6bd"/><stop offset="0.5" stop-color="#eef1f7"/><stop offset="1" stop-color="#9aa6bd"/></linearGradient></defs>
         </svg>
-        <sc-if value="{{ showMotionBtn }}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{ enableMotion }}" style="display:flex;align-items:center;gap:7px;margin:12px auto 0;cursor:pointer;border:1px solid rgba(21,35,92,0.16);background:var(--color-canvas);border-radius:9999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--color-ink);white-space:nowrap;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-            נערו את הטלפון
-          </button>
-        </sc-if>
       </div>
 
-      <!-- ingredient chips: alternating sides, staggered down -->
       <sc-for list="{{ curIngs }}" as="g" hint-placeholder-count="4">
-        <button class="ing-chip" data-k="{{ g.key }}" onClick="{{ g.onOpen }}" onMouseEnter="{{ g.onEnter }}" onMouseLeave="{{ g.onLeave }}" style="{{ g.chipStyle }}">
+        <button class="ing-chip" data-k="{{ g.key }}" onClick="{{ g.onOpen }}" onMouseEnter="{{ g.onEnter }}" onMouseLeave="{{ g.onLeave }}" style="{{ g.chipStyle }}" aria-label="{{ g.he }}">
           <span class="ing-chip-card" style="{{ g.cardStyle }}">
             <span style="flex:0 0 auto;width:12px;height:12px;border-radius:9999px;background:{{ g.color }};"></span>
             <span style="min-width:0;text-align:start;">
-              <span style="display:block;font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1.12;color:var(--color-ink);white-space:nowrap;">{{ g.he }}</span>
+              <span style="display:block;font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1.15;color:var(--color-ink);">{{ g.short }}</span>
               <span class="ing-role" style="display:block;font-size:11px;color:var(--color-mute);margin-top:2px;white-space:nowrap;">{{ g.role }}</span>
             </span>
           </span>
@@ -144,94 +207,165 @@
       </sc-for>
     </div>
 
-    <!-- full formulary list -->
-    <div style="max-width:640px;margin:22px auto 0;background:var(--color-canvas);border:1px solid rgba(21,35,92,0.07);border-radius:22px;padding:22px 22px 10px;">
-      <div style="display:flex;align-items:center;gap:9px;margin-bottom:4px;">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h2"/></svg>
-        <h2 style="font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--color-ink);">רשימת התרכיב המלאה</h2>
+
+    <div class="ing-card">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:21px;margin:0;color:var(--color-ink);">{{ cur.brand }}</h2>
+        <span style="font-size:13px;font-weight:600;color:var(--color-mute);">{{ cur.maker }}</span>
       </div>
-      <p style="margin:0 0 14px;font-size:13px;color:var(--color-mute);">לפי העלון לצרכן · לחצו על רכיב מודגש להסבר מלא</p>
-      <div>
-        <sc-for list="{{ fullList }}" as="r" hint-placeholder-count="5">
-          <div class="ing-row {{ r.cls }}" onClick="{{ r.onClick }}" style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;border-bottom:1px solid rgba(21,35,92,0.06);">
-            <span style="flex:0 0 auto;width:10px;height:10px;border-radius:9999px;background:{{ r.dot }};"></span>
-            <span style="flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--color-ink);">{{ r.he }}</span>
-            <span style="flex:0 0 auto;font-size:12.5px;color:var(--color-mute);">{{ r.role }}</span>
-            <sc-if value="{{ r.hasDetail }}" hint-placeholder-val="{{ false }}">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M15 18l-6-6 6-6"/></svg>
-            </sc-if>
-          </div>
+      <div class="ing-meta">
+        <span class="ing-tag">{{ cur.label }}</span>
+        <span class="ing-tag">{{ cur.type }}</span>
+        <span class="ing-tag">{{ cur.ages }}</span>
+        <span class="ing-tag">{{ cur.route }}</span>
+      </div>
+      <sc-if value="{{ cur.note }}" hint-placeholder-val="{{ false }}">
+        <p class="ing-note">{{ cur.note }}</p>
+      </sc-if>
+      <sc-for list="{{ groups }}" as="gr" hint-placeholder-count="5">
+        <div class="ing-grp">
+          <div class="ing-grp-h">{{ gr.g }}</div>
+          <sc-for list="{{ gr.rows }}" as="r" hint-placeholder-count="3">
+            <button class="ing-row" onClick="{{ r.onClick }}">
+              <span class="ing-dot" style="background:{{ r.color }};"></span>
+              <span class="ing-rname">{{ r.he }}</span>
+              <span class="ing-ramt">{{ r.amt }}</span>
+              <svg class="ing-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding:12px 12px 4px;border-top:1px solid rgba(21,35,92,0.06);font-size:12.5px;color:var(--color-mute);">
+        <span>מקור הרשימה:</span>
+        <sc-for list="{{ cur.src }}" as="s" hint-placeholder-count="2">
+          <a href="{{ s.u }}" target="_blank" rel="noopener" style="font-weight:700;color:var(--color-ink-deep);">{{ s.t }}</a>
         </sc-for>
       </div>
-      <a href="https://israeldrugs.health.gov.il/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:13px 14px;text-decoration:none;border-top:1px solid rgba(21,35,92,0.06);">
-        <span style="display:flex;align-items:center;gap:9px;min-width:0;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
-          <span style="min-width:0;">
-            <span style="display:block;font-size:14.5px;font-weight:700;color:var(--color-ink-deep);">העלון לצרכן המלא של היצרן</span>
-            <span style="display:block;font-size:12px;color:var(--color-mute);">רשימת הרכיבים המלאה והמחייבת · אתר משרד הבריאות</span>
-          </span>
-        </span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M17 7H7v10"/><path d="M17 17 7 7"/></svg>
-      </a>
     </div>
 
-    <div style="display:flex;justify-content:center;margin-top:10px;">
-      <img src="assets/zriki-scientist.png" alt="זריקי המדען בוחן תרכיב" style="width:min(300px,66vw);height:auto;display:block;">
+    <div class="ing-rare">
+      <b>1.3</b>
+      <p>מקרי תגובה אלרגית חמורה (אנפילקסיס) למיליון מנות חיסון, בכל הגילים, לפי מעקב אחר 25 מיליון מנות במאגר בטיחות החיסונים האמריקאי. זו אחת הסיבות שממתינים כ-15 דקות אחרי החיסון. <a href="https://doi.org/10.1016/j.jaci.2015.07.048" target="_blank" rel="noopener">McNeil 2016</a></p>
     </div>
+
+    <section class="ing-az" ref="{{ azRef }}">
+      <h2 class="ing-h2">כל הרכיבים, מא' עד ת'</h2>
+      <p class="ing-lede">{{ ingCount }} רכיבים מכל התכשירים בדף. חפשו בעברית או באנגלית, או סננו לפי תפקיד.</p>
+      <div class="ing-search">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="#626c86" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="#626c86" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input value="{{ q }}" onInput="{{ onQ }}" placeholder="למשל: אלומיניום, ביצה, ג'לטין, neomycin" aria-label="חיפוש רכיב">
+        <sc-if value="{{ q }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ clearQ }}" aria-label="ניקוי החיפוש" style="border:none;background:none;cursor:pointer;color:var(--color-mute);font-size:15px;padding:4px;">✕</button>
+        </sc-if>
+      </div>
+      <div class="ing-cats">
+        <sc-for list="{{ catChips }}" as="c" hint-placeholder-count="8">
+          <button class="ing-cat {{ c.cls }}" onClick="{{ c.onClick }}" aria-pressed="{{ c.pressed }}"><span class="ing-dot" style="background:{{ c.color }};"></span>{{ c.he }}</button>
+        </sc-for>
+      </div>
+      <div class="ing-grid">
+        <sc-for list="{{ azList }}" as="a" hint-placeholder-count="12">
+          <button class="ing-arow" onClick="{{ a.onClick }}">
+            <span class="ing-dot" style="background:{{ a.color }};"></span>
+            <span style="flex:1;min-width:0;">
+              <span class="ing-an">{{ a.he }}</span>
+              <span class="ing-as">{{ a.catHe }} · <span dir="ltr">{{ a.en }}</span></span>
+            </span>
+            <span class="ing-cnt">{{ a.cnt }}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{ azEmpty }}" hint-placeholder-val="{{ false }}">
+          <div class="ing-empty">לא מצאנו רכיב בשם הזה בתכשירים שמופיעים כאן. אפשר לחפש גם באנגלית או לבדוק בעלון לצרכן.</div>
+        </sc-if>
+      </div>
+    </section>
   </main>
 
   <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
-    <div class="ing-backdrop" onClick="{{ close }}" style="position:fixed;inset:0;z-index:50;background:rgba(11,17,40,0.42);"></div>
-    <div class="ing-panel" style="position:fixed;inset:0 0 0 auto;z-index:51;width:min(440px,92vw);background:var(--color-canvas);box-shadow:-16px 0 44px rgba(15,35,92,0.18);overflow-y:auto;">
-      <div class="ing-anim" style="padding:26px 26px 40px;">
+    <div onClick="{{ close }}" style="position:fixed;inset:0;z-index:50;background:rgba(11,17,40,0.42);"></div>
+    <div class="ing-panel" role="dialog" aria-modal="true" aria-label="{{ active.he }}" style="position:fixed;inset:0 0 0 auto;z-index:51;width:min(460px,94vw);background:var(--color-canvas);box-shadow:-16px 0 44px rgba(15,35,92,0.18);overflow-y:auto;">
+      <div class="ing-anim" style="padding:24px 24px 40px;">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
-          <div style="display:flex;align-items:center;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
             <span style="flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--color-canvas-soft);">
               <span style="width:16px;height:16px;border-radius:9999px;background:{{ active.color }};"></span>
             </span>
-            <div>
-              <div style="font-family:var(--font-display);font-weight:900;font-size:24px;line-height:1.05;color:var(--color-ink);">{{ active.he }}</div>
-              <div style="font-size:13px;color:var(--color-mute);">{{ active.en }} · {{ active.role }}</div>
+            <div style="min-width:0;">
+              <div style="font-family:var(--font-display);font-weight:900;font-size:22px;line-height:1.15;color:var(--color-ink);">{{ active.he }}</div>
+              <div style="font-size:13px;color:var(--color-mute);margin-top:3px;"><span dir="ltr">{{ active.en }}</span> · {{ active.catHe }}</div>
             </div>
           </div>
-          <button onClick="{{ close }}" style="flex:0 0 auto;cursor:pointer;border:none;background:var(--color-canvas-soft);border-radius:9999px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--color-ink);">
+          <button onClick="{{ close }}" aria-label="סגירה" style="flex:0 0 auto;cursor:pointer;border:none;background:var(--color-canvas-soft);border-radius:9999px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--color-ink);">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
 
-        <div style="margin-top:24px;">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;margin:0;color:var(--color-ink);">למה זה בחיסון?</h3>
-          </div>
-          <p style="margin:0;font-size:15.5px;line-height:1.7;color:var(--color-body);">{{ active.why }}</p>
+        <sc-if value="{{ active.amtHere }}" hint-placeholder-val="{{ false }}">
+          <div class="ing-amt">ב-{{ cur.brand }}&rlm;: <b>{{ active.amtHere }}</b></div>
+        </sc-if>
+
+        <div class="ing-sec">
+          <h3>למה זה שם?</h3>
+          <p>{{ active.why }}</p>
         </div>
 
-        <div style="margin-top:20px;background:var(--color-primary-pale);border-radius:18px;padding:18px 20px;">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-            <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;margin:0;color:var(--color-ink-deep);">האם זה בטוח?</h3>
-          </div>
-          <div style="font-family:var(--font-display);font-weight:900;font-size:19px;line-height:1.2;color:var(--color-ink-deep);margin-bottom:6px;">{{ active.stat }}</div>
-          <p style="margin:0;font-size:15px;line-height:1.7;color:var(--color-ink-deep);">{{ active.safe }}</p>
+        <div class="ing-safe">
+          <sc-if value="{{ active.stat }}" hint-placeholder-val="{{ false }}">
+            <div class="stat">{{ active.stat }}</div>
+          </sc-if>
+          <p>{{ active.safe }}</p>
         </div>
 
-        <div style="margin-top:20px;">
-          <div style="font-size:13px;font-weight:700;letter-spacing:0.4px;color:var(--color-mute);margin-bottom:9px;">מקורות</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <sc-for list="{{ active.sources }}" as="s" hint-placeholder-count="3">
-              <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--color-ink);background:var(--color-canvas-soft);border-radius:9999px;padding:7px 13px;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                {{ s }}
-              </span>
-            </sc-for>
+        <sc-if value="{{ active.who }}" hint-placeholder-val="{{ false }}">
+          <div class="ing-who"><b>חשוב לדעת</b>{{ active.who }}</div>
+        </sc-if>
+
+        <sc-if value="{{ active.hasRefs }}" hint-placeholder-val="{{ false }}">
+          <div class="ing-sec">
+            <h3>מקורות לטקסט</h3>
+            <ol class="ing-refs" style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5;">
+              <sc-for list="{{ active.refs }}" as="r" hint-placeholder-count="2">
+                <li><a href="{{ r.u }}" target="_blank" rel="noopener" dir="auto" style="color:inherit;">{{ r.t }}</a></li>
+              </sc-for>
+            </ol>
           </div>
-          <p style="margin:10px 0 0;font-size:12px;color:var(--color-mute);line-height:1.5;">שמות הגופים להמחשה. הקישורים המדויקים יתווספו כשנחבר את מאגר המקורות.</p>
+        </sc-if>
+
+        <sc-if value="{{ active.hasUses }}" hint-placeholder-val="{{ false }}">
+          <div class="ing-sec">
+            <h3>נמצא בתכשירים</h3>
+            <div class="ing-uses">
+              <sc-for list="{{ active.uses }}" as="u" hint-placeholder-count="3">
+                <button class="ing-use {{ u.cls }}" onClick="{{ u.onClick }}">{{ u.brand }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <div class="ing-sec">
+          <h3>מחקרים על הרכיב הזה</h3>
+          <sc-for list="{{ active.studies }}" as="s" hint-placeholder-count="2">
+            <div class="ing-st">
+              <div class="ing-st-h">
+                <span class="ing-st-a" dir="ltr">{{ s.cite }}</span>
+                <span class="ing-st-k {{ s.kcls }}">{{ s.kind }}</span>
+              </div>
+              <p>{{ s.f }}</p>
+              <div class="ing-st-t">{{ s.t }}</div>
+              <div class="ing-st-l">
+                <a href="{{ s.doiUrl }}" target="_blank" rel="noopener">DOI</a>
+                <a href="{{ s.pmUrl }}" target="_blank" rel="noopener">PubMed</a>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ active.noStudies }}" hint-placeholder-val="{{ false }}">
+            <p class="ing-none">לא מוצג כאן מחקר בטיחות נפרד על הרכיב הזה. הבטיחות נבחנת גם במחקרים על התכשיר השלם, לצד הידע על הרכיב עצמו, הכמות ודרך החשיפה. הימצאות חומר בגוף או במזון אינה לבדה הוכחה לבטיחותו בהזרקה.</p>
+          </sc-if>
         </div>
 
         <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;background:var(--color-canvas-soft);border-radius:18px;padding:18px 20px;">
-          <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);">נשאר ספק לגבי רכיב?</div>
-          <div style="font-size:14px;color:var(--color-body);">מלווה רפואי מתנדב יסביר לכם אישית, בלי שיפוט.</div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--color-ink);">עדיין יש לכם שאלה על רכיב?</div>
+          <div style="font-size:14px;color:var(--color-body);">מלווה רפואי מתנדב יוכל להסביר לכם מה ידוע על הרכיב, בלי שיפוטיות ובלי לתת ייעוץ רפואי אישי.</div>
           <button onclick="window.location.href='find-mentor.dc.html'" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:11px 20px;font-size:14.5px;font-weight:700;">
             מצאו מלווה
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
@@ -244,102 +378,42 @@
 </div>
 
 <site-footer></site-footer></x-dc>
+
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1080,&quot;height&quot;:900}}">
-const MASTER = {
-  aluminum:{ he:"מלחי אלומיניום", en:"Aluminum salts", color:"#38b6cc", role:"מגביר תגובה",
-    why:"מלח אלומיניום (אדג'ובנט) עוזר למערכת החיסון להגיב חזק יותר למנה קטנה — כך צריך פחות חומר פעיל, וההגנה נמשכת זמן רב יותר. בשימוש עשרות שנים.",
-    stat:"פחות מהמזון היומיומי", safe:"תינוק סופג יותר אלומיניום מחלב אם ומתמ״ל לאורך חצי שנה מאשר מכלל החיסונים בלוח יחד. הכמות זעירה ומופרשת מהגוף.",
-    sources:["FDA","CDC","משרד הבריאות"] },
-  formaldehyde:{ he:"פורמלדהיד", en:"Formaldehyde", color:"#6a86d6", role:"מנטרל רעלנים",
-    why:"משמש בייצור כדי לנטרל נגיפים ורעלנים, כך שהחיסון מאמן את הגוף בלי לגרום למחלה. רובו מסולק ונותרים עקבות זעירים בלבד.",
-    stat:"פחות מפי כמה מבגופנו", safe:"הגוף מייצר פורמלדהיד באופן טבעי כחלק מחילוף החומרים — בדם של תינוק יש יותר ממה שיש בכל מנת חיסון.",
-    sources:["FDA","CDC"] },
-  polysorbate:{ he:"פוליסורבט 80", en:"Polysorbate 80", color:"#2bc4ba", role:"מתחלב",
-    why:"מפזר באופן אחיד את הרכיבים בנוזל כדי שהמנה תהיה עקבית. מרכיב נפוץ מאוד גם בגלידה, ברטבים ובתרופות.",
-    stat:"מרכיב מזון מוכר", safe:"בשימוש רחב במזון ובתרופות. הכמות בחיסון זעירה, ותגובה אליו נדירה מאוד.",
-    sources:["FDA","EMA"] },
-  gelatin:{ he:"ג'לטין", en:"Gelatin", color:"#e0a93f", role:"מייצב",
-    why:"מייצב את החיסון מול שינויי טמפרטורה וייבוש. אותו ג'לטין המוכר ממזון — כאן בכמות מזוקקת וזעירה.",
-    stat:"כמות זעירה מאוד", safe:"תגובה אלרגית אפשרית אך נדירה מאוד. מי שרגיש לג'לטין יידע את הצוות המחסן מראש.",
-    sources:["CDC","WHO"] },
-  neomycin:{ he:"ניאומיצין", en:"Neomycin", color:"#9b6dd6", role:"מונע זיהום",
-    why:"אנטיביוטיקה בעקבות זעירים, שמונעת גדילת חיידקים בזמן הייצור. מוסרת כמעט לגמרי לפני האריזה.",
-    stat:"עקבות בלבד", safe:"הכמות זעירה מכדי לטפל בזיהום. רגישות אליה נדירה, ומי שיודע שהוא רגיש יעדכן מראש.",
-    sources:["CDC"] },
-  yeast:{ he:"חלבון שמרים", en:"Yeast protein", color:"#0e9e95", role:"נשא לחיסון",
-    why:"חיסונים מסוימים (כמו צהבת B ו-HPV) מיוצרים בשמרי אפייה, ולכן נותרים עקבות של חלבון שמרים — אותם שמרים שבלחם.",
-    stat:"אותם שמרים שבלחם", safe:"בטוח לרוב המוחלט. מי שאלרגי לשמרים באופן חמור יתייעץ עם הצוות המחסן.",
-    sources:["FDA","EMA"] },
-  squalene:{ he:"סקוולן", en:"Squalene", color:"#d98a4a", role:"מגביר תגובה",
-    why:"שמן טבעי (נמצא גם בגופנו ובשמן זית) המשמש כאדג'ובנט בחלק מחיסוני השפעת, כדי לחזק את התגובה במנה קטנה.",
-    stat:"מיליוני מנות מתועדות", safe:"ניתן בעשרות מיליוני מנות של חיסון שפעת עם מעקב בטיחות נרחב, בלי אות אזהרה משמעותי.",
-    sources:["WHO","EMA"] },
-  sucrose:{ he:"סוכרוז", en:"Sucrose", color:"#c98fb0", role:"מייצב",
-    why:"סוכר פשוט שמגן על הרכיב הפעיל בזמן הקפאה או ייבוש, כדי שהחיסון יישאר יציב עד ההזרקה.",
-    stat:"פחות מגרגר סוכר", safe:"בטוח לחלוטין — כמות זעירה של אותו סוכר שבמטבח.",
-    sources:["FDA"] },
-};
+const DATA = {"version": "ingredients-v1", "updated": "2026-11-25", "status": "טיוטה, ממתינה לבקרת צוות התוכן", "CATS": {"antigen": {"he": "רכיב פעיל", "color": "#15235c", "desc": "הרכיב שמלמד את מערכת החיסון לזהות את גורם המחלה"}, "carrier": {"he": "חלבון נשא", "color": "#6a86d6", "desc": "חלבון שמחברים לסוכר החיידקי, כדי שגם תינוקות יפתחו נגדו הגנה"}, "adjuvant": {"he": "מגביר תגובה", "color": "#38b6cc", "desc": "מחזק את התגובה החיסונית, כך שמספיקה כמות קטנה יותר של רכיב פעיל"}, "stabilizer": {"he": "מייצב", "color": "#e0a93f", "desc": "עוזר לשמור על יציבות הרכיב הפעיל באחסון, בהקפאה או בייבוש"}, "preservative": {"he": "חומר משמר", "color": "#9b6dd6", "desc": "מונע צמיחת חיידקים בתרכיב"}, "buffer": {"he": "מלחים ומווסתי חומציות", "color": "#7f93ad", "desc": "שומרים על חומציות ומליחות דומות לאלה של נוזלי הגוף"}, "solvent": {"he": "ממס", "color": "#a9b6c8", "desc": "הנוזל שבו הכול מומס"}, "residual": {"he": "שארית ייצור", "color": "#c76f86", "desc": "חומר ששימש בייצור ועשוי להישאר בתכשיר לאחריו. הכמות תלויה בתכשיר."}, "substrate": {"he": "מצע גידול", "color": "#0e9e95", "desc": "התאים שבהם מגדלים נגיף או מייצרים חלבון. הם אינם רכיב פעיל בתכשיר; ייתכנו שאריות מתהליך הייצור."}, "absent": {"he": "לא נמצא בתרכיבים כאן", "color": "#5b6b82", "desc": "רכיב שמעורר שאלות רבות, אך אינו נמצא בתכשירים שמוצגים כאן"}}, "STUDIES": {"22001122": {"a": "Mitkus", "y": 2011, "j": "Vaccine", "doi": "10.1016/j.vaccine.2011.09.124", "t": "Updated aluminum pharmacokinetics following infant exposures through diet and vaccination", "kind": "מודל של פיזור ופינוי החומר בגוף (FDA)", "f": "החוקרים עדכנו מודל שמעריך את כמות האלומיניום בגוף בשנה הראשונה לחיים ממזון ומחיסונים. לפי החישוב, הכמות המשוערת הייתה נמוכה מסף הייחוס שנגזר מרמת הסיכון המינימלית (MRL). זהו אומדן המבוסס על הנחות, לא מדידה ישירה אצל כל תינוק."}, "12184359": {"a": "Keith", "y": 2002, "j": "Vaccine", "doi": "10.1016/s0264-410x(02)00165-2", "t": "Aluminum toxicokinetics regarding infant diet and vaccinations", "kind": "מודל של חשיפה ופינוי החומר בגוף (ATSDR)", "f": "המחקר העריך באמצעות מודל את עומס האלומיניום בגוף בשנה הראשונה לחיים, ממזון ומחיסונים. יש לפרש את ההשוואה לסף הייחוס לפי הנחות המודל; ב-2011 פורסם מודל מעודכן שכלל הנחות נוספות לגבי שחרור האלומיניום ממקום ההזרקה."}, "14871632": {"a": "Jefferson", "y": 2004, "j": "Lancet Infect Dis", "doi": "10.1016/S1473-3099(04)00927-2", "t": "Adverse events after immunisation with aluminium-containing DTP vaccines: systematic review of the evidence", "kind": "סקירה שיטתית וניתוח משולב של מחקרים", "f": "בהשוואה בין חיסוני DTP שהכילו אלומיניום לבין אותם חיסונים ללא אלומיניום, נצפו יותר אודם ונוקשות במקום הזריקה (יחס סיכויים, OR 1.87). לא נמצאה עדות לתופעות לוואי חמורות או ממושכות."}, "40658954": {"a": "Andersson", "y": 2025, "j": "Ann Intern Med", "doi": "10.7326/ANNALS-25-00997", "t": "Aluminum-Adsorbed Vaccines and Chronic Diseases in Childhood: A Nationwide Cohort Study", "kind": "מחקר מעקב ארצי בדנמרק", "f": "במחקר שכלל 1,224,176 ילדים לא נמצא קשר בין כמות האלומיניום המצטברת מחיסונים בשנתיים הראשונות לחיים לבין עלייה בסיכון לאף אחת מ-50 המחלות שנבדקו. אלה כללו מחלות כרוניות, אוטואימוניות, אלרגיות והפרעות בהתפתחות מערכת העצבים. יחס הסיכונים (HR) לכל הפרעה נוירו-התפתחותית היה 0.93 לכל 1 מ\"ג נוסף."}, "42091164": {"a": "Doyon-Plourde", "y": 2026, "j": "BMJ", "doi": "10.1136/bmj-2025-088921", "t": "Aluminium adjuvants in vaccines and potential health effects: systematic review", "kind": "סקירה שיטתית (סוכנות בריאות הציבור של קנדה)", "f": "סקירה של 59 מחקרים לא מצאה תמיכה בקשר סיבתי בין מלחי אלומיניום בחיסונים לבין תוצאות בריאות מערכתיות חמורות או ממושכות שנבדקו. תופעה מקומית שנמצאה בעקביות היא גושים מגרדים באזור ההזרקה. הם עשויים להימשך שנים; במחקר מעקב אחד 85.5% מהילדים עם גושים דיווחו על היעלמות מלאה של התסמינים לאחר חציון של 6.6 שנים."}, "29307441": {"a": "Masson", "y": 2018, "j": "J Inorg Biochem", "doi": "10.1016/j.jinorgbio.2017.12.015", "t": "Critical analysis of reference studies on the toxicokinetics of aluminum-based adjuvants", "kind": "מאמר ביקורת", "f": "המאמר מבקר את המחקר הקצר והקטן בארנבים שעליו התבססו המודלים, ואת ההנחות ששימשו לבנייתם. הוא עוסק בשיטת בניית המודלים ולא בנתוני תחלואה. מחקר המעקב הדני (2025) בדק תחלואה בפועל ולא מצא קשר."}, "23583892": {"a": "Mitkus", "y": 2013, "j": "Vaccine", "doi": "10.1016/j.vaccine.2013.03.071", "t": "Pharmacokinetic modeling as an approach to assessing the safety of residual formaldehyde in infant vaccines", "kind": "מודל של פיזור ופינוי החומר בגוף (FDA)", "f": "לפי מודל לתינוק בן חודשיים, מנה של 200 מק\"ג פורמלדהיד, יותר מבכל חיסון שגרה, מתפנה ממקום ההזרקה בתוך כ-30 דקות. היא מעלה את הכמות בגוף בפחות מ-1% מהכמות שהגוף מייצר בעצמו."}, "7708070": {"a": "James", "y": 1995, "j": "N Engl J Med", "doi": "10.1056/NEJM199505113321904", "t": "Safe administration of the measles vaccine to children allergic to eggs", "kind": "מחקר התערבותי", "f": "54 ילדים עם אלרגיה מוכחת לביצה, מהם 26 שחוו בעבר תגובה אלרגית חמורה (אנפילקסיס), קיבלו חיסון MMR. לא נצפתה אף תגובה מיידית או מאוחרת."}, "26645895": {"a": "Turner", "y": 2015, "j": "BMJ", "doi": "10.1136/bmj.h6291", "t": "Safety of live attenuated influenza vaccine in young people with egg allergy: multicentre prospective cohort study", "kind": "מחקר מעקב קדימה בזמן, 30 מרכזים", "f": "779 ילדים ובני נוער עם אלרגיה לביצה, מהם 270 שחוו בעבר אנפילקסיס (תגובה אלרגית חמורה), קיבלו חיסון שפעת חי באף. לא נצפתה אף תגובה אלרגית כללית. אצל כ-1.2% הופיעו תסמינים מקומיים קלים."}, "23024589": {"a": "Hui", "y": 2011, "j": "Paediatr Child Health", "doi": "10.1093/pch/16.8.491", "t": "Use of influenza vaccines in children with an egg allergy", "kind": "נייר עמדה, איגוד רופאי הילדים בקנדה", "f": "אנפילקסיס (תגובה אלרגית חמורה) לאחר חיסון שפעת נדירה ביותר, גם אצל ילדים עם אלרגיה לביצה. האיגוד ממליץ על החיסון גם לילדים עם אלרגיה לביצה."}, "8977505": {"a": "Sakaguchi", "y": 1996, "j": "J Allergy Clin Immunol", "doi": "10.1016/s0091-6749(96)80191-6", "t": "Food allergy to gelatin in children with systemic immediate-type reactions, including anaphylaxis, to vaccines", "kind": "מחקר מקרה-ביקורת", "f": "אצל ילדים שחוו תגובה אלרגית כללית לחיסונים חיים נמצאו נוגדנים מסוג IgE נגד ג'לטין. רבים מהם הגיבו גם למזון המכיל ג'לטין. המחקר זיהה את הג'לטין כגורם העיקרי לתגובה."}, "11027805": {"a": "Sakaguchi", "y": 2000, "j": "Vaccine", "doi": "10.1016/s0264-410x(00)00206-1", "t": "Minimum estimated incidence in Japan of anaphylaxis to live virus vaccines including gelatin", "kind": "מעקב ארצי, יפן", "f": "אצל 41 מתוך 44 ילדים שחוו אנפילקסיס לאחר חיסונים חיים נמצאו נוגדנים מסוג IgE נגד ג'לטין. השכיחות הייתה כ-4 עד 10 מקרים למיליון מנות. בעקבות זאת היצרנים ביפן הוציאו את הג'לטין מהחיסונים."}, "16154669": {"a": "DiMiceli", "y": 2006, "j": "Vaccine", "doi": "10.1016/j.vaccine.2005.07.069", "t": "Vaccination of yeast sensitive individuals: review of safety data in the US vaccine adverse event reporting system (VAERS)", "kind": "סקירת מערכת דיווח (VAERS)", "f": "מתוך 107 דיווחים על אנשים עם רגישות ידועה לשמרים, 11 תיארו תגובה אלרגית חמורה (אנפילקסיס) אפשרית או סבירה לאחר חיסון צהבת B, ללא מקרי מוות. במחקרי הרישוי לא נמצאה עלייה בנוגדנים מסוג IgE נגד שמרים לאחר החיסון."}, "1671258": {"a": "Elliman", "y": 1991, "j": "Lancet", "doi": "10.1016/0140-6736(91)90995-2", "t": "Safe MMR vaccination despite neomycin allergy", "kind": "דיווח מקרה", "f": "ילדה עם אלרגיה לניאומיצין, שאובחנה בבדיקת אלרגיה במגע עם העור (בדיקת טלאי), קיבלה חיסון MMR ללא בעיה."}, "30557713": {"a": "Stone", "y": 2019, "j": "J Allergy Clin Immunol Pract", "doi": "10.1016/j.jaip.2018.12.003", "t": "Immediate Hypersensitivity to Polyethylene Glycols and Polysorbates: More Common Than We Have Recognized", "kind": "סדרת מקרים ומעבדה", "f": "המחקר תיאר רגישות מיידית לחומר PEG, לצד רגישות גם לפוליסורבט 80. אפשר לזהות רגישות כזו בבדיקות עור. מדובר בתופעה נדירה, שרלוונטית במיוחד למי שחווה בעבר תגובה לתרופה עם PEG."}, "16400901": {"a": "Coors", "y": 2005, "j": "Ann Allergy Asthma Immunol", "doi": "10.1016/S1081-1206(10)61024-1", "t": "Polysorbate 80 in medical products and nonimmunologic anaphylactoid reactions", "kind": "דיווח מקרה", "f": "תוארה תגובה דמוית אנפילקסיס, שאינה תגובה אלרגית, לפוליסורבט 80 שניתן בעירוי ויטמינים לווריד. הכמות בעירוי הייתה גדולה בהרבה מהכמות בחיסון."}, "21569811": {"a": "McClenahan", "y": 2011, "j": "Vaccine", "doi": "10.1016/j.vaccine.2011.04.087", "t": "Molecular and infectivity studies of porcine circovirus in vaccines", "kind": "בדיקות מעבדה (FDA)", "f": "ב-RotaTeq נמצאו רק מקטעים קטנים של חומר גנטי (DNA) מנגיף סירקווירוס חזירי, ללא חומר גנטי של נגיף שלם. לא נמצאה התרבות בתרבית."}, "24104203": {"a": "Esona", "y": 2014, "j": "Hum Vaccin Immunother", "doi": "10.4161/hv.26731", "t": "Detection of PCV-2 DNA in stool samples from infants vaccinated with RotaTeq", "kind": "מחקר תצפיתי", "f": "במחקר על 102 תינוקות שקיבלו RotaTeq נמצאו מקטעי DNA של PCV-2 ב-28.5% מדגימות הצואה עד 9 ימים לאחר החיסון, ללא עדות לנגיף חי. ממצאי המחקר תומכים בהמשך השימוש בחיסון."}, "20837594": {"a": "Price", "y": 2010, "j": "Pediatrics", "doi": "10.1542/peds.2010-0309", "t": "Prenatal and infant exposure to thimerosal from vaccines and immunoglobulins and risk of autism", "kind": "מחקר מקרה-ביקורת", "f": "החוקרים השוו 256 ילדים על הרצף האוטיסטי (ASD) ל-752 ילדים בקבוצת ביקורת. לא נמצא קשר בין חשיפה לתימרוסל בהריון ובינקות לבין עלייה בסיכון לאוטיזם."}, "14654615": {"a": "Offit", "y": 2003, "j": "Pediatrics", "doi": "10.1542/peds.112.6.1394", "t": "Addressing parents' concerns: do vaccines contain harmful preservatives, adjuvants, additives, or residuals?", "kind": "סקירה", "f": "סקירה מ-2003 דנה בבטיחות רכיבים בחיסונים ובתגובות אלרגיות נדירות לג׳לטין ולחלבון ביצה. אין לפרש את ממצאיה כשלילה של תגובות אלרגיות לרכיבים אחרים; הנחיות עדכניות מכירות באפשרות לתגובה חמורה למגוון רכיבים."}, "26452420": {"a": "McNeil", "y": 2016, "j": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2015.07.048", "t": "Risk of anaphylaxis after vaccination in children and adults", "kind": "Vaccine Safety Datalink", "f": "מתוך 25,173,965 מנות חיסון בכל הגילים, תועדו 33 מקרים מאומתים של אנפילקסיס (תגובה אלרגית חמורה), כלומר 1.31 למיליון מנות."}}, "INGREDIENTS": {"ag_hbs": {"he": "אנטיגן פני השטח של צהבת B (HBsAg)", "en": "Hepatitis B surface antigen", "cat": "antigen", "short": "חלבון מעטפת של הנגיף", "why": "החיסון מכיל חלבון אחד ממעטפת הנגיף, שמיוצר בשמרים באמצעות הנדסה גנטית. אין בו נגיף שלם או חומר גנטי של הנגיף, ולכן הוא אינו יכול לגרום להדבקה. מערכת החיסון לומדת לזהות את החלבון ולייצר נוגדנים שמנטרלים את הנגיף האמיתי.", "safe": "כאב במקום הזריקה ותגובות כלליות קלות היו תופעות הלוואי השכיחות במחקרים. תגובה אלרגית חמורה מוכרת, לרבות אצל אנשים עם רגישות חמורה לשמרים בחיסונים המכילים שאריות שלהם[[v5_hbv_safety]]. הנתונים מתייחסים לחיסון השלם ולא לחלבון לבדו.", "stat": "אין נגיף, רק חלבון אחד", "who": "", "studies": [], "alt": "hbsag hepatitis b surface engerix צהבת", "chip": "HBsAg", "usedIn": ["engerix"]}, "ag_dt": {"he": "טוקסואיד דיפתריה", "en": "Diphtheria toxoid", "cat": "antigen", "short": "רעלן מנוטרל", "why": "עיקר הנזק בדיפתריה נגרם מרעלן שהחיידק מפריש. בתהליך הייצור משתמשים בפורמלדהיד כדי לנטרל את הרעלן. כך הגוף יכול ללמוד לזהות אותו ולייצר נגדו נוגדנים, בלי שהרעלן יפעל בגוף.", "safe": "בחיסוני דחף לגיל בית הספר הכמות של רכיב הדיפתריה עשויה להיות נמוכה יותר (מסומנת באות d קטנה). כאב, אודם ונפיחות במקום ההזרקה הם תופעות מוכרות בחיסונים המשולבים; תגובות חמורות נדירות[[v5_dtap_safety]].", "stat": "רעלן שנוטרל, לא חיידק", "who": "", "studies": [], "alt": "diphtheria toxoid דיפטריה", "chip": "", "usedIn": ["pentaxim", "infanrix", "boostrixpolio", "adacelpolio", "boostrix", "adacel"]}, "ag_tt": {"he": "טוקסואיד טטנוס", "en": "Tetanus toxoid", "cat": "antigen", "short": "רעלן מנוטרל", "why": "בדומה לדיפתריה, גם בטטנוס הנזק נגרם מרעלן. החיסון מכיל את הרעלן לאחר שעבר נטרול, כך שמערכת החיסון לומדת לזהות אותו ולנטרל אותו.", "safe": "כאב ונפיחות במקום ההזרקה מוכרים בחיסונים המכילים רכיב טטנוס. תגובות מקומיות חזקות ותגובות אלרגיות חמורות נדירות. רוב נתוני הבטיחות הם על התכשירים המשולבים[[v5_dtap_safety]].", "stat": "רעלן שנוטרל, לא חיידק", "who": "", "studies": [], "alt": "tetanus toxoid צפדת", "chip": "", "usedIn": ["pentaxim", "infanrix", "boostrixpolio", "adacelpolio", "boostrix", "adacel"]}, "ag_ap": {"he": "אנטיגנים של שעלת (אצלולרי)", "en": "Acellular pertussis antigens", "cat": "antigen", "short": "2 עד 5 חלבונים מטוהרים", "why": "בחיסון השעלת הנוכחי אין חיידק שלם. במקום זאת יש בו חלבונים נבחרים: רעלן השעלת שעבר נטרול (PT), המגלוטינין (FHA), ובחלק מהתכשירים גם פרטקטין (PRN) ופימבריות (FIM). מספר החלבונים והכמות שלהם משתנים בין היצרנים.", "safe": "המעבר מחיסון המכיל תאי חיידק שלמים לחיסון שמכיל חלקים נבחרים הפחית את שכיחות תופעות הלוואי. יעילות החיסונים משתנה לפי הרכבם, וההגנה נחלשת עם השנים[[v5_pert_review]]. הנתונים מתייחסים לתכשירים, לא לכל חלבון בנפרד.", "stat": "חלבונים בלבד, בלי חיידק", "who": "", "studies": [], "alt": "pertussis acellular PT FHA PRN FIM שעלת", "chip": "", "usedIn": ["pentaxim", "infanrix", "boostrixpolio", "adacelpolio", "boostrix", "adacel"]}, "ag_ipv": {"he": "נגיפי פוליו מומתים (3 סוגים)", "en": "Inactivated poliovirus types 1, 2, 3", "cat": "antigen", "short": "נגיף מומת", "why": "שלושת סוגי נגיף הפוליו גודלו בתאי Vero והומתו באמצעות פורמלדהיד. נגיף מומת אינו יכול להתרבות או לגרום לשיתוק, בניגוד לנגיף החי המוחלש בחיסון הטיפות הישן.", "safe": "החיסון המומת (IPV) אינו יכול לגרום לפוליו שמקורו בחיסון (VAPP). בישראל הופסק השימוש בחיסון הטיפות החי (bOPV), וכיום חיסון IPV הוא חיסון הפוליו היחיד בשגרה. כאב מקומי אפשרי; במדינות שהשתמשו רק בחיסון המומת לא נצפתה עלייה באירועים חמורים במחקרים שנסקרו[[v5_ipv_cdc]].", "stat": "נגיף מומת, לא יכול להתרבות", "who": "", "studies": [], "alt": "ipv polio פוליו שיתוק ילדים", "chip": "", "usedIn": ["pentaxim", "infanrix", "boostrixpolio", "adacelpolio"]}, "ag_hib": {"he": "סוכר מעטפת של Hib, מצומד", "en": "Hib PRP polysaccharide, conjugated", "cat": "antigen", "short": "סוכר חיידקי + חלבון", "why": "חיידק Hib (Haemophilus influenzae type b) עטוף בסוכר שנקרא PRP. מערכת החיסון של תינוקות אינה מגיבה היטב לסוכר לבדו. לכן מחברים אותו לחלבון נשא, במקרה הזה רעלן טטנוס שעבר נטרול (טוקסואיד). החיבור עוזר גם לתינוקות לפתח הגנה.", "safe": "בחיסונים נגד Hib תופעות מוכרות כוללות כאב, אודם ונפיחות במקום ההזרקה. במחקרי חיסונים מצומדים נמצא שהם מגינים היטב מפני מחלה פולשנית של החיידק[[v5_hib_cdc]]. נתוני החיסון המשולב אינם מבודדים את בטיחות הרכיב בפני עצמו.", "stat": "10 מק\"ג סוכר", "who": "", "studies": [], "alt": "hib prp haemophilus המופילוס", "chip": "", "usedIn": ["pentaxim", "infanrix"]}, "ag_pcv": {"he": "סוכרי מעטפת של פנאומוקוק, 20 סוגים", "en": "Pneumococcal polysaccharides, 20 serotypes", "cat": "antigen", "short": "20 סוכרים מצומדים", "why": "לכל סוג של פנאומוקוק יש סוכר אחר במעטפת. Prevenar 20 מכיל סוכרים של 20 סוגים, וכל אחד מהם מחובר לחלבון נשא בשם CRM197. כך גם מערכת החיסון של תינוקות יכולה לפתח הגנה נגדם.", "safe": "במחקר אקראי בסדרת שלוש מנות לתינוקות, דפוס תופעות הלוואי של Prevenar 20 היה דומה לזה של Prevenar 13. המחקר בדק גם את התגובה החיסונית, אך לא היה מיועד לזהות כל תופעה נדירה או למדוד ישירות מניעת מחלה[[audit_pcv20_3]].", "stat": "כ-46 מק\"ג סוכר בסך הכול", "who": "", "studies": [], "alt": "pneumococcal pcv20 prevenar פנאומוקוק דלקת ריאות", "chip": "סוכרי פנאומוקוק", "usedIn": ["pcv20"]}, "ag_rota": {"he": "נגיפי רוטה מוחלשים (5 זנים משולבים)", "en": "Live reassortant rotaviruses (5)", "cat": "antigen", "short": "נגיף חי מוחלש, בפה", "why": "החיסון מכיל חמישה נגיפים המשלבים חומר גנטי של נגיף רוטה מבקר ושל זני רוטה של בני אדם. הם מתרבים מעט במעי ומעוררים תגובה של מערכת החיסון, בלי לגרום בדרך כלל למחלה משמעותית.", "safe": "יש עלייה קטנה בסיכון להתפשלות מעי, מצב שבו חלק מהמעי נכנס לתוך חלק סמוך ועלול לגרום לחסימה. לפי אומדן אמריקאי מדובר במקרה נוסף אחד לכל 20,000 עד 100,000 תינוקות שחוסנו, בעיקר בשבוע הראשון לאחר מנה ראשונה או שנייה[[cdc_rota_risk]]. נגיף החיסון עשוי להימצא זמנית בצואה. בעלון האמריקאי של RotaTeq, לאחר המנה הראשונה נמצא נגיף החיסון בצואה של 32 מתוך 360 תינוקות שנבדקו. זה לא שיעור ההדבקה של בני הבית[[v5_rota_shedding]].", "stat": "נגיף חי מוחלש, דרך הפה", "who": "", "studies": [], "alt": "rotavirus rotateq רוטה", "chip": "", "usedIn": ["rotateq"]}, "ag_measles": {"he": "נגיף חצבת מוחלש", "en": "Live attenuated measles virus", "cat": "antigen", "short": "נגיף חי מוחלש", "why": "החיסון מכיל נגיף חצבת מזן Schwarz, שהוחלש בתהליך של גידול חוזר בתרבית תאים, במשך עשרות מעברים. הוא יכול להתרבות מעט ולעורר תגובה חיסונית בלי לגרום בדרך כלל למחלה, שמקנה הגנה לאורך זמן.", "safe": "חום ופריחה קלה יכולים להופיע כשבוע אחרי החיסון. יש גם סיכון קטן לפרכוס חום ולירידה זמנית בטסיות, ותיתכן תגובה אלרגית חמורה נדירה. הנתונים נמדדו לגבי החיסון המשולב, לא לגבי כל רכיב בנפרד. מחקרים לא מצאו קשר סיבתי בין MMR לאוטיזם[[v5_mmr_safety]].", "stat": "נגיף חי מוחלש", "who": "", "studies": [], "alt": "measles חצבת mmr mmrv", "chip": "", "usedIn": ["priorixtetra"]}, "ag_mumps": {"he": "נגיף חזרת מוחלש", "en": "Live attenuated mumps virus", "cat": "antigen", "short": "נגיף חי מוחלש", "why": "החיסון מכיל נגיף חזרת מוחלש מזן RIT 4385, שגודל בתאים שמקורם בעוברי אפרוחים.", "safe": "נפיחות בבלוטות הרוק יכולה להופיע לאחר חיסון. מרבית נתוני הבטיחות הם על MMR או MMRV, ובהם סיכון קטן לפרכוסי חום ולירידה זמנית בטסיות[[v5_mmr_safety]]. אין לייחס כל תופעה לרכיב החזרת לבדו.", "stat": "נגיף חי מוחלש", "who": "", "studies": [], "alt": "mumps חזרת", "chip": "", "usedIn": ["priorixtetra"]}, "ag_rubella": {"he": "נגיף אדמת מוחלש", "en": "Live attenuated rubella virus", "cat": "antigen", "short": "נגיף חי מוחלש", "why": "נגיף אדמת מוחלש מזן Wistar RA 27/3, שגודל בתרבית תאים מסוג MRC-5.", "safe": "כאבי מפרקים חולפים מוכרים, בעיקר בנשים לאחר גיל ההתבגרות שלא היו חסינות לאדמת לפני החיסון. לפי CDC, בקבוצה זו התופעה מופיעה אצל עד אחת מכל ארבע נשים, בדרך כלל בצורה קלה וחולפת. בילדים היא פחות שכיחה[[v5_rubella_joints]].", "stat": "נגיף חי מוחלש", "who": "", "studies": [], "alt": "rubella אדמת", "chip": "", "usedIn": ["priorixtetra"]}, "ag_vzv": {"he": "נגיף אבעבועות רוח מוחלש", "en": "Live attenuated varicella virus (Oka)", "cat": "antigen", "short": "נגיף חי מוחלש", "why": "נגיף אבעבועות רוח מוחלש מזן Oka, שגודל בתרבית תאים מסוג MRC-5.", "safe": "לעיתים מופיעה פריחה קלה עם מעט שלפוחיות. העברה של נגיף החיסון לאחרים נדירה מאוד. בסקירה של המקרים המתועדים עד 2018, בכל מקרי ההעברה מאדם מחוסן עם מערכת חיסון תקינה הופיעה אצלו פריחה[[v5_vzv_transmission]].", "stat": "נגיף חי מוחלש", "who": "", "studies": [], "alt": "varicella oka אבעבועות רוח", "chip": "", "usedIn": ["priorixtetra", "varilrix"]}, "ag_hav": {"he": "נגיף צהבת A מומת", "en": "Inactivated hepatitis A virus", "cat": "antigen", "short": "נגיף מומת", "why": "נגיף צהבת A שגודל בתרבית תאים מסוג MRC-5, עבר טיהור והומת באמצעות פורמלדהיד. הנגיף המומת אינו יכול להתרבות.", "safe": "כאב קל במקום הזריקה הוא תופעת הלוואי השכיחה. ישראל הייתה המדינה הראשונה שהכניסה את החיסון לשגרת החיסונים של פעוטות (1999).", "stat": "נגיף מומת", "who": "", "studies": [], "alt": "hepatitis a havrix vaqta צהבת", "chip": "", "usedIn": ["havrix", "vaqta"]}, "ag_hpv": {"he": "חלקיקים דמויי נגיף של HPV, 9 סוגים", "en": "HPV L1 virus-like particles", "cat": "antigen", "short": "מעטפת ריקה, בלי DNA", "why": "חלבון המעטפת L1 של 9 סוגי HPV מיוצר בשמרים. החלבונים מתחברים לחלקיק שנראה כמו הנגיף מבחוץ, אבל אינו מכיל את החומר הגנטי שלו (DNA). לכן החלקיק אינו יכול להדביק.", "safe": "במעקב אחר 838,991 מנות של גרדסיל 9 לא אותרו חששות בטיחות חדשים בתוצאים שנבדקו[[v5_hpv9_vsd]]. במחקר נפרד על 996,300 נערות ונשים, לא נמצא קשר בין החיסון לארבעה זנים לבין אי ספיקה שחלתית מוקדמת, מצב שבו פעילות השחלות נפגעת בגיל צעיר. זה אינו מחקר על כל מדדי הפוריות[[v5_hpv_poi]]. התעלפות אחרי זריקה מוכרת אצל בני נוער, ולכן ההנחיות כוללות המתנה של כ-15 דקות לאחר החיסון.", "stat": "270 מק״ג חלבון L1 מ-9 זנים", "who": "", "studies": [], "alt": "hpv vlp gardasil פפילומה", "chip": "", "usedIn": ["gardasil9"]}, "ag_flu_live": {"he": "נגיפי שפעת חיים מוחלשים", "en": "Live attenuated influenza viruses", "cat": "antigen", "short": "נגיף חי מוחלש, באף", "why": "נגיפי השפעת בחיסון מותאמים לזנים של אותה עונה. הם הוחלשו כך שיוכלו להתרבות באף הקריר, אך לא בריאות החמות. החיסון ניתן בתרסיס לאף.", "safe": "גודש ונזלת קלים הם תופעות שכיחות. לפי ההנחיות, החיסון אינו ניתן לילדים מתחת לגיל שנתיים, לילדים עם אסתמה קשה או צפצופים פעילים, או לילדים שמקבלים אספירין.", "stat": "תרסיס באף, בלי מחט", "who": "", "studies": [], "alt": "laiv fluenz שפעת תרסיס", "chip": "", "usedIn": ["fluenz"]}, "ag_flu_inact": {"he": "חלבוני פני שטח של שפעת (מומת)", "en": "Influenza surface antigens, inactivated", "cat": "antigen", "short": "חלבוני נגיף מטוהרים", "why": "החיסון מכיל רק חלבונים ממעטפת נגיפי השפעת של העונה (המגלוטינין ונוירמינידאז), אחרי שהנגיפים הומתו ופורקו. הוא מכיל 15 מק\"ג המגלוטינין מכל זן.", "safe": "כאב במקום הזריקה וחום קל הם תופעות אפשריות. החיסון אינו יכול לגרום לשפעת. בעונות שבהן זוהתה עלייה בסיכון לתסמונת גיאן-בארה, מדובר בכ-1 עד 2 מקרים נוספים למיליון מנות. זהו נתון על החיסון, לא על כל רכיב שלו[[v5_flu_gbs]].", "stat": "15 מק\"ג מכל זן", "who": "", "studies": [], "alt": "influenza inactivated influvac שפעת", "chip": "", "usedIn": ["influvac"]}, "ag_menb": {"he": "חלבוני מנינגוקוק B (4 רכיבים)", "en": "MenB recombinant proteins and OMV", "cat": "antigen", "short": "3 חלבונים + שלפוחיות קרום", "why": "הרכיב כולל שלושה חלבונים של חיידק מנינגוקוק B שמיוצרים בחיידקי E. coli, וכן שלפוחיות קטנות מהקרום החיצוני של זן מנינגוקוק שמקורו בניו זילנד.", "safe": "חום הוא תופעת לוואי שכיחה מאוד אצל תינוקות, במיוחד כשבקסרו ניתן יחד עם חיסונים אחרים. לכן ההנחיות כוללות לעיתים שימוש בפרצטמול למניעת חום.", "stat": "175 מק\"ג חלבון", "who": "", "studies": [], "alt": "menb bexsero מנינגוקוק", "chip": "", "usedIn": ["bexsero"]}, "ag_menacwy": {"he": "סוכרי מנינגוקוק A, C, W, Y מצומדים", "en": "MenACWY polysaccharides, conjugated", "cat": "antigen", "short": "4 סוכרים מצומדים", "why": "החיסון מכיל את סוכרי המעטפת של ארבעה סוגי מנינגוקוק, 5 מק\"ג מכל אחד. מחברים אותם לחלבון נשא, טוקסואיד טטנוס (רעלן שעבר נטרול), כדי לעורר תגובה חיסונית.", "safe": "כאב במקום הזריקה, עייפות וכאב ראש הם תופעות הלוואי השכיחות.", "stat": "20 מק\"ג סוכר", "who": "", "studies": [], "alt": "menacwy nimenrix מנינגוקוק", "chip": "סוכרי ACWY", "usedIn": ["nimenrix"]}, "mab_nirse": {"he": "נירסבימאב (נוגדן)", "en": "Nirsevimab", "cat": "antigen", "short": "נוגדן מוכן, לא חיסון", "why": "זהו נוגדן חד-שבטי אנושי, כלומר נוגדן המיוצר במעבדה ונקשר באופן ממוקד לחלבון F של נגיף RSV. בניגוד לחיסון רגיל, כאן הגוף מקבל את הנוגדן עצמו במקום לייצר אותו. ההגנה נמשכת כ-5 חודשים. הנוגדן מיוצר בתאי CHO.", "safe": "בניסויים הקליניים נרשמו פריחה (0.7%), חום (0.5%) ותגובה במקום הזריקה (0.3%). דווח גם על תגובה אלרגית חמורה במקרים נדירים.", "stat": "הגנה זמנית, כ-5 חודשים", "who": "", "studies": [], "alt": "nirsevimab beyfortus rsv נוגדן", "chip": "נירסבימאב", "usedIn": ["beyfortus"]}, "crm197": {"he": "CRM197", "en": "CRM197 carrier protein", "cat": "carrier", "short": "גרסה לא רעילה של רעלן הדיפתריה", "why": "זהו חלבון שדומה מאוד לרעלן של חיידק הדיפתריה. שינוי של חומצת אמינו אחת הופך אותו ללא רעיל. כשמחברים אליו את הסוכר של חיידק אחר, מערכת החיסון של תינוקות יכולה לפתח נגד הסוכר הגנה חזקה וממושכת יותר.", "safe": "CRM197 הוא גרסה של חלבון הדיפתריה שאינה בעלת הפעילות הרעילה של הרעלן המקורי. הוא משמש כחלבון נשא בחיסונים מצומדים. נתוני הבטיחות של התכשירים אינם מאפשרים בהכרח לבודד את תרומת החלבון לכל תופעת לוואי.", "stat": "כ-51 מק\"ג ב-Prevenar 20", "who": "", "studies": [], "alt": "crm197 carrier נשא", "chip": "", "usedIn": ["pcv20"]}, "tt_carrier": {"he": "טוקסואיד טטנוס כחלבון נשא", "en": "Tetanus toxoid carrier", "cat": "carrier", "short": "נשא לסוכר", "why": "זהו אותו טוקסואיד טטנוס (רעלן שעבר נטרול), אבל כאן תפקידו אחר. מחברים אליו סוכרים של Hib או של מנינגוקוק, כדי שגם מערכת החיסון של תינוקות תוכל לפתח נגדם הגנה.", "safe": "חלבון נשא שמקורו ברעלן טטנוס שעבר נטרול. בטיחות נבחנת במסגרת התכשיר המצומד השלם. נתונים על החיסון המשולב אינם בהכרח מחקר של החלבון המבודד.", "stat": "", "who": "", "studies": [], "alt": "tetanus carrier נשא", "chip": "טוקסואיד טטנוס", "usedIn": ["pentaxim", "infanrix", "nimenrix"]}, "al_hydroxide": {"he": "אלומיניום הידרוקסיד", "en": "Aluminium hydroxide", "cat": "adjuvant", "short": "מגביר תגובה", "why": "מלח אלומיניום משמש כמגביר תגובה חיסונית (אדג׳ובנט). הוא עוזר למערכת החיסון לזהות את הרכיב הפעיל בחיסון ולפתח נגדו תגובה חזקה יותר. בחלק מהחיסונים הדבר מאפשר להשתמש בפחות חומר פעיל או בפחות מנות. מלחי אלומיניום משמשים בחיסונים מאז שנות ה-30.", "safe": "אלומיניום נמצא גם במזון, אבל לא נכון להשוות רק את הכמות שאוכלים לכמות שמזריקים. מהמעי נספג רק חלק קטן, ומלחי האלומיניום בחיסון משתחררים בהדרגה מאזור ההזרקה. לכן בודקים איך הגוף מתמודד עם החשיפה לאורך זמן, ולא רק כמה אלומיניום יש במנה[[mitkus2011]]. במחקר אמריקאי שכלל כ-327 אלף ילדים נמצא קשר סטטיסטי לאסתמה מתמשכת, אך הוא לא הוכיח סיבתיות[[audit_al_daley]]. במחקר דני על יותר מ-1.2 מיליון ילדים לא נמצאה עלייה דומה או עלייה במחלות הכרוניות שנבדקו[[audit_al_andersson]]. סקירה שיטתית מ-2026 לא מצאה תמיכה בקשר סיבתי לנזק מערכתי חמור או כרוני בתוצאים שנבדקו. עם זאת, יש תופעות מקומיות מוכרות, למשל גוש מגרד שעלול להישאר זמן רב, והוודאות אינה זהה בכל התוצאים[[bmj_al_2026]].", "stat": "0.25 עד 0.5 מ\"ג למנה", "who": "", "studies": ["40658954", "42091164", "22001122", "12184359", "14871632", "29307441"], "alt": "aluminum aluminium alum adjuvant אלומיניום", "chip": "אלומיניום הידרוקסיד", "usedIn": ["engerix", "pentaxim", "infanrix", "havrix", "boostrixpolio", "boostrix", "bexsero"]}, "al_phosphate": {"he": "אלומיניום פוספט", "en": "Aluminium phosphate", "cat": "adjuvant", "short": "מגביר תגובה", "why": "זהו מלח נוסף של אלומיניום. המטען החשמלי שלו שונה מזה של אלומיניום הידרוקסיד, ולכן כל אחד מהם מתאים לחלבונים אחרים בחיסון. יש תכשירים שמשלבים את שניהם.", "safe": "זהו אחד ממלחי האלומיניום המשמשים בחיסונים לחיזוק התגובה החיסונית. מחקרים על חיסונים המכילים מלחי אלומיניום לא תמכו בקשר סיבתי למחלות כרוניות שנבדקו; תגובות מקומיות, כולל גוש מגרד ממושך, מוכרות. לא בכל המחקרים ניתן להפריד בין סוגי המלחים או בין כמויות שונות[[bmj_al_2026]].", "stat": "0.125 עד 0.33 מ\"ג למנה", "who": "", "studies": ["40658954", "42091164", "22001122", "14871632"], "alt": "aluminium phosphate alum אלומיניום", "chip": "", "usedIn": ["pcv20", "boostrixpolio", "adacelpolio", "boostrix", "adacel"]}, "aahs": {"he": "אלומיניום הידרוקסיפוספט סולפט (AAHS)", "en": "Amorphous aluminium hydroxyphosphate sulfate", "cat": "adjuvant", "short": "מגביר תגובה", "why": "זהו מלח אלומיניום של חברת MSD, שנמצא ב-Gardasil 9 וב-Vaqta. כמו במלחי אלומיניום אחרים, הרכיב הפעיל נקשר אליו כדי לעזור לתאי מערכת החיסון להגיב אליו.", "safe": "זהו אחד ממלחי האלומיניום המשמשים בחיסונים לחיזוק התגובה החיסונית. מחקרים על חיסונים המכילים מלחי אלומיניום לא תמכו בקשר סיבתי למחלות כרוניות שנבדקו; תגובות מקומיות, כולל גוש מגרד ממושך, מוכרות. לא בכל המחקרים ניתן להפריד בין סוגי המלחים או בין כמויות שונות[[bmj_al_2026]].", "stat": "0.225 עד 0.5 מ\"ג למנה", "who": "", "studies": ["42091164", "22001122"], "alt": "aahs aluminium אלומיניום", "chip": "", "usedIn": ["vaqta", "gardasil9"]}, "sucrose": {"he": "סוכרוז", "en": "Sucrose", "cat": "stabilizer", "short": "מייצב, גם טעם", "why": "סוכרוז הוא סוכר שולחן רגיל. בחלק מהחיסונים הוא משמש לייצוב חלבונים או נגיפים בזמן ייבוש והקפאה. בתכשיר הפומי RotaTeq יש כמות גדולה יותר (1.08 גרם). תפקידו והרכב התמיסה תלויים בתכשיר; אין לייחס לסוכר עצמו נטרול של חומצת הקיבה.", "safe": "זהו אותו סוכר שמוכר לנו מהמזון. לפי ההנחיות, RotaTeq אינו ניתן לתינוקות עם מחלות נדירות מסוימות שפוגעות ביכולת לעכל סוכרים.", "stat": "מ-21 מ\"ג ועד 1.08 גרם (רוטה)", "who": "אי-סבילות תורשתית לפרוקטוז, תת-ספיגת גלוקוז-גלקטוז או חסר סוכראז-איזומלטאז: RotaTeq אינו מתאים.", "studies": [], "alt": "sucrose saccharose סוכר", "chip": "", "usedIn": ["pentaxim", "rotateq", "fluenz", "influvac", "beyfortus", "enflonsia", "bexsero", "nimenrix"]}, "lactose": {"he": "לקטוז", "en": "Lactose", "cat": "stabilizer", "short": "מייצב לאבקה", "why": "לקטוז הוא סוכר החלב. הוא משמש בסיס לאבקה שעברה ייבוש בהקפאה (רכיב ה-Hib ב-Infanrix-IPV+Hib, וכן Priorix-Tetra ו-Varilrix). כך נשמר הרכיב הפעיל עד שמערבבים את האבקה עם הנוזל.", "safe": "לקטוז הוא סוכר החלב ומשמש בחלק מהחיסונים כמייצב. אי-סבילות ללקטוז קשורה בעיקר לעיכול הסוכר במעי, ואינה זהה לאלרגיה לחלבון חלב. לגבי רגישות לרכיב מסוים, ההערכה תלויה בהרכב התכשיר ובהנחיות.", "stat": "", "who": "", "studies": [], "alt": "lactose לקטוז", "chip": "", "usedIn": ["infanrix", "priorixtetra", "varilrix"]}, "mannitol": {"he": "מניטול", "en": "Mannitol", "cat": "stabilizer", "short": "מייצב לאבקה", "why": "מניטול הוא סוג של כוהל סוכרי. הוא משמש בסיס לאבקה ומגן על הנגיפים החיים בזמן תהליך הייבוש.", "safe": "מניטול נמצא גם בפירות ובמסטיקים. בחיסון הוא נמצא בכמות זעירה.", "stat": "", "who": "", "studies": [], "alt": "mannitol", "chip": "", "usedIn": ["priorixtetra", "varilrix"]}, "sorbitol": {"he": "סורביטול", "en": "Sorbitol", "cat": "stabilizer", "short": "מייצב", "why": "סורביטול הוא סוג של כוהל סוכרי שעוזר לשמור על יציבות נגיפים חיים בחיסון. הוא נמצא גם בפירות ובממתקים ללא סוכר.", "safe": "בדרך כלל הרכיב בטוח לשימוש. קיימת מחלה מטבולית נדירה שבה הגוף אינו יכול לעבד אותו כראוי.", "stat": "כ-6 מ\"ג ב-Varilrix", "who": "אי-סבילות תורשתית לפרוקטוז (HFI): לא לקבל תכשירים עם סורביטול בלי ייעוץ.", "studies": [], "alt": "sorbitol סורביטול", "chip": "", "usedIn": ["priorixtetra", "varilrix"]}, "gelatin": {"he": "ג'לטין (חזירי)", "en": "Gelatin, porcine", "cat": "stabilizer", "short": "מייצב", "why": "ג'לטין שעבר עיבוד מסייע להגן על נגיפים חיים מפני חום וייבוש. מבין התכשירים בדף זה הוא נמצא רק ב-Fluenz. ב-Priorix-Tetra וב-Varilrix אין ג'לטין.", "safe": "ג׳לטין עלול לגרום לתגובה אלרגית אצל מי שרגישים אליו. תגובה אלרגית חמורה לחיסונים בכלל נדירה: במחקר אמריקאי בילדים ומבוגרים נמצאו כ-1.3 מקרים למיליון מנות, מכלל הרכיבים והחיסונים שנבדקו, לא מג׳לטין בלבד[[audit_anaphylaxis]]. רגישות לרכיב מסוים נבחנת לפי העלון וההנחיות[[audit_allergy_cdc]].", "stat": "רק ב-Fluenz מבין התכשירים כאן", "who": "אלרגיה לג'לטין במזון: לספר לצוות לפני Fluenz. לגבי כשרות: רוב הפוסקים היהודים והמוסלמים מתירים ג'לטין חזירי בתרופה שאינה נאכלת.", "studies": ["8977505", "11027805", "14654615"], "alt": "gelatin gelatine ג'לטין חזיר כשרות", "chip": "", "usedIn": ["fluenz"]}, "amino_acids": {"he": "חומצות אמינו (כולל פנילאלנין)", "en": "Amino acids incl. phenylalanine", "cat": "stabilizer", "short": "מייצב", "why": "חומצות אמינו הן אבני הבניין של חלבונים. מוסיפים אותן לחיסון כדי לשמור על יציבות הרכיבים. בחלק מהתכשירים היצרן מציין את כמות הפנילאלנין, אחת מחומצות האמינו.", "safe": "חומצות אמינו הן רכיבים טבעיים של החלבונים בגוף ובמזון. בטיחות נבחנת גם כחלק מהתכשיר השלם. למשל, לפי העלונים, ב-Pentaxim יש 12.5 מק״ג פנילאלנין, ב-Priorix-Tetra יש 583 מק״ג, ב-Havrix Junior יש 83 מק״ג וב-Varilrix יש 331 מק״ג. שני הנתונים האחרונים הם מעלונים בבריטניה. יש משמעות לכמות ולמצבים מטבוליים מיוחדים, למשל פנילקטונוריה (PKU); התאמה אישית נקבעת על ידי הצוות המטפל.", "stat": "עשרות עד מאות מיקרוגרם", "who": "פנילקטונוריה (PKU): יש לבדוק את אזהרת הפנילאלנין בעלון התכשיר. אין להסיק התאמה אישית רק מכך שהכמות קטנה.", "studies": [], "alt": "amino acids phenylalanine pku פנילאלנין", "chip": "", "usedIn": ["pentaxim", "priorixtetra", "varilrix", "havrix"]}, "medium199": {"he": "מדיום 199", "en": "Medium 199 (Hanks)", "cat": "stabilizer", "short": "תמיסת הזנה", "why": "זו תמיסה ותיקה שמשמשת במעבדות לגידול תאים. היא מכילה חומצות אמינו, ויטמינים, מלחים וגלוקוז. משתמשים בה לגידול נגיף הפוליו וחלק ממנה נשאר בנוזל החיסון. הגרסה ב-Pentaxim אינה מכילה את חומר הצבע phenol red.", "safe": "תמיסת גידול מכילה רכיבים המסייעים לתאים לגדול. אם חומרי התמיסה נותרים בתכשיר, הם נכללים בהערכת ההרכב והאיכות. העובדה שחלק מהרכיבים נמצאים גם במזון אינה תחליף לבדיקת הכמויות ודרך המתן.", "stat": "", "who": "", "studies": [], "alt": "medium 199 hanks", "chip": "", "usedIn": ["pentaxim", "infanrix", "boostrixpolio"]}, "histidine": {"he": "L-היסטידין", "en": "L-histidine", "cat": "stabilizer", "short": "בופר", "why": "היסטידין היא חומצת אמינו חיונית. בחיסון היא עוזרת לשמור על חומציות יציבה ולמנוע מהחלבונים להיצמד זה לזה.", "safe": "היסטידין היא חומצת אמינו שמרכיבה חלבונים. לפי העלון האמריקאי של Gardasil 9 יש 0.78 מ״ג למנה של 0.5 מ״ל. ההערכה הרגולטורית מתייחסת לכמות ולתכשיר השלם; הימצאות החומר במזון אינה לבדה הוכחה לבטיחות בהזרקה.", "stat": "0.78 מ״ג למנת Gardasil 9 (עלון ארה״ב)", "who": "", "studies": [], "alt": "histidine היסטידין", "chip": "", "usedIn": ["gardasil9", "beyfortus", "enflonsia", "bexsero"]}, "arginine": {"he": "ארגינין הידרוכלוריד", "en": "Arginine hydrochloride", "cat": "stabilizer", "short": "מייצב", "why": "ארגינין היא חומצת אמינו שעוזרת למנוע מנוגדנים ומנגיפים להתגבש לגושים.", "safe": "ארגינין היא חומצת אמינו. היא משמשת כחומר עזר בתכשירים ביולוגיים, ובכלל זה בתרסיס Fluenz. ההערכה מתייחסת לתכשיר ולדרך המתן שלו. עצם הימצאות ארגינין במזון אינה לבדה ראיה לבטיחות של הזרקה או של מתן באף.", "stat": "8 מ\"ג ב-Beyfortus 50 מ\"ג", "who": "", "studies": [], "alt": "arginine ארגינין", "chip": "ארגינין", "usedIn": ["fluenz", "beyfortus", "enflonsia"]}, "msg": {"he": "מונוסודיום גלוטמט", "en": "Monosodium glutamate", "cat": "stabilizer", "short": "מייצב", "why": "זהו מלח של חומצת האמינו גלוטמט. הוא עוזר לשמור על יציבות נגיפי השפעת החיים בחיסון Fluenz.", "safe": "גלוטמט הוא חומצת אמינו שנמצאת גם בגוף ובמזון. מלח הגלוטמט מופיע ברשימת חומרי העזר של Fluenz, שניתן בתרסיס לאף. כאן לא מוצגת כמות מספרית מאומתת או מחקר בטיחות של הרכיב בנפרד; הערכת הבטיחות של התרסיס כוללת את ההרכב השלם.", "stat": "", "who": "", "studies": [], "alt": "msg glutamate גלוטמט", "chip": "", "usedIn": ["fluenz"]}, "polysorbate80": {"he": "פוליסורבט 80", "en": "Polysorbate 80", "cat": "stabilizer", "short": "מתחלב", "why": "זהו חומר שעוזר לשמור על פיזור אחיד של החלבונים בנוזל, כדי שלא יידבקו לדופן המזרק או יתקבצו לגושים. כך הרכיבים מתפזרים באופן אחיד בכל מנה.", "safe": "הכמות משתנה מתכשיר לתכשיר. למשל, בגרדסיל 9 יש 0.05 מ״ג למנה, בפרבנר 20 יש 0.1 מ״ג, ובבייפורטוס יש 0.1 או 0.2 מ״ג, לפי נפח המזרק. גם בחיסון רוטה שניתן דרך הפה יש פוליסורבט 80, ואין להשוות את הכמות שבו ישירות למנה מוזרקת. פוליסורבט 80 עלול לגרום לתגובה אלרגית. הערכה של בטיחות בהזרקה מבוססת על התכשיר, הכמות ודרך המתן, ולא על גבולות צריכה במזון בלבד.", "stat": "הכמות תלויה בתכשיר ובנפח המנה", "who": "מי שהגיב בעבר בתגובה אלרגית מיידית ל-PEG או לפוליסורבט: לברר עם אלרגולוג.", "studies": ["30557713", "16400901"], "alt": "polysorbate 80 tween e433 פוליסורבט", "chip": "", "usedIn": ["pcv20", "rotateq", "boostrixpolio", "adacelpolio", "boostrix", "gardasil9", "influvac", "beyfortus", "enflonsia"]}, "polysorbate20": {"he": "פוליסורבט 20", "en": "Polysorbate 20", "cat": "stabilizer", "short": "מתחלב", "why": "זהו חומר מאותה משפחה של פוליסורבט 80, והוא משמש לאותה מטרה: לשמור על פיזור אחיד של החומרים בתמיסה.", "safe": "פוליסורבט 20 מסייע לפיזור אחיד בתמיסה. העלון האמריקאי של Havrix מציין 0.05 מ״ג למ״ל, כלומר 0.025 מ״ג במנת ילדים של 0.5 מ״ל. זהו נתון הרכב, לא מחקר בטיחות של הרכיב לבדו.", "stat": "0.025 מ״ג למנת ילדים (עלון ארה״ב)", "who": "", "studies": [], "alt": "polysorbate 20 tween", "chip": "", "usedIn": ["havrix"]}, "trometamol": {"he": "טרומטמול", "en": "Trometamol (Tris)", "cat": "stabilizer", "short": "בופר", "why": "זהו חומר נפוץ בתרופות שעוזר לשמור על חומציות יציבה (בופר) של הרכיב המיובש.", "safe": "טרומטמול הוא חומר עזר לוויסות החומציות. לא איתרנו כאן מחקר בטיחות ייעודי של הרכיב במנת החיסון או השוואה כמותית תקפה לתרופות אחרות. נתוני הבטיחות של התכשיר השלם הם חלק מהערכת הסיכון.", "stat": "", "who": "", "studies": [], "alt": "trometamol tris tromethamine", "chip": "", "usedIn": ["pentaxim", "nimenrix"]}, "phenoxyethanol": {"he": "2-פנוקסיאתנול", "en": "2-Phenoxyethanol", "cat": "preservative", "short": "חומר עזר", "why": "2-פנוקסיאתנול הוא חומר שמשמש בין היתר כחומר משמר במוצרים מסוימים. עם זאת, לפי העלון האמריקאי של Adacel, הוא נמצא בחיסון כחומר עזר ולא כחומר משמר.", "safe": "בעלון האמריקאי של Adacel מצוינים 3.3 מ״ג למנה. בטיחות נבחנת גם במסגרת מחקרי התכשיר השלם; הנתון אינו סף בטיחות כללי ואינו מעיד על כמות זהה בחיסונים אחרים.", "stat": "3.3 מ״ג ב-Adacel (עלון ארה״ב)", "who": "", "studies": [], "alt": "phenoxyethanol פנוקסיאתנול", "chip": "", "usedIn": ["pentaxim", "adacelpolio", "adacel"]}, "nacl": {"he": "נתרן כלורי", "en": "Sodium chloride", "cat": "buffer", "short": "מלח", "why": "זהו מלח בישול רגיל. הוא עוזר לשמור על מליחות דומה לזו של הדם, כדי לצמצם כאב בזמן ההזרקה.", "safe": "זהו אותו מלח שנמצא בתמיסת מי מלח שמשמשת בבתי חולים.", "stat": "כ-4.5 מ\"ג במנה של 0.5 מ\"ל", "who": "", "studies": [], "alt": "sodium chloride nacl salt מלח", "chip": "", "usedIn": ["engerix", "infanrix", "pcv20", "havrix", "vaqta", "boostrixpolio", "boostrix", "gardasil9", "influvac", "bexsero", "nimenrix"]}, "potassium_salts": {"he": "מלחי אשלגן, סידן ומגנזיום", "en": "Potassium, calcium, magnesium chlorides", "cat": "buffer", "short": "מלחים", "why": "מלחים אלה עוזרים לשמור על הרכב נוזל החיסון דומה לזה של נוזלי הגוף.", "safe": "אלה מינרלים שנמצאים באופן טבעי במזון ובגוף.", "stat": "", "who": "", "studies": [], "alt": "potassium chloride calcium magnesium", "chip": "", "usedIn": ["havrix", "influvac"]}, "phosphates": {"he": "מלחי פוספט", "en": "Phosphate salts", "cat": "buffer", "short": "בופר", "why": "פוספטים הם מלחים שעוזרים לשמור על רמת חומציות קבועה (pH). הם נמצאים באופן טבעי בגוף ובמזון.", "safe": "בחיסון מדובר בכמויות זעירות של מלחים שנמצאים באופן טבעי גם בגוף.", "stat": "", "who": "", "studies": [], "alt": "phosphate disodium potassium dihydrogen פוספט", "chip": "", "usedIn": ["engerix", "rotateq", "havrix", "fluenz", "influvac"]}, "citrate": {"he": "נתרן ציטרט", "en": "Sodium citrate", "cat": "buffer", "short": "בופר", "why": "ציטרט הוא מלח של חומצת לימון. ב-RotaTeq הוא עוזר לנטרל את חומצת הקיבה, כדי שנגיף החיסון יוכל להגיע למעי.", "safe": "ציטרט נמצא בשימוש גם כתוסף מזון נפוץ (E331).", "stat": "", "who": "", "studies": [], "alt": "sodium citrate ציטרט", "chip": "", "usedIn": ["rotateq", "influvac"]}, "ph_adjust": {"he": "מווסתי חומציות", "en": "pH adjusters (NaOH, acetic acid, HCl)", "cat": "buffer", "short": "כיוון pH", "why": "בתהליך הייצור משתמשים לעיתים בחומצה או בבסיס, למשל נתרן הידרוקסיד, חומצה אצטית או חומצה הידרוכלורית, כדי לכוון את החומציות (pH) של התמיסה. מה שחשוב בתכשיר המוכן הוא החומציות הסופית והרכבו, ולא התכונות של החומר המרוכז לבדו.", "safe": "בטיחות התמיסה תלויה בין היתר בחומציות הסופית שלה. שם של חומצה או בסיס ברשימת הרכיבים אינו מעיד כשלעצמו שהתכשיר המוכן צורב או מסוכן. דרישות החומציות וההרכב נקבעות לכל תכשיר בנפרד.", "stat": "", "who": "", "studies": [], "alt": "sodium hydroxide acetic acid hydrochloric", "chip": "", "usedIn": ["pentaxim", "rotateq"]}, "succinic": {"he": "חומצה סוקסינית", "en": "Succinic acid", "cat": "buffer", "short": "בופר", "why": "זו חומצה שנוצרת באופן טבעי בתהליך הפקת האנרגיה בתאים. בחיסון היא עוזרת לשמור על חומציות יציבה (בופר).", "safe": "נמצאת בגוף ובמזון.", "stat": "", "who": "", "studies": [], "alt": "succinic", "chip": "", "usedIn": ["pcv20"]}, "borax": {"he": "בורקס (נתרן בוראט)", "en": "Sodium borate", "cat": "buffer", "short": "בופר", "why": "עוזר לשמור על חומציות יציבה ב-Gardasil 9 וב-Vaqta.", "safe": "לפי העלונים האמריקאיים של Gardasil 9 ושל Vaqta במנת ילדים, בכל מנה של 0.5 מ״ל יש 35 מק״ג נתרן בוראט. מדובר בכמות המוצהרת בתכשיר; אי אפשר להסיק בטיחות של הזרקה רק מכך שבורון נמצא במזון. הבטיחות נבחנת גם במסגרת מחקרי התכשירים השלמים.", "stat": "35 מק״ג למנה (עלוני ארה״ב)", "who": "", "studies": [], "alt": "borax sodium borate בורקס", "chip": "", "usedIn": ["vaqta", "gardasil9"]}, "water": {"he": "מים לזריקה", "en": "Water for injections", "cat": "solvent", "short": "ממס", "why": "מים שעברו טיהור ועיקור. הם משמשים כנוזל שבו ממיסים את שאר הרכיבים.", "safe": "מים הם רוב נפח המנה.", "stat": "", "who": "", "studies": [], "alt": "water מים", "chip": "", "usedIn": ["engerix", "pentaxim", "infanrix", "pcv20", "rotateq", "priorixtetra", "varilrix", "havrix", "vaqta", "boostrixpolio", "adacelpolio", "boostrix", "adacel", "gardasil9", "fluenz", "influvac", "beyfortus", "enflonsia", "bexsero", "nimenrix"]}, "formaldehyde": {"he": "פורמלדהיד", "en": "Formaldehyde", "cat": "residual", "short": "שארית נטרול", "why": "פורמלדהיד משמש בתהליך הייצור להמתת נגיפים (פוליו, צהבת A) ולנטרול רעלנים של חיידקים (דיפתריה, טטנוס ושעלת). רוב החומר מוסר בשלב הטיהור, ובתכשיר נשארת כמות זעירה.", "safe": "פורמלדהיד הוא חומר שנוצר גם באופן טבעי בגוף. חשיפה לכמויות גבוהות לאורך זמן, למשל בשאיפה בעבודה, שונה משאריות החומר בחיסון. חוקרי FDA השתמשו במודל של תינוק בן חודשיים כדי לבדוק את המשמעות של הזרקת 200 מק״ג: לפי אחת מהנחות המודל, כמות השיא המיוחסת למנה בדם ובמי הגוף הייתה פחות מ-1% מכמות הפורמלדהיד שכבר קיימת בגוף באופן טבעי[[v7_formaldehyde_fda]]. המודל העריך גם שכמעט כל החומר מתפנה מאזור ההזרקה בתוך כחצי שעה. זו הערכה ממוחשבת, לא מדידה ישירה בתינוקות, ואין פירושה שכל החומר יצא מהגוף בזמן הזה.", "stat": "", "who": "", "studies": ["23583892", "14654615"], "alt": "formaldehyde formalin פורמלין", "chip": "", "usedIn": ["pentaxim", "infanrix", "havrix", "vaqta", "boostrixpolio", "adacelpolio", "boostrix", "adacel", "influvac"]}, "glutaraldehyde": {"he": "גלוטראלדהיד", "en": "Glutaraldehyde", "cat": "residual", "short": "שארית נטרול", "why": "חומר שמשמש בתהליך הייצור של חיסונים מסוימים, ובהם Pentaxim. הוא יכול לשמש לנטרול חלבונים רעילים. ייתכנו שאריות לאחר הייצור.", "safe": "גלוטראלדהיד משמש בתהליך הייצור, ועלול להישאר בתכשירים מסוימים בעקבות. עצם העובדה שחומר משמש בייצור אינה אומרת שהוא נמצא באותה כמות בתכשיר המוגמר. לא מצאנו כאן כמות מספרית מאומתת בתכשיר הישראלי.", "stat": "", "who": "", "studies": [], "alt": "glutaraldehyde", "chip": "", "usedIn": ["pentaxim", "adacelpolio", "adacel"]}, "ethanol": {"he": "אתנול", "en": "Ethanol, anhydrous", "cat": "residual", "short": "חומר עזר", "why": "אתנול הוא סוג של אלכוהול. הוא מופיע ברשימת חומרי העזר של תרחיף Pentaxim. העלון הישראלי מציין את הכמות במנה, אך אינו מפרט את התפקיד המדויק של האתנול בתכשיר.", "safe": "במנה של 0.5 מ״ל מחיסון Pentaxim יש 2 מ״ג אלכוהול (אתנול). לשם המחשה, במחקר על מיצי תפוחים רגילים נמצאו 6 עד 66 מ״ג אתנול ב-100 מ״ל מיץ, כלומר פי 3 עד 33 מהכמות במנת החיסון. זו השוואה בין כמויות בלבד: שתייה והזרקה הן דרכי חשיפה שונות, ואין להסיק ממנה לבדה על בטיחות. לפי סעיף 4.4 בעלון הישראלי לרופא, כמות האלכוהול במנה אינה צפויה לגרום להשפעה מורגשת.", "stat": "", "who": "", "studies": [], "alt": "ethanol alcohol כוהל", "chip": "", "usedIn": ["pentaxim", "adacelpolio"]}, "neomycin": {"he": "ניאומיצין", "en": "Neomycin", "cat": "residual", "short": "שארית אנטיביוטיקה", "why": "ניאומיצין היא אנטיביוטיקה שמוסיפים לתרבית התאים כדי למנוע זיהום חיידקי במהלך הייצור. כמעט כל החומר מוסר בהמשך התהליך.", "safe": "יש הבדל בין אלרגיה שמתבטאת בפריחה בעקבות מגע עם משחה, לבין תגובה אלרגית חמורה (אנפילקסיס). לפי ההנחיות, אלרגיית מגע לניאומיצין אינה מונעת חיסון. תגובה אנפילקטית לניאומיצין היא התוויית נגד לחיסון שמכיל אותו. ההבחנה מופיעה בהנחיות CDC[[v5_allergy]].", "stat": "כמויות זעירות בלבד", "who": "אנפילקסיס לניאומיצין בעבר: התוויית נגד לתכשירים שמכילים עקבות שלו. פריחת מגע ממשחה: לא.", "studies": ["1671258", "14654615"], "alt": "neomycin ניאומיצין antibiotic אנטיביוטיקה", "chip": "", "usedIn": ["pentaxim", "infanrix", "priorixtetra", "varilrix", "havrix", "vaqta", "boostrixpolio", "adacelpolio"]}, "streptomycin": {"he": "סטרפטומיצין", "en": "Streptomycin", "cat": "residual", "short": "שארית אנטיביוטיקה", "why": "אנטיביוטיקה ששימשה בתרבית הייצור.", "safe": "סטרפטומיצין עשוי להישאר בעקבות בחיסונים מסוימים לאחר הייצור. תגובה אלרגית חמורה לרכיב היא התוויית נגד לחיסון המכיל אותו. הערכה של אלרגיה אצל אדם מסוים נעשית על ידי הצוות המטפל.", "stat": "", "who": "", "studies": [], "alt": "streptomycin", "chip": "", "usedIn": ["pentaxim", "adacelpolio"]}, "polymyxin": {"he": "פולימיקסין B", "en": "Polymyxin B", "cat": "residual", "short": "שארית אנטיביוטיקה", "why": "אנטיביוטיקה ששימשה בתרבית הייצור.", "safe": "פולימיקסין B עשוי להישאר בעקבות בתכשירים מסוימים, כגון Pentaxim. אין כאן כמות מספרית מאומתת. תגובה אלרגית חמורה לרכיב היא התוויית נגד לחיסון שמכיל אותו.", "stat": "", "who": "", "studies": [], "alt": "polymyxin", "chip": "", "usedIn": ["pentaxim", "infanrix", "boostrixpolio", "adacelpolio"]}, "gentamicin": {"he": "גנטמיצין", "en": "Gentamicin", "cat": "residual", "short": "שארית אנטיביוטיקה", "why": "אנטיביוטיקה שמשמשת בגידול נגיפי שפעת בביצים.", "safe": "גנטמיצין עשוי להישאר בעקבות לאחר הייצור. במדריך החיסונים האוסטרלי מצוין 1 ננוגרם גנטמיצין סולפט ב-Influvac; אין להסיק מכך שזו הכמות בגרסה הישראלית. העלון של Fluenz מציין גם הוא אפשרות לעקבות גנטמיצין ומגבלה במקרה של רגישות.", "stat": "", "who": "", "studies": [], "alt": "gentamicin", "chip": "", "usedIn": ["fluenz", "influvac"]}, "kanamycin": {"he": "קנמיצין", "en": "Kanamycin", "cat": "residual", "short": "שארית אנטיביוטיקה", "why": "קנמיצין היא אנטיביוטיקה המשמשת בשלבים מוקדמים של ייצור Bexsero. לפי העלון האמריקאי, הכמות הסופית המחושבת קטנה מ-0.01 מק״ג למנה.", "safe": "בעלון הבריטי של Bexsero מצוין שהבטיחות אצל אנשים הרגישים לקנמיצין לא נקבעה. כמות קטנה אינה מבטלת אפשרות לתגובה אלרגית. ההערכה האישית היא באחריות הצוות המטפל.", "stat": "", "who": "", "studies": [], "alt": "kanamycin", "chip": "", "usedIn": ["bexsero"]}, "yeast": {"he": "חלבון שמרים", "en": "Yeast protein", "cat": "residual", "short": "שארית ייצור", "why": "חיסוני צהבת B ו-HPV מיוצרים באמצעות שמרי אפייה (Saccharomyces cerevisiae). בתכשיר הסופי עלולות להישאר כמויות זעירות של חלבון שמרים.", "safe": "בחיסונים המכילים שאריות של חלבוני שמרים, למשל חלק מחיסוני צהבת B ופפילומה, רגישות חמורה לשמרים היא שיקול רפואי. תואר קשר סיבתי לתגובה אלרגית חמורה בחיסון צהבת B אצל רגישים לשמרים[[v5_hbv_safety]]. אין להסיק מאלרגיה כללית למזון על התאמה אישית לחיסון.", "stat": "אותם שמרים שבלחם", "who": "אלרגיה חמורה לשמרים (נדיר): לספר לצוות לפני צהבת B ו-HPV.", "studies": ["16154669", "14654615"], "alt": "yeast saccharomyces שמרים", "chip": "", "usedIn": ["engerix", "gardasil9"]}, "egg": {"he": "חלבון ביצה (אובלבומין)", "en": "Egg protein (ovalbumin)", "cat": "residual", "short": "שארית ייצור", "why": "נגיפי השפעת מגודלים בביצים מופרות, ולכן עשויות להישאר בתכשיר כמויות זעירות של חלבון ביצה (אובלבומין). נגיפי החצבת והחזרת גדלים בתרבית של תאים שמקורם בעוברי אפרוחים, שבה כמעט אין חלבון ביצה.", "safe": "אלרגיה לביצה אינה כשלעצמה התוויית נגד ל-MMR. לגבי שפעת, יש להבחין בין הנחיות מקצועיות לבין עלון של תכשיר מסוים: למשל, ההנחיה האמריקאית מאפשרת חיסון שפעת מתאים גם באלרגיה לביצה, אך בעלון האירופי של Fluenz קיימות מגבלות על רגישות לביצה ולרכיבים אחרים[[audit_allergy_cdc]][[audit_flu_egg_cdc]][[audit_fluenz_ema]]. ההנחיות בישראל והעלון המקומי הם הקובעים לבחירת התכשיר.", "stat": "פחות מ-0.024 מק\"ג ב-Fluenz", "who": "אלרגיה לביצה: ההתייחסות תלויה בחיסון ובעלון המקומי. ההנחיות לבחירת תכשיר נבדקות על ידי הצוות המטפל.", "studies": ["7708070", "26645895", "23024589", "14654615"], "alt": "egg ovalbumin ביצה ביצים אלרגיה", "chip": "", "usedIn": ["fluenz", "influvac"]}, "bsa": {"he": "אלבומין בקר", "en": "Bovine serum albumin", "cat": "residual", "short": "שארית ייצור", "why": "חלבון שמקורו בנסיוב של בקר (החלק הנוזלי של הדם), שמשמש לגידול תאים במעבדה. בתכשיר הסופי נשארת כמות זעירה.", "safe": "כדי לצמצם את הסיכון להעברת מחלות שמקורן בבעלי חיים, ובהן BSE (מחלת הפרה המשוגעת), הרגולטורים דורשים להעריך את מקור חומרי הגלם ואת אופן הייצור. באירופה יש כללים המתייחסים גם למקורות בעלי סיכון זניח או מבוקר. אלה אמצעי בקרת סיכון, לא הבטחה של אפס סיכון.", "stat": "", "who": "", "studies": [], "alt": "bovine albumin bsa בקר", "chip": "", "usedIn": ["vaqta", "adacelpolio"]}, "fbs": {"he": "נסיוב עוברי בקר", "en": "Fetal bovine serum", "cat": "residual", "short": "שארית ייצור", "why": "נסיוב עוברי בקר משמש להזנת תאים במעבדה, בין היתר בתהליכי גידול נגיפים. הוא חומר גלם בתהליך הייצור; אם נותרות ממנו שאריות, יש להציג אותן לפי נתוני התכשיר.", "safe": "חומרי גלם שמקורם בבקר עוברים הערכת סיכון, הכוללת את מקור החומר ואת תהליך הייצור, כדי לצמצם סיכון להעברת גורמים מזהמים, ובהם גורמי BSE. לא מדובר ברכיב פעיל של החיסון, וכמות השאריות, אם ישנן, תלויה בתכשיר.", "stat": "", "who": "", "studies": [], "alt": "fetal bovine serum fbs", "chip": "", "usedIn": ["rotateq"]}, "ctab": {"he": "CTAB (צטרימוניום ברומיד)", "en": "Cetyltrimethylammonium bromide", "cat": "residual", "short": "שארית ייצור", "why": "זהו חומר שמסייע לפרק את נגיף השפעת במהלך הייצור, כדי להפריד את החלבונים שעל פניו. בתכשיר נשארת ממנו כמות זעירה.", "safe": "בעלון הבריטי של Influvac התלת-זני מצוין כי ייתכנו עקבות של CTAB. לא אימתנו בסבב זה את הכמות המספרית ב-Influvac Tetra הישראלי, ולכן אין להציג גבול עליון אחיד לכל הגרסאות.", "stat": "", "who": "", "studies": [], "alt": "ctab cetrimonium", "chip": "", "usedIn": ["influvac"]}, "pcv_dna": {"he": "מקטעי DNA של סירקווירוס חזירי", "en": "Porcine circovirus DNA fragments", "cat": "residual", "short": "ממצא, לא רכיב", "why": "ב-2010 התגלו בחיסוני רוטה מקטעים של חומר גנטי (DNA) מנגיף חזירי. ככל הנראה מקורם בטריפסין, אנזים שמקורו בחזיר ושימש לגידול התאים. החומר אינו רכיב שמוסיפים לחיסון במכוון.", "safe": "בשנת 2010 נמצאו ב-RotaTeq כמויות נמוכות של DNA מנגיפי PCV1 ו-PCV2. לא ידוע על מחלה בבני אדם שנגרמת מנגיפים אלה. ועדת בטיחות החיסונים של WHO בחנה את הממצאים ואת נתוני הניסויים והמעקב, והמליצה להמשיך בשימוש[[v5_pcv_dna]]. אין להסיק מהדוח ההיסטורי הזה שכל אצווה כיום נבדקה או שאין בה שום שריד.", "stat": "כמויות נמוכות של DNA שדווחו ב-2010", "who": "", "studies": ["21569811", "24104203"], "alt": "porcine circovirus pcv חזיר", "chip": "DNA של PCV", "usedIn": ["rotateq"]}, "chick_cells": {"he": "תאי עובר אפרוח", "en": "Chick embryo cell culture", "cat": "substrate", "short": "מצע גידול", "why": "נגיפי החצבת והחזרת גדלים בתרבית של תאים שמקורם בעוברי אפרוחים, ולא בתוך ביצה. לכן כמות חלבון הביצה שנשארת בחיסון זעירה.", "safe": "תאי אפרוח הם מצע גידול ולא רכיב פעיל בחיסון. אלרגיה לביצה אינה כשלעצמה התוויית נגד לחיסון MMR לפי הנחיות CDC. עם זאת, לכל תכשיר יש הרכב והתוויות נגד משלו, כולל רגישות לחומרים אחרים.", "stat": "", "who": "", "studies": ["7708070"], "alt": "chick embryo אפרוח", "chip": "תאי עובר אפרוח", "usedIn": ["priorixtetra"]}, "mrc5": {"he": "תאי MRC-5", "en": "MRC-5 human diploid cells", "cat": "substrate", "short": "מצע גידול", "why": "MRC-5 היא שורת תאים שמקורה ברקמת ריאה של עובר משנת 1966. מאז משתמשים בתאים שמתרבים במעבדה, ללא צורך ברקמה עוברית חדשה לצורך כל אצווה. נגיפים צריכים תאים חיים כדי להתרבות. בתכשירים מסוימים, למשל Priorix-Tetra, מגדלים בתאים האלה את נגיפי האדמת ואבעבועות הרוח. מצע הגידול משתנה לפי הנגיף והתכשיר.", "safe": "בייצור מפרידים את נגיפי החיסון מהתאים שבהם גודלו. המטרה היא שלא יישארו תאים שלמים בתכשיר, אך ייתכנו שרידי DNA או חלבונים. בהנחיות FDA נקבע כי לגבי שורות תאים אנושיות ותיקות כגון MRC-5 ו-WI-38, לא תמיד נדרשת מדידת DNA שאריתי, על סמך הערכת הסיכון והניסיון המצטבר. אין להסיק מכך שאין כלל שאריות.", "stat": "", "who": "שאלה אתית ולא בטיחותית. הוותיקן (2005, 2017) קבע שמותר להשתמש בחיסונים אלה כשאין חלופה, ופוסקים יהודיים ומוסלמים מרכזיים התירו.", "studies": [], "alt": "mrc-5 fetal cells תאים עובריים הפלה", "chip": "", "usedIn": ["priorixtetra", "varilrix", "havrix", "vaqta"]}, "vero": {"he": "תאי Vero", "en": "Vero cells", "cat": "substrate", "short": "מצע גידול", "why": "שורת תאים שמקורה בכליה של קוף ירוק אפריקאי. היא משמשת מאז שנות ה-80 לגידול נגיפי פוליו ורוטה.", "safe": "תאי Vero משמשים לגידול הנגיף, לא כרכיב שמוסיפים למנה. במהלך הייצור מסירים את התאים, וייתכנו שרידי DNA. ה-FDA ממליץ, לגבי תאים רציפים שאינם יוצרים גידולים כגון Vero במעבר נמוך, להגביל DNA שאריתי לפחות מ-10 ננוגרם למנה בהזרקה ולפחות מ-100 מק״ג למנה פומית. אלו ספים מנחים, לא נתוני כמות שנמדדו בחיסון מסוים.", "stat": "", "who": "", "studies": [], "alt": "vero monkey קוף", "chip": "", "usedIn": ["pentaxim", "infanrix", "rotateq", "boostrixpolio", "adacelpolio"]}, "cho": {"he": "תאי CHO", "en": "Chinese hamster ovary cells", "cat": "substrate", "short": "מצע ייצור", "why": "תאים שמקורם בשחלה של אוגר סיני. זוהי שורת התאים הנפוצה בעולם לייצור נוגדנים ותרופות ביולוגיות, ובה מייצרים גם את הנוגדן נירסבימאב.", "safe": "לאחר ייצור הנוגדן מפרידים אותו מתאי הייצור ומטהרים אותו. בתרופות ביולוגיות נדרשת בקרת איכות של תהליך הייצור ושל השאריות האפשריות. אין להסיק מכך שכמות ה-DNA או החלבון השאריתי היא אפס. כאן אין נתון כמותי מאומת לשאריות בתכשיר הישראלי.", "stat": "", "who": "", "studies": [], "alt": "cho hamster", "chip": "", "usedIn": ["beyfortus", "enflonsia"]}, "ecoli": {"he": "חיידקי E. coli מהונדסים", "en": "E. coli (recombinant)", "cat": "substrate", "short": "מצע ייצור", "why": "שלושה מחלבוני Bexsero מיוצרים בחיידקי E. coli שעברו הנדסה גנטית, ואחר כך מופרדים ומטוהרים. הרכיב הרביעי הוא שלפוחיות ממעטפת חיידק המנינגוקוק עצמו.", "safe": "החלבונים המיוצרים בחיידקי E. coli עוברים שלבי הפרדה וטיהור. אין מדובר בהזרקה של חיידקי E. coli חיים. בקרת האיכות מתייחסת גם לשאריות אפשריות מתהליך הייצור; אין כאן נתון כמותי מאומת עבורן בתכשיר הישראלי.", "stat": "", "who": "", "studies": [], "alt": "e coli ecoli", "chip": "", "usedIn": ["bexsero"]}, "thimerosal": {"he": "תימרוסל (כספית)", "en": "Thimerosal", "cat": "absent", "short": "לא נמצא כאן", "why": "תימרוסל הוא חומר משמר שמכיל אתיל-כספית. בעבר השתמשו בו בבקבוקונים שהכילו כמה מנות חיסון. אף אחד מהתכשירים שמוצגים בדף אינו מכיל תימרוסל.", "safe": "מחקרים גדולים לא מצאו קשר בין תימרוסל לאוטיזם. האתיל-כספית שבו מתפנה מהגוף הרבה יותר מהר ממתיל-כספית, סוג הכספית שנמצא בדגים. במחקר מ-2010 נבדקה חשיפה לתימרוסל לפני הלידה ובינקות ולא נמצאה עלייה בסיכון לאוטיזם[[v5_thimerosal]].", "stat": "0 בכל התכשירים כאן", "who": "", "studies": ["20837594", "14654615"], "alt": "thimerosal thiomersal mercury כספית", "chip": "", "usedIn": []}, "mab_clesro": {"he": "קלסרובימאב (נוגדן)", "en": "Clesrovimab", "cat": "antigen", "short": "נוגדן מוכן, לא חיסון", "why": "נוגדן חד-שבטי, כלומר נוגדן שמיוצר במעבדה ונקשר באופן ממוקד לנגיף RSV. כמו בבייפורטוס, התינוק מקבל את הנוגדן עצמו ולא מייצר אותו בעקבות חיסון. הנוגדן מיוצר בתאי CHO.", "safe": "בניסוי CLEVER קיבלו את הנוגדן 3,614 תינוקות, ונבדקו בו גם יעילות וגם תופעות לוואי[[audit_clever]]. פירוט תופעות הלוואי מופיע בעלון התכשיר[[v4_label_enflonsia]]. אין להעביר נתוני יעילות או רכיבים מבייפורטוס לתכשיר הזה.", "stat": "", "who": "", "studies": [], "alt": "clesrovimab enflonsia rsv נוגדן קלסרובימאב אנפלונסיה", "chip": "קלסרובימאב", "usedIn": ["enflonsia"]}}, "PRODUCTS": [{"key": "engerix", "stage": "תינוקות", "label": "צהבת B", "brand": "Engerix-B", "maker": "GSK", "type": "חיסון מבוסס חלבון (רקומביננטי)", "ages": "לידה, חודש, 6 חודשים", "route": "זריקה לשריר", "liquid": ["#67c99a", "#2f9e6f"], "spot": ["al_hydroxide", "yeast", "phosphates", "ag_hbs"], "note": "דוגמה לתכשיר נגד צהבת B. התכשיר שניתן בפועל תלוי בזמינות ובהנחיות משרד הבריאות.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_hbs", "amt": "10 מק\"ג"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_hydroxide", "amt": "0.25 מ\"ג אלומיניום"}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": ""}, {"k": "phosphates", "amt": "דו-נתרן ונתרן דו-מימן פוספט"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "yeast", "amt": "עקבות"}]}], "src": [{"t": "Engerix-B, US prescribing information", "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ec65f7e-4aa2-4b41-b578-885ea59d6e9d"}, {"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/product/8404/smpc"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "pentaxim", "stage": "תינוקות", "label": "המחומש (Pentaxim)", "brand": "Pentaxim", "maker": "Sanofi", "type": "מומת, רעלנים מנוטרלים וחיסון מצומד", "ages": "6 שבועות, 4, 6 ו-12 חודשים", "route": "זריקה לשריר", "liquid": ["#6f9be8", "#3f63b8"], "spot": ["al_hydroxide", "formaldehyde", "phenoxyethanol", "sucrose", "neomycin"], "note": "בישראל ניתן Pentaxim או Infanrix-IPV+Hib, לפי המחוז. שני התכשירים מגינים מאותן 5 מחלות.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_dt", "amt": "30 יחב\"ל לפחות"}, {"k": "ag_tt", "amt": "40 יחב\"ל לפחות"}, {"k": "ag_ap", "amt": "PT 25 מק\"ג, FHA 25 מק\"ג"}, {"k": "ag_ipv", "amt": "3 סוגים: 40, 8 ו-32 יחידות D (1, 2 ו-3 בהתאמה)"}, {"k": "ag_hib", "amt": "10 מק\"ג"}]}, {"g": "חלבון נשא", "items": [{"k": "tt_carrier", "amt": "18 עד 30 מק\"ג"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_hydroxide", "amt": "0.3 מ\"ג אלומיניום"}]}, {"g": "מייצבים", "items": [{"k": "medium199", "amt": "ללא צבע"}, {"k": "amino_acids", "amt": "פנילאלנין 12.5 מק\"ג"}, {"k": "sucrose", "amt": "באבקת ה-Hib"}, {"k": "trometamol", "amt": "באבקת ה-Hib"}]}, {"g": "חומר עזר", "items": [{"k": "phenoxyethanol", "amt": ""}, {"k": "ethanol", "amt": "2 מ״ג למנה של 0.5 מ״ל (עלון ישראלי)"}]}, {"g": "מלחים ובופר", "items": [{"k": "ph_adjust", "amt": "חומצה אצטית, נתרן הידרוקסיד, HCl"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "formaldehyde", "amt": "עקבות"}, {"k": "glutaraldehyde", "amt": "עקבות"}, {"k": "neomycin", "amt": "עקבות"}, {"k": "streptomycin", "amt": "עקבות"}, {"k": "polymyxin", "amt": "עקבות"}]}, {"g": "מצע גידול", "items": [{"k": "vero", "amt": "נגיף הפוליו"}]}], "src": [{"t": "Pentaxim, עדכון עלון ישראל, נובמבר 2024", "u": "https://mohpublic.z6.web.core.windows.net/IsraelDrugs/Rishum01_19_676813524.pdf"}, {"t": "עלון או עדכון עלון בישראל", "u": "https://www.sanofi.com/assets/countries/india/docs/science-and-innovation/for-healthcare-professionals/product-information/vaccines/pentaxim-api.pdf"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "infanrix", "stage": "תינוקות", "label": "המחומש (Infanrix)", "brand": "Infanrix-IPV+Hib", "maker": "GSK", "type": "מומת, רעלנים מנוטרלים וחיסון מצומד", "ages": "6 שבועות, 4, 6 ו-12 חודשים", "route": "זריקה לשריר", "liquid": ["#7aa3ec", "#4a6cc0"], "spot": ["al_hydroxide", "lactose", "formaldehyde", "medium199", "neomycin"], "note": "החלופה ל-Pentaxim, לפי מחוז. ההבדל העיקרי: רכיב שעלת שלישי (פרטקטין) ומעט יותר אלומיניום.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_dt", "amt": "30 יחב\"ל לפחות"}, {"k": "ag_tt", "amt": "40 יחב\"ל לפחות"}, {"k": "ag_ap", "amt": "PT 25, FHA 25, PRN 8 מק\"ג"}, {"k": "ag_ipv", "amt": "3 סוגים"}, {"k": "ag_hib", "amt": "10 מק\"ג"}]}, {"g": "חלבון נשא", "items": [{"k": "tt_carrier", "amt": "כ-25 מק\"ג"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_hydroxide", "amt": "0.5 מ\"ג אלומיניום"}]}, {"g": "מייצבים", "items": [{"k": "lactose", "amt": "באבקת ה-Hib"}, {"k": "medium199", "amt": "חומצות אמינו, ויטמינים, מלחים"}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": ""}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "formaldehyde", "amt": "עקבות"}, {"k": "neomycin", "amt": "עקבות"}, {"k": "polymyxin", "amt": "עקבות"}]}, {"g": "מצע גידול", "items": [{"k": "vero", "amt": "נגיף הפוליו"}]}], "src": [{"t": "Infanrix-IPV+Hib, UK SmPC", "u": "https://www.medicines.org.uk/emc/product/5301/smpc"}, {"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/search?q=Infanrix-IPV%2BHib"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "pcv20", "stage": "תינוקות", "label": "פנאומוקוק", "brand": "Prevenar 20", "maker": "Pfizer", "type": "מצומד", "ages": "6 שבועות, 4 ו-12 חודשים", "route": "זריקה לשריר", "liquid": ["#dd8a6f", "#b45640"], "spot": ["al_phosphate", "crm197", "polysorbate80", "succinic", "ag_pcv"], "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_pcv", "amt": "2.2 מק\"ג מכל סוג, 4.4 מסוג 6B"}]}, {"g": "חלבון נשא", "items": [{"k": "crm197", "amt": "כ-51 מק\"ג"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_phosphate", "amt": "0.125 מ\"ג אלומיניום"}]}, {"g": "מייצבים", "items": [{"k": "polysorbate80", "amt": "0.1 מ\"ג"}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": ""}, {"k": "succinic", "amt": ""}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}], "src": [{"t": "Prevenar 20, UK SmPC", "u": "https://www.medicines.org.uk/emc/product/13461/smpc"}, {"t": "EPAR, EMA", "u": "https://www.ema.europa.eu/en/medicines/human/EPAR/prevenar-20"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "rotateq", "stage": "תינוקות", "label": "רוטה-וירוס", "brand": "RotaTeq", "maker": "MSD", "type": "חי מוחלש", "ages": "6 שבועות, 4 ו-6 חודשים", "route": "טיפות בפה", "liquid": ["#c69a6a", "#9c6b3e"], "spot": ["sucrose", "citrate", "polysorbate80", "vero", "pcv_dna"], "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_rota", "amt": "5 זנים"}]}, {"g": "מייצבים", "items": [{"k": "sucrose", "amt": "1.08 גרם סוכרוז לפי נפח מילוי יעד 2.16 מ״ל (מסמך WHO PQ)"}, {"k": "polysorbate80", "amt": "0.17 עד 0.86 מ״ג (לפי נפח מילוי יעד 2.16 מ״ל, מסמך WHO PQ)"}]}, {"g": "מלחים ובופר", "items": [{"k": "citrate", "amt": "127 מ״ג נתרן ציטרט דו-מימי (לפי נפח מילוי יעד 2.16 מ״ל, מסמך WHO PQ)"}, {"k": "phosphates", "amt": "29.8 מ״ג נתרן פוספט חד-בסיסי חד-מימי (לפי נפח מילוי יעד 2.16 מ״ל, מסמך WHO PQ)"}, {"k": "ph_adjust", "amt": "נתרן הידרוקסיד 2.75 מ״ג (לפי נפח מילוי יעד 2.16 מ״ל, מסמך WHO PQ)"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "fbs", "amt": "עקבות"}, {"k": "pcv_dna", "amt": "מקטעים"}]}, {"g": "מצע גידול", "items": [{"k": "vero", "amt": ""}]}], "src": [{"t": "RotaTeq, עלון לצרכן בישראל", "u": "https://mohpublic.z6.web.core.windows.net/IsraelDrugs/Rishum01_26_448388725.pdf"}, {"t": "עלון או עדכון עלון בישראל", "u": "https://www.ema.europa.eu/en/medicines/human/EPAR/rotateq"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "priorixtetra", "stage": "פעוטות וגן", "label": "המרובע MMRV", "brand": "Priorix-Tetra", "maker": "GSK", "type": "חי מוחלש", "ages": "גיל שנה; מנה שנייה בגיל 18 חודשים או בכיתה א׳ לפי שנת הלידה", "route": "זריקה תת-עורית", "liquid": ["#4fd6cb", "#1fa79d"], "spot": ["chick_cells", "mrc5", "sorbitol", "neomycin", "lactose"], "note": "אין בו ג'לטין. חלק מהחיסונים המקבילים בעולם (ProQuad, M-M-R II) כן מכילים ג'לטין חזירי.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_measles", "amt": "זן Schwarz"}, {"k": "ag_mumps", "amt": "זן RIT 4385"}, {"k": "ag_rubella", "amt": "זן RA 27/3"}, {"k": "ag_vzv", "amt": "זן Oka"}]}, {"g": "מייצבים", "items": [{"k": "amino_acids", "amt": "פנילאלנין 583 מק״ג; חומצה פרה-אמינובנזואית 6.5 ננוגרם (עלון ישראלי)"}, {"k": "lactose", "amt": ""}, {"k": "mannitol", "amt": ""}, {"k": "sorbitol", "amt": "14 מ״ג (עלון ישראלי)"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "neomycin", "amt": "עקבות"}]}, {"g": "מצע גידול", "items": [{"k": "chick_cells", "amt": "חצבת וחזרת"}, {"k": "mrc5", "amt": "אדמת ואבעבועות"}]}], "src": [{"t": "Priorix Tetra, עלון לרופא בישראל", "u": "https://mohpublic.z6.web.core.windows.net/IsraelDrugs/Rishum01_7_76684523.pdf"}, {"t": "עלון או עדכון עלון בישראל", "u": "https://www.medicines.org.uk/emc/search?q=Priorix-Tetra"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "varilrix", "stage": "פעוטות וגן", "label": "אבעבועות רוח", "brand": "Varilrix", "maker": "GSK", "type": "חי מוחלש", "ages": "לפי הצורך בהשלמת חיסון", "route": "זריקה", "liquid": ["#7fd3a8", "#3ea677"], "spot": ["mrc5", "sorbitol", "neomycin", "mannitol"], "note": "חיסון נפרד נגד אבעבועות רוח. בשגרה בישראל ניתן החיסון בדרך כלל כחלק מהמרובע; שימוש בתכשיר נפרד תלוי בהנחיות ובזמינות.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_vzv", "amt": "זן Oka"}]}, {"g": "מייצבים", "items": [{"k": "amino_acids", "amt": "פנילאלנין 331 מק\"ג"}, {"k": "lactose", "amt": ""}, {"k": "mannitol", "amt": ""}, {"k": "sorbitol", "amt": "6 מ\"ג"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "neomycin", "amt": "עקבות"}]}, {"g": "מצע גידול", "items": [{"k": "mrc5", "amt": ""}]}], "src": [{"t": "Varilrix, UK SmPC, ספטמבר 2026", "u": "https://www.medicines.org.uk/emc/product/1676/smpc"}, {"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/search?q=Varilrix"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "havrix", "stage": "פעוטות וגן", "label": "צהבת A (Havrix)", "brand": "Havrix 720 Junior", "maker": "GSK", "type": "מומת", "ages": "18 חודשים; מנה שנייה בגיל שנתיים או בכיתה א׳ לפי שנת הלידה", "route": "זריקה לשריר", "liquid": ["#e6b45a", "#cf8a2f"], "spot": ["al_hydroxide", "formaldehyde", "polysorbate20", "mrc5", "neomycin"], "note": "בשגרה בישראל ניתנים Havrix 720 Junior או Vaqta. שניהם ללא חומר משמר.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_hav", "amt": "720 יחידות ELISA"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_hydroxide", "amt": "0.25 מ\"ג אלומיניום"}]}, {"g": "מייצבים", "items": [{"k": "amino_acids", "amt": "1.5 מ\"ג, פנילאלנין 83 מק\"ג"}, {"k": "polysorbate20", "amt": "0.025 מ\"ג"}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": ""}, {"k": "potassium_salts", "amt": "אשלגן כלורי"}, {"k": "phosphates", "amt": ""}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "formaldehyde", "amt": "עקבות"}, {"k": "neomycin", "amt": "עקבות"}]}, {"g": "מצע גידול", "items": [{"k": "mrc5", "amt": ""}]}], "src": [{"t": "Havrix Junior, UK SmPC", "u": "https://www.medicines.org.uk/emc/product/1157/smpc"}, {"t": "עלון לרופא בישראל", "u": "https://pharmaline.co.il/wp-content/uploads/Havrix-720-Junior-Havrix-1440-20.11D.pdf"}, {"t": "WHO PQ, הרכב כמותי", "u": "https://extranet.who.int/prequal/sites/default/files/vwa_vaccine/pq_267_268_Havrix_HepA_GSK_VPASR.pdf"}, {"t": "הנחיות החיסון בישראל, 2019", "u": "https://www.pediatrics.org.il/images/HAjul19.pdf"}]}, {"key": "vaqta", "stage": "פעוטות וגן", "label": "צהבת A (Vaqta)", "brand": "Vaqta 25U", "maker": "MSD", "type": "מומת", "ages": "18 חודשים; מנה שנייה בגיל שנתיים או בכיתה א׳ לפי שנת הלידה", "route": "זריקה לשריר", "liquid": ["#e9c06a", "#c9922f"], "spot": ["aahs", "borax", "formaldehyde", "bsa", "neomycin"], "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_hav", "amt": "25 יחידות"}]}, {"g": "מגביר תגובה", "items": [{"k": "aahs", "amt": "0.225 מ\"ג אלומיניום"}]}, {"g": "מלחים ובופר", "items": [{"k": "borax", "amt": "35 מק\"ג"}, {"k": "nacl", "amt": ""}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "formaldehyde", "amt": "עקבות"}, {"k": "neomycin", "amt": "עקבות"}, {"k": "bsa", "amt": "עקבות"}]}, {"g": "מצע גידול", "items": [{"k": "mrc5", "amt": ""}]}], "src": [{"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/product/1397/smpc"}, {"t": "הנחיות החיסון בישראל, 2019", "u": "https://www.pediatrics.org.il/images/HAjul19.pdf"}]}, {"key": "boostrixpolio", "stage": "בית ספר", "label": "דחף כיתה ב' (Boostrix)", "brand": "Boostrix-Polio", "maker": "GSK", "type": "מומת ורעלנים מנוטרלים", "ages": "כיתה ב׳ (במחוזות דרום וצפון כיתה א׳)", "route": "זריקה לשריר", "liquid": ["#8fb0ec", "#5a7cc8"], "spot": ["al_hydroxide", "al_phosphate", "formaldehyde", "neomycin", "medium199"], "note": "בכיתה ב' ניתן Boostrix-Polio או Adacel Polio.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_dt", "amt": "2 יחב\"ל לפחות"}, {"k": "ag_tt", "amt": "20 יחב\"ל לפחות"}, {"k": "ag_ap", "amt": "PT 8, FHA 8, PRN 2.5 מק\"ג"}, {"k": "ag_ipv", "amt": "3 סוגים"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_hydroxide", "amt": "0.3 מ\"ג"}, {"k": "al_phosphate", "amt": "0.2 מ\"ג"}]}, {"g": "מייצבים", "items": [{"k": "medium199", "amt": ""}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": ""}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "formaldehyde", "amt": "עקבות"}, {"k": "neomycin", "amt": "עקבות"}, {"k": "polymyxin", "amt": "עקבות"}, {"k": "polysorbate80", "amt": "עקבות"}]}, {"g": "מצע גידול", "items": [{"k": "vero", "amt": "נגיף הפוליו"}]}], "src": [{"t": "Boostrix-IPV, UK SmPC", "u": "https://www.medicines.org.uk/emc/product/5302/smpc"}, {"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/search?q=Boostrix-IPV"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "adacelpolio", "stage": "בית ספר", "label": "דחף כיתה ב' (Adacel)", "brand": "Adacel Polio (Repevax)", "maker": "Sanofi", "type": "מומת ורעלנים מנוטרלים", "ages": "כיתה ב׳ (במחוזות דרום וצפון כיתה א׳)", "route": "זריקה לשריר", "liquid": ["#9aa9e6", "#6370c2"], "spot": ["al_phosphate", "phenoxyethanol", "polysorbate80", "glutaraldehyde", "bsa"], "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_dt", "amt": "2 יחב\"ל לפחות"}, {"k": "ag_tt", "amt": "20 יחב\"ל לפחות"}, {"k": "ag_ap", "amt": "PT 2.5, FHA 5, PRN 3, FIM 5 מק\"ג"}, {"k": "ag_ipv", "amt": "3 סוגים: 40, 8 ו-32 יחידות D (1, 2 ו-3 בהתאמה)"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_phosphate", "amt": "0.33 מ\"ג אלומיניום"}]}, {"g": "מייצבים", "items": [{"k": "polysorbate80", "amt": ""}]}, {"g": "חומר עזר", "items": [{"k": "phenoxyethanol", "amt": ""}, {"k": "ethanol", "amt": "1.01 מ״ג למנה של 0.5 מ״ל (עלון ישראלי)"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "formaldehyde", "amt": "עקבות"}, {"k": "glutaraldehyde", "amt": "עקבות"}, {"k": "neomycin", "amt": "עקבות"}, {"k": "streptomycin", "amt": "עקבות"}, {"k": "polymyxin", "amt": "עקבות"}, {"k": "bsa", "amt": "עקבות"}]}, {"g": "מצע גידול", "items": [{"k": "vero", "amt": "נגיף הפוליו"}]}], "src": [{"t": "Adacel Polio, עדכון עלון ישראל, יולי 2024", "u": "https://mohpublic.z6.web.core.windows.net/IsraelDrugs/Rishum01_16_202724424.pdf"}, {"t": "עלון או עדכון עלון בישראל", "u": "https://www.medicines.org.uk/emc/search?q=Repevax"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "boostrix", "stage": "בית ספר והריון", "label": "דחף כיתה ח' והריון (Boostrix)", "brand": "Boostrix", "maker": "GSK", "type": "מומת ורעלנים מנוטרלים", "ages": "כיתה ח', כל הריון", "route": "זריקה לשריר", "liquid": ["#a3b8ee", "#6d86cc"], "spot": ["al_hydroxide", "al_phosphate", "formaldehyde", "polysorbate80"], "note": "ניתן Boostrix או Adacel. בהריון הנוגדנים עוברים לעובר ומגנים על התינוק מפני שעלת בחודשים הראשונים.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_dt", "amt": "2 יחב\"ל לפחות"}, {"k": "ag_tt", "amt": "20 יחב\"ל לפחות"}, {"k": "ag_ap", "amt": "PT 8, FHA 8, PRN 2.5 מק\"ג"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_hydroxide", "amt": "0.3 מ\"ג"}, {"k": "al_phosphate", "amt": "0.2 מ\"ג"}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": ""}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "formaldehyde", "amt": "עקבות"}, {"k": "polysorbate80", "amt": "עקבות"}]}], "src": [{"t": "Boostrix, US prescribing information", "u": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=cd98bff9-4602-4268-d68d-029a14a5513b"}, {"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/search?q=Boostrix"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "adacel", "stage": "בית ספר והריון", "label": "דחף כיתה ח' והריון (Adacel)", "brand": "Adacel", "maker": "Sanofi", "type": "מומת ורעלנים מנוטרלים", "ages": "כיתה ח', כל הריון", "route": "זריקה לשריר", "liquid": ["#aab3ea", "#717ec6"], "spot": ["al_phosphate", "phenoxyethanol", "formaldehyde", "glutaraldehyde"], "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_dt", "amt": "2 יחב\"ל לפחות"}, {"k": "ag_tt", "amt": "20 יחב\"ל לפחות"}, {"k": "ag_ap", "amt": "PT 2.5, FHA 5, PRN 3, FIM 5 מק\"ג"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_phosphate", "amt": "0.33 מ\"ג אלומיניום"}]}, {"g": "חומר עזר", "items": [{"k": "phenoxyethanol", "amt": "3.3 מ״ג (עלון ארה״ב)"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "formaldehyde", "amt": "עקבות"}, {"k": "glutaraldehyde", "amt": "עקבות"}]}], "src": [{"t": "Adacel, US prescribing information, סעיף 11", "u": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a41b7601-34f2-4a88-a406-f53011fb7de1"}, {"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/search?q=Adacel"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "gardasil9", "stage": "בית ספר", "label": "HPV", "brand": "Gardasil 9", "maker": "MSD", "type": "חלקיקים דמויי נגיף (רקומביננטי)", "ages": "2 מנות בכיתות ז׳ וח׳ (יש חריגים מקומיים)", "route": "זריקה לשריר", "liquid": ["#b58fe0", "#8a5fc0"], "spot": ["aahs", "yeast", "histidine", "polysorbate80", "borax"], "note": "ללא חומר משמר וללא אנטיביוטיקה.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_hpv", "amt": "270 מק\"ג, 9 סוגים"}]}, {"g": "מגביר תגובה", "items": [{"k": "aahs", "amt": "0.5 מ\"ג אלומיניום"}]}, {"g": "מייצבים", "items": [{"k": "histidine", "amt": "0.78 מ\"ג"}, {"k": "polysorbate80", "amt": "50 מק\"ג"}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": "9.56 מ\"ג"}, {"k": "borax", "amt": "35 מק\"ג"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "yeast", "amt": "פחות מ-7 מק״ג חלבון שמרים (עלון ארה״ב)"}]}], "src": [{"t": "Gardasil 9, US prescribing information", "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a21f4f4b-b891-4f25-b747-cb9ec7d865d6"}, {"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/product/7330/smpc"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "fluenz", "stage": "שפעת ו-RSV", "label": "שפעת בתרסיס", "brand": "Fluenz", "maker": "AstraZeneca", "type": "חי מוחלש", "ages": "מגיל שנתיים, בכל עונה", "route": "תרסיס באף", "liquid": ["#f0c96a", "#d79b3a"], "spot": ["egg", "gelatin", "sucrose", "arginine", "gentamicin"], "note": "החיסון היחיד בדף שמכיל ג'לטין. ניתן בעיקר במבצע בבתי הספר.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_flu_live", "amt": "זני העונה"}]}, {"g": "מייצבים", "items": [{"k": "sucrose", "amt": ""}, {"k": "gelatin", "amt": "חזירי, סוג A"}, {"k": "arginine", "amt": ""}, {"k": "msg", "amt": ""}]}, {"g": "מלחים ובופר", "items": [{"k": "phosphates", "amt": "אשלגן פוספט"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "egg", "amt": "פחות מ-0.024 מק\"ג"}, {"k": "gentamicin", "amt": "עקבות"}]}], "src": [{"t": "Fluenz, UK SmPC, אוגוסט 2026", "u": "https://www.medicines.org.uk/emc/medicine/44921/spc"}, {"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/product/15790/smpc"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "influvac", "stage": "שפעת ו-RSV", "label": "שפעת בזריקה (דוגמה)", "brand": "Influvac Tetra", "maker": "Abbott / Viatris", "type": "מומת (חלבוני מעטפת הנגיף)", "ages": "מגיל 6 חודשים, בכל עונה", "route": "זריקה לשריר", "liquid": ["#f2d27e", "#d9a84a"], "spot": ["egg", "formaldehyde", "ctab", "polysorbate80", "gentamicin"], "note": "דוגמה לחיסון שפעת בזריקה. התכשיר שבשימוש משתנה בין עונות ובין קופות החולים.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_flu_inact", "amt": "15 מק\"ג המגלוטינין לכל זן"}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": ""}, {"k": "potassium_salts", "amt": "אשלגן, סידן ומגנזיום כלורי"}, {"k": "phosphates", "amt": ""}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "egg", "amt": "עקבות; הכמות לעונה הנוכחית בישראל טרם אומתה"}, {"k": "formaldehyde", "amt": "עקבות; הכמות לעונה הנוכחית בישראל טרם אומתה"}, {"k": "ctab", "amt": "ייתכנו עקבות; הכמות המקומית טרם אומתה"}, {"k": "polysorbate80", "amt": "עקבות"}, {"k": "gentamicin", "amt": "עקבות; הכמות לעונה הנוכחית בישראל טרם אומתה"}, {"k": "citrate", "amt": "עקבות"}, {"k": "sucrose", "amt": "עקבות"}]}], "src": [{"t": "Influvac, Australian Immunisation Handbook, מרץ 2026", "u": "https://immunisationhandbook.health.gov.au/vaccines/influvac"}, {"t": "עלון לרופא, Medsafe", "u": "https://www.medsafe.govt.nz/Profs/DataSheet/i/influvacTetrainj.pdf"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "beyfortus", "stage": "שפעת ו-RSV", "label": "RSV (נוגדן)", "brand": "Beyfortus", "maker": "Sanofi / AstraZeneca", "type": "נוגדן מוכן (חד-שבטי)", "ages": "בעונת ה-RSV הראשונה; בתכשיר זה גם בעונה השנייה לקבוצות סיכון לפי ההנחיות", "route": "זריקה לשריר", "liquid": ["#8fd0e8", "#4f9fbe"], "spot": ["mab_nirse", "sucrose", "arginine", "histidine", "polysorbate80"], "note": "בייפורטוס מכיל נוגדן מוכן ולא חיסון פעיל. ברשימת רכיבי התכשיר אין אדג׳ובנט, אנטיביוטיקה או חומר משמר. הכמויות משתנות לפי נפח המזרק.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "mab_nirse", "amt": "50 מ״ג ב-0.5 מ״ל; 100 מ״ג ב-1 מ״ל"}]}, {"g": "מייצבים", "items": [{"k": "sucrose", "amt": "21 מ״ג ב-0.5 מ״ל; 41 מ״ג ב-1 מ״ל (עלון ארה״ב)"}, {"k": "arginine", "amt": "8 מ״ג ב-0.5 מ״ל; 17 מ״ג ב-1 מ״ל (עלון ארה״ב)"}, {"k": "histidine", "amt": "היסטידין 1.1/2.2 מ״ג והיסטידין הידרוכלוריד מונוהידרט 1.6/3.3 מ״ג, ב-0.5/1 מ״ל בהתאמה (עלון ארה״ב)"}, {"k": "polysorbate80", "amt": "0.1 מ״ג ב-0.5 מ״ל; 0.2 מ״ג ב-1 מ״ל"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "מצע ייצור", "items": [{"k": "cho", "amt": ""}]}], "src": [{"t": "Beyfortus, עלון לרופא בישראל", "u": "https://mohpublic.z6.web.core.windows.net/IsraelDrugs/Rishum01_19_681016924.pdf"}, {"t": "עלון לרופא, בריטניה (emc)", "u": "https://www.medicines.org.uk/emc/product/101052/smpc"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "enflonsia", "stage": "שפעת ו-RSV", "label": "RSV (אנפלונסיה)", "brand": "Enflonsia", "maker": "MSD", "type": "נוגדן מוכן (חד-שבטי)", "ages": "תינוקות בעונת RSV הראשונה, לפי הנחיות משרד הבריאות", "route": "זריקה לשריר", "liquid": ["#9fd8d2", "#4fa9a0"], "spot": ["mab_clesro", "sucrose", "arginine", "histidine", "polysorbate80"], "note": "טיוטה: ההרכב לפי העלון האמריקאי בלבד, ונדרש אימות מול העלון הישראלי. הכמויות למזרק של 105 מ״ג ב-0.7 מ״ל.", "groups": [{"g": "רכיב פעיל", "items": [{"k": "mab_clesro", "amt": "105 מ״ג ב-0.7 מ״ל"}]}, {"g": "מייצבים", "items": [{"k": "sucrose", "amt": "35 מ״ג (עלון ארה״ב)"}, {"k": "arginine", "amt": "ארגינין הידרוכלוריד 10.33 מ״ג (עלון ארה״ב)"}, {"k": "histidine", "amt": "היסטידין 0.55 מ״ג והיסטידין הידרוכלוריד מונוהידרט 0.74 מ״ג (עלון ארה״ב)"}, {"k": "polysorbate80", "amt": "0.14 מ״ג (עלון ארה״ב)"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "מצע ייצור", "items": [{"k": "cho", "amt": ""}]}], "src": [{"t": "Enflonsia, US prescribing information, סעיף 11", "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9004a92-40e8-4cdb-b22d-d07929f8fc3b"}, {"t": "משרד הבריאות, חיסון נגד RSV", "u": "https://me.health.gov.il/parenting/raising-children/immunization-schedule/children-vaccines/rsv-vaccine-beyfortus/"}]}, {"key": "bexsero", "stage": "תינוקות ופעוטות; מחוץ לשגרת טיפת חלב", "label": "מנינגוקוק B", "brand": "Bexsero", "maker": "GSK", "type": "רקומביננטי", "ages": "מגיל חודשיים; לפי גיל תחילת הסדרה", "route": "זריקה לשריר", "liquid": ["#d08aa0", "#a64d6a"], "spot": ["al_hydroxide", "histidine", "sucrose", "ecoli", "kanamycin"], "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_menb", "amt": "175 מק״ג בסך הכול: 50 מק״ג מכל אחד משלושת החלבונים ו-25 מק״ג חלבון בשלפוחיות הקרום (עלון בריטניה)"}]}, {"g": "מגביר תגובה", "items": [{"k": "al_hydroxide", "amt": "0.5 מ\"ג אלומיניום"}]}, {"g": "מייצבים", "items": [{"k": "histidine", "amt": ""}, {"k": "sucrose", "amt": ""}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": ""}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}, {"g": "שאריות ייצור", "items": [{"k": "kanamycin", "amt": "פחות מ-0.01 מק\"ג, אם בכלל"}]}, {"g": "מצע ייצור", "items": [{"k": "ecoli", "amt": ""}]}], "src": [{"t": "עלון לרופא, emc", "u": "https://www.medicines.org.uk/emc/product/5168/smpc"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}, {"key": "nimenrix", "stage": "קבוצות סיכון", "label": "מנינגוקוק ACWY", "brand": "Nimenrix", "maker": "Pfizer", "type": "מצומד", "ages": "לקבוצות סיכון", "route": "זריקה לשריר", "liquid": ["#c76f86", "#9a1f3a"], "spot": ["tt_carrier", "sucrose", "trometamol", "ag_menacwy"], "groups": [{"g": "רכיב פעיל", "items": [{"k": "ag_menacwy", "amt": "5 מק\"ג מכל סוג"}]}, {"g": "חלבון נשא", "items": [{"k": "tt_carrier", "amt": "44 מק\"ג"}]}, {"g": "מייצבים", "items": [{"k": "sucrose", "amt": "באבקה"}, {"k": "trometamol", "amt": "באבקה"}]}, {"g": "מלחים ובופר", "items": [{"k": "nacl", "amt": "בממס"}]}, {"g": "ממס", "items": [{"k": "water", "amt": ""}]}], "src": [{"t": "Nimenrix, UK SmPC", "u": "https://www.medicines.org.uk/emc/product/4118/smpc"}, {"t": "EPAR, EMA", "u": "https://www.ema.europa.eu/en/medicines/human/EPAR/nimenrix"}, {"t": "מאגר התרופות של משרד הבריאות", "u": "https://israeldrugs.health.gov.il/"}]}], "SRC": {"audit_al_andersson": {"t": "Andersson et al., Ann Intern Med, 2025", "u": "https://doi.org/10.7326/ANNALS-25-00997"}, "audit_al_daley": {"t": "Daley et al., Academic Pediatrics, 2023", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10109516/"}, "audit_allergy_cdc": {"t": "CDC, Preventing and Managing Adverse Reactions", "u": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/preventing-managing-adverse-reactions.html"}, "audit_anaphylaxis": {"t": "Risk of anaphylaxis after vaccination in children and adults · J Allergy Clin Immunol, 2016", "u": "https://pubmed.ncbi.nlm.nih.gov/26452420/"}, "audit_clever": {"t": "Zar et al., NEJM, 2025, CLEVER", "u": "https://www.nejm.org/doi/full/10.1056/NEJMoa2502984"}, "audit_flu_egg_cdc": {"t": "CDC, Clinical Guidance for Seasonal Influenza Vaccine Safety", "u": "https://www.cdc.gov/flu/hcp/vax-summary/vaccine-safety.html"}, "audit_fluenz_ema": {"t": "EMA, Fluenz, EPAR", "u": "https://www.ema.europa.eu/en/medicines/human/EPAR/fluenz"}, "audit_pcv20_3": {"t": "Phase 3 Safety and Immunogenicity Study of a Three-dose Series of Twenty-valent Pneumococcal Conjugate Vaccine, 2024", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11090518/"}, "bmj_al_2026": {"t": "Doyon-Plourde et al., BMJ 2026;393:e088921", "u": "https://www.bmj.com/content/393/bmj-2025-088921"}, "cdc_rota_risk": {"t": "CDC, Rotavirus Vaccine Information Statement", "u": "https://www.cdc.gov/vaccines/hcp/current-vis/rotavirus.html"}, "mitkus2011": {"t": "Updated aluminum pharmacokinetics following infant exposures through diet and vaccination · Vaccine, 2011", "u": "https://pubmed.ncbi.nlm.nih.gov/22001122/"}, "v4_label_enflonsia": {"t": "Enflonsia, US prescribing information, סעיף 11", "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9004a92-40e8-4cdb-b22d-d07929f8fc3b"}, "v5_allergy": {"t": "CDC, Preventing and Managing Adverse Reactions", "u": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/preventing-managing-adverse-reactions.html"}, "v5_dtap_safety": {"t": "CDC, Diphtheria, Tetanus, and Pertussis Vaccine Safety", "u": "https://www.cdc.gov/vaccine-safety/vaccines/dtap-tdap.html"}, "v5_flu_gbs": {"t": "CDC, Guillain-Barré Syndrome and Flu Vaccine", "u": "https://www.cdc.gov/flu/vaccine-safety/guillainbarre.html"}, "v5_hbv_safety": {"t": "CDC, Pink Book, Hepatitis B", "u": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-10-hepatitis-b.html"}, "v5_hib_cdc": {"t": "CDC, Pink Book, Haemophilus influenzae", "u": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-8-haemophilus-influenzae.html"}, "v5_hpv9_vsd": {"t": "Near Real-Time Surveillance to Assess the Safety of the 9-Valent Human Papillomavirus Vaccine · Pediatrics, 2019", "u": "https://pubmed.ncbi.nlm.nih.gov/31740498/"}, "v5_hpv_poi": {"t": "Association Between Human Papillomavirus Vaccination and Primary Ovarian Insufficiency in a Nationwide Cohort · JAMA Netw Open, 2021", "u": "https://pubmed.ncbi.nlm.nih.gov/34436612/"}, "v5_ipv_cdc": {"t": "CDC, Pink Book, Poliomyelitis", "u": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-18-poliomyelitis.html"}, "v5_mmr_safety": {"t": "CDC, Pink Book, Measles", "u": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-13-measles.html"}, "v5_pcv_dna": {"t": "WHO GACVS, Porcine circoviruses and rotavirus vaccines, 2010", "u": "https://www.who.int/groups/global-advisory-committee-on-vaccine-safety/topics/rotavirus-vaccines/porcine-circoviruses"}, "v5_pert_review": {"t": "Zhang et al., Cochrane, 2014, CD001478", "u": "https://www.cochrane.org/evidence/CD001478_acellular-vaccines-preventing-whooping-cough-pertussis-children"}, "v5_rota_shedding": {"t": "RotaTeq, DailyMed, US prescribing information", "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aaf3b24e-85fd-43ee-b657-2ee4df312ec3"}, "v5_rubella_joints": {"t": "CDC, MMR Vaccine Safety", "u": "https://www.cdc.gov/vaccine-safety/vaccines/mmr.html"}, "v5_thimerosal": {"t": "Prenatal and infant exposure to thimerosal from vaccines and immunoglobulins and risk of autism · Pediatrics, 2010", "u": "https://pubmed.ncbi.nlm.nih.gov/20837594/"}, "v5_vzv_transmission": {"t": "Transmission of Vaccine-Strain Varicella-Zoster Virus: A Systematic Review · Pediatrics, 2019", "u": "https://pubmed.ncbi.nlm.nih.gov/31471448/"}, "v7_formaldehyde_fda": {"t": "Pharmacokinetic modeling as an approach to assessing the safety of residual formaldehyde in infant vaccines · Vaccine, 2013", "u": "https://pubmed.ncbi.nlm.nih.gov/23583892/"}}};
+const { CATS, STUDIES, INGREDIENTS, PRODUCTS } = DATA;
+const CAT_ORDER = ["antigen","carrier","adjuvant","stabilizer","preservative","buffer","solvent","residual","substrate","absent"];
+const SPOTS = [ {fx:0.34,fy:0.40}, {fx:0.66,fy:0.50}, {fx:0.30,fy:0.62}, {fx:0.68,fy:0.74}, {fx:0.44,fy:0.86} ];
+const BRAND = {}; PRODUCTS.forEach((p)=>{ BRAND[p.key] = p.brand; });
 
-// non-detailed excipients shown in the full list only
-const PLAIN = {
-  antigen_mmrv:{ he:"נגיפים מוחלשים (חצבת, חזרת, אדמת, אבעבועות)", role:"הרכיב הפעיל" },
-  antigen_dtap:{ he:"אנטיגנים (דיפתריה, טטנוס, שעלת)", role:"הרכיב הפעיל" },
-  antigen_ipv:{ he:"נגיפי פוליו מומתים (סוגים 1,2,3)", role:"הרכיב הפעיל" },
-  antigen_hib:{ he:"סוכר-חלבון של החיידק Hib", role:"הרכיב הפעיל" },
-  antigen_pcv:{ he:"סוכרי חיידק פנאומוקוק (מצומדים)", role:"הרכיב הפעיל" },
-  antigen_rota:{ he:"נגיף רוטה מוחלש", role:"הרכיב הפעיל" },
-  antigen_hepb:{ he:"חלבון פני נגיף צהבת B", role:"הרכיב הפעיל" },
-  antigen_hepa:{ he:"נגיף צהבת A מומת", role:"הרכיב הפעיל" },
-  antigen_hpv:{ he:"חלבוני מעטפת HPV (VLP)", role:"הרכיב הפעיל" },
-  antigen_flu:{ he:"חלבוני שפעת מפורקים (זני העונה)", role:"הרכיב הפעיל" },
-  antigen_acwy:{ he:"סוכרי מנינגוקוק A,C,W,Y (מצומדים)", role:"הרכיב הפעיל" },
-  albumin:{ he:"אלבומין אנושי", role:"מייצב" },
-  sorbitol:{ he:"סורביטול", role:"מייצב" },
-  phenoxyethanol:{ he:"2-פנוקסיאתנול", role:"חומר משמר" },
-  salts:{ he:"מלחים מאזנים (נתרן/אשלגן)", role:"איזון חומציות" },
-  water:{ he:"מים לזריקה", role:"ממס" },
-};
-
-const VACCINES = [
-  { key:"MMRV",  label:"המרובע · MMRV",     liquid:["#4fd6cb","#1fa79d"], ings:["gelatin","neomycin","sucrose"],
-    full:["antigen_mmrv","gelatin","sorbitol","neomycin","albumin","salts","water"] },
-  { key:"DTaP",  label:"המחומש · DTaP",     liquid:["#6f9be8","#3f63b8"], ings:["aluminum","formaldehyde","polysorbate"],
-    full:["antigen_dtap","aluminum","formaldehyde","polysorbate","salts","water"] },
-  { key:"IPV",   label:"פוליו · IPV",       liquid:["#57c4c9","#2b8f9a"], ings:["formaldehyde","neomycin"],
-    full:["antigen_ipv","formaldehyde","neomycin","phenoxyethanol","salts","water"] },
-  { key:"Hib",   label:"Hib",               liquid:["#e2a15a","#c9782f"], ings:["aluminum","sucrose"],
-    full:["antigen_hib","aluminum","sucrose","salts","water"] },
-  { key:"PCV",   label:"פנאומוקוק · PCV",   liquid:["#dd8a6f","#b45640"], ings:["aluminum","polysorbate"],
-    full:["antigen_pcv","aluminum","polysorbate","salts","water"] },
-  { key:"Rota",  label:"רוטה-וירוס",        liquid:["#c69a6a","#9c6b3e"], ings:["sucrose","polysorbate"],
-    full:["antigen_rota","sucrose","polysorbate","salts","water"] },
-  { key:"hepB",  label:"צהבת B",            liquid:["#67c99a","#2f9e6f"], ings:["aluminum","yeast"],
-    full:["antigen_hepb","aluminum","yeast","salts","water"] },
-  { key:"hepA",  label:"צהבת A",            liquid:["#e6b45a","#cf8a2f"], ings:["aluminum","formaldehyde"],
-    full:["antigen_hepa","aluminum","formaldehyde","polysorbate","salts","water"] },
-  { key:"HPV",   label:"HPV",               liquid:["#b58fe0","#8a5fc0"], ings:["aluminum","polysorbate","yeast"],
-    full:["antigen_hpv","aluminum","polysorbate","yeast","salts","water"] },
-  { key:"flu",   label:"שפעת",              liquid:["#f0c96a","#d79b3a"], ings:["formaldehyde","squalene","polysorbate","sucrose"],
-    full:["antigen_flu","formaldehyde","squalene","polysorbate","sucrose","salts","water"] },
-  { key:"ACWY",  label:"מנינגוקוק · ACWY",  liquid:["#c76f86","#9a1f3a"], ings:["sucrose"],
-    full:["antigen_acwy","sucrose","salts","water"] },
-];
-
-const SPOTS = [ {fx:0.34,fy:0.50}, {fx:0.66,fy:0.58}, {fx:0.30,fy:0.76}, {fx:0.68,fy:0.84}, {fx:0.50,fy:0.66} ];
+const _norm = (s)=>String(s||"").toLowerCase().replace(/[֑-ׇ]/g,"").replace(/[׳'"״`.,()\-]/g," ").replace(/\s+/g," ").trim();
+const _stripPre = (w)=> (w.length > 3 && /^[הובלמשכ]/.test(w)) ? w.slice(1) : w;
+const _HAY = {};
+Object.keys(INGREDIENTS).forEach((k)=>{ const v = INGREDIENTS[k]; _HAY[k] = _norm([v.he, v.en, v.alt, v.short, CATS[v.cat].he].join(" ")); });
+function _match(k, q){
+  const toks = _norm(q).split(" ").filter(Boolean);
+  if(!toks.length) return true;
+  const hay = _HAY[k];
+  return toks.every((t)=> hay.indexOf(t) >= 0 || hay.indexOf(_stripPre(t)) >= 0);
+}
+function _chipName(he){ return he.split(/[,(]/)[0].trim(); }
 
 class Component extends DCLogic {
   constructor(props){
     super(props);
-    this.state = { vaccine:"MMRV", activeKey:null, hoverKey:null, showMotionBtn:false };
+    this.state = { vaccine:PRODUCTS[0].key, activeKey:null, hoverKey:null, q:"", cat:"all" };
     this._targetTilt = 0; this._dispTilt = 0; this._t = 0; this._impulse = 0;
-    this._liquid = VACCINES[0].liquid;
+    this._liquid = PRODUCTS[0].liquid;
   }
 
   componentDidMount(){
-    const needsPermission = typeof DeviceOrientationEvent !== "undefined" &&
-      typeof DeviceOrientationEvent.requestPermission === "function";
-    if(needsPermission) this.setState({ showMotionBtn:true });
-    else if(window.DeviceOrientationEvent) this._attachOrientation();
+    try {
+      const h = decodeURIComponent((location.hash||"").slice(1));
+      if(h && PRODUCTS.some((p)=>p.key===h)){ this._liquid = PRODUCTS.find((p)=>p.key===h).liquid; this.setState({ vaccine:h }); }
+      else if(h && INGREDIENTS[h]) this.setState({ activeKey:h });
+    } catch(e){}
+    const needsPermission = typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function";
+    if(!needsPermission && window.DeviceOrientationEvent) this._attachOrientation();
 
     this._onMove = (e)=>{
       const st = this._stage; if(!st) return;
@@ -348,7 +422,6 @@ class Component extends DCLogic {
       this._targetTilt = Math.max(-1, Math.min(1, nx)) * 0.55;
     };
     window.addEventListener("mousemove", this._onMove);
-
     this._onTouch = (e)=>{
       const t = e.touches && e.touches[0]; if(!t) return;
       const st = this._stage; if(!st) return;
@@ -357,11 +430,11 @@ class Component extends DCLogic {
       this._targetTilt = Math.max(-1, Math.min(1, nx)) * 0.75;
     };
     window.addEventListener("touchmove", this._onTouch, { passive:true });
-
+    this._onKey = (e)=>{ if(e.key === "Escape" && this.state.activeKey) this.setState({ activeKey:null }); };
+    window.addEventListener("keydown", this._onKey);
     this._onResize = ()=>this._layout();
     window.addEventListener("resize", this._onResize);
     if(window.ResizeObserver && this._stage){ this._ro = new ResizeObserver(()=>this._layout()); this._ro.observe(this._stage); }
-
     this._startCanvas();
     requestAnimationFrame(()=>this._layout());
     setTimeout(()=>this._layout(), 120);
@@ -371,10 +444,8 @@ class Component extends DCLogic {
   componentDidUpdate(){
     if(this._prevVax !== this.state.vaccine){
       this._prevVax = this.state.vaccine;
-      const v = VACCINES.find((x)=>x.key===this.state.vaccine) || VACCINES[0];
-      this._liquid = v.liquid;
+      this._liquid = this._curVax().liquid;
       this._impulse = 0.9;
-      // gentle swap animation on the chips
       const st = this._stage;
       if(st){ st.querySelectorAll(".ing-chip-card").forEach((c)=>{ c.style.animation="none"; void c.offsetWidth; c.style.animation="ingSwap .42s cubic-bezier(.22,.61,.36,1)"; }); }
     }
@@ -384,36 +455,36 @@ class Component extends DCLogic {
     window.removeEventListener("mousemove", this._onMove);
     window.removeEventListener("touchmove", this._onTouch);
     window.removeEventListener("resize", this._onResize);
+    window.removeEventListener("keydown", this._onKey);
     if(this._orient) window.removeEventListener("deviceorientation", this._orient);
     if(this._ro) this._ro.disconnect();
     cancelAnimationFrame(this._raf);
   }
-
   _attachOrientation(){
     this._orient = (e)=>{ const g = (e.gamma || 0); this._targetTilt = Math.max(-1, Math.min(1, g/32)); };
     window.addEventListener("deviceorientation", this._orient);
   }
-  enableMotion(){
-    try {
-      DeviceOrientationEvent.requestPermission().then((res)=>{
-        if(res === "granted"){ this._attachOrientation(); this.setState({ showMotionBtn:false }); }
-      }).catch(()=>{});
-    } catch(e){}
-  }
 
-  _curVax(){ return VACCINES.find((x)=>x.key===this.state.vaccine) || VACCINES[0]; }
-  _curList(){ return this._curVax().ings.map((k)=>Object.assign({ key:k }, MASTER[k])); }
+  _curVax(){ return PRODUCTS.find((x)=>x.key===this.state.vaccine) || PRODUCTS[0]; }
+  _amtIn(p, k){
+    for(const gr of p.groups){ for(const it of gr.items){ if(it.k===k) return it.amt || "כן"; } }
+    return "";
+  }
+  _open(k){ this.setState({ activeKey:k, hoverKey:null }); }
+  _pickVax(key){
+    this.setState({ vaccine:key, hoverKey:null });
+    try { history.replaceState(null, "", "#"+key); } catch(e){}
+  }
 
   _layout(){
     const stage = this._stage, barrel = this._barrel, svg = this._svg;
     if(!stage || !barrel || !svg) return;
     const sr = stage.getBoundingClientRect(), br = barrel.getBoundingClientRect();
-    const list = this._curList();
-    list.forEach((g, i)=>{
-      const chip = stage.querySelector('.ing-chip[data-k="'+g.key+'"]');
-      const lead = svg.querySelector('line.ing-lead[data-k="'+g.key+'"]');
-      const ring = svg.querySelector('circle.ing-ring[data-k="'+g.key+'"]');
-      const core = svg.querySelector('circle.ing-core[data-k="'+g.key+'"]');
+    this._curVax().spot.forEach((k, i)=>{
+      const chip = stage.querySelector('.ing-chip[data-k="'+k+'"]');
+      const lead = svg.querySelector('line.ing-lead[data-k="'+k+'"]');
+      const ring = svg.querySelector('circle.ing-ring[data-k="'+k+'"]');
+      const core = svg.querySelector('circle.ing-core[data-k="'+k+'"]');
       if(!chip || !lead || !ring || !core) return;
       const cr = chip.getBoundingClientRect();
       const centerX = sr.width/2;
@@ -454,8 +525,7 @@ class Component extends DCLogic {
       for(let i=0;i<=steps;i++){
         const x=(W/steps)*i, p=i/steps;
         const wave = Math.sin(this._t*1.3 + p*6.4)*amp*0.5 + Math.sin(this._t*1.9 - p*3.1)*amp*0.18;
-        const y = base + (p-0.5)*slope + wave;
-        ctx.lineTo(x, y);
+        ctx.lineTo(x, base + (p-0.5)*slope + wave);
       }
       ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 3;
@@ -480,12 +550,12 @@ class Component extends DCLogic {
   }
 
   chipStyle(side, topPct){
-    const s = { position:"absolute", top:topPct+"%", transform:"translateY(-50%)", maxWidth:"200px",
+    const s = { position:"absolute", top:topPct+"%", transform:"translateY(-50%)", maxWidth:"210px",
       background:"none", border:"none", padding:0, cursor:"pointer", zIndex:4 };
     if(side==="right") s.right="0"; else s.left="0";
     return s;
   }
-  cardStyle(side, active){
+  cardStyle(active){
     return { display:"inline-flex", flexDirection:"row", alignItems:"center", gap:"10px",
       width:"auto", background:"var(--color-canvas)", border: active ? "1px solid var(--color-primary)" : "1px solid rgba(21,35,92,0.10)",
       borderRadius:"15px", padding:"11px 14px",
@@ -493,44 +563,66 @@ class Component extends DCLogic {
   }
 
   renderVals(){
-    const { vaccine, activeKey, hoverKey, showMotionBtn } = this.state;
-    const list = this._curList();
-    const n = list.length;
-    const curIngs = list.map((g, i)=>{
+    const { vaccine, activeKey, hoverKey, q, cat } = this.state;
+    const cur = this._curVax();
+    const n = cur.spot.length;
+    const curIngs = cur.spot.map((k, i)=>{
+      const v = INGREDIENTS[k];
       const side = (i % 2 === 0) ? "left" : "right";
       const topPct = n<=1 ? 46 : (8 + ((i + 0.5)/n) * 80);
-      const active = (activeKey===g.key || hoverKey===g.key);
-      return Object.assign({}, g, {
-        side, chipStyle:this.chipStyle(side, topPct), cardStyle:this.cardStyle(side, active),
-        leadStroke: (hoverKey===g.key) ? g.color : "rgba(21,35,92,0.22)",
-        leadWidth: (hoverKey===g.key) ? 2.2 : 1.3,
-        onOpen:()=>this.setState({ activeKey:g.key }),
-        onEnter:()=>this.setState({ hoverKey:g.key }),
-        onLeave:()=>this.setState({ hoverKey:null }),
-      });
+      const active = (activeKey===k || hoverKey===k);
+      return { key:k, he:v.he, short:(v.chip || _chipName(v.he)), role:CATS[v.cat].he, color:CATS[v.cat].color,
+        chipStyle:this.chipStyle(side, topPct), cardStyle:this.cardStyle(active),
+        leadStroke: (hoverKey===k) ? CATS[v.cat].color : "rgba(21,35,92,0.22)",
+        leadWidth: (hoverKey===k) ? 2.2 : 1.3,
+        onOpen:()=>this._open(k), onEnter:()=>this.setState({ hoverKey:k }), onLeave:()=>this.setState({ hoverKey:null }) };
     });
 
-    const fullList = this._curVax().full.map((k)=>{
-      const m = MASTER[k];
-      if(m){ return { he:m.he, role:m.role, dot:m.color, hasDetail:true, cls:"clickable", onClick:()=>this.setState({ activeKey:k }) }; }
-      const p = PLAIN[k] || { he:k, role:"" };
-      const isActive = /^antigen_/.test(k);
-      return { he:p.he, role:p.role, dot: isActive ? "#15235c" : "rgba(21,35,92,0.22)", hasDetail:false, cls:"", onClick:()=>{} };
+    const groups = cur.groups.map((gr)=>({ g:gr.g, rows: gr.items.map((it)=>{
+      const v = INGREDIENTS[it.k];
+      return { he:v.he, amt:it.amt, color:CATS[v.cat].color, onClick:()=>this._open(it.k) };
+    }) }));
+
+    const keys = Object.keys(INGREDIENTS);
+    const catChips = [{ key:"all", he:"הכול", color:"#c9d3e0" }].concat(CAT_ORDER.filter((c)=>keys.some((k)=>INGREDIENTS[k].cat===c)).map((c)=>({ key:c, he:CATS[c].he, color:CATS[c].color })))
+      .map((c)=>({ he:c.he, color:c.color, cls: cat===c.key ? "on" : "", pressed: cat===c.key ? "true" : "false", onClick:()=>this.setState({ cat:c.key }) }));
+    const azKeys = keys.filter((k)=> (cat==="all" || INGREDIENTS[k].cat===cat) && _match(k, q))
+      .sort((a,b)=> INGREDIENTS[a].he.localeCompare(INGREDIENTS[b].he, "he"));
+    const azList = azKeys.map((k)=>{
+      const v = INGREDIENTS[k]; const c = v.usedIn.length;
+      return { he:v.he, en:v.en, catHe:CATS[v.cat].he, color:CATS[v.cat].color,
+        cnt: c===0 ? "0" : (c===1 ? "תכשיר 1" : c+" תכשירים"), onClick:()=>this._open(k) };
     });
 
-    const active = activeKey ? Object.assign({ key:activeKey }, MASTER[activeKey]) : null;
+    let active = null;
+    if(activeKey && INGREDIENTS[activeKey]){
+      const v = INGREDIENTS[activeKey];
+      const studies = v.studies.map((id)=>{ const s = STUDIES[id];
+        return { cite: s.a + " " + s.y + " · " + s.j, kind:s.kind, kcls: /ביקורת/.test(s.kind) ? "crit" : "", f:s.f, t:s.t,
+          doiUrl:"https://doi.org/"+s.doi, pmUrl:"https://pubmed.ncbi.nlm.nih.gov/"+id+"/" }; });
+      const SRC = DATA.SRC || {}, refIds = [];
+      const clean = (t)=>String(t||"").replace(/\s*\[\[(\w+)\]\]/g, (m, id)=>{ if(refIds.indexOf(id) < 0) refIds.push(id); return ""; }).trim();
+      const why = clean(v.why), safe = clean(v.safe), stat = clean(v.stat), who = clean(v.who);
+      const refs = refIds.filter((id)=>SRC[id]).map((id)=>({ t:SRC[id].t, u:SRC[id].u || "#" }));
+      active = { he:v.he, en:v.en, catHe:CATS[v.cat].he, color:CATS[v.cat].color, why, safe, stat, who, refs, hasRefs: refs.length > 0,
+        amtHere: this._amtIn(cur, activeKey),
+        hasUses: v.usedIn.length > 0,
+        uses: v.usedIn.map((pk)=>({ brand:BRAND[pk], cls: pk===vaccine ? "cur" : "", onClick:()=>this._pickVax(pk) })),
+        studies, noStudies: studies.length === 0 && refs.length === 0 };
+    }
+
     return {
+      status: DATA.status, updated: DATA.updated,
       vaccine,
-      vaxOptions: VACCINES.map((v)=>({ key:v.key, label:v.label })),
-      onVaccine:(e)=>this.setState({ vaccine:e.target.value, activeKey:null, hoverKey:null }),
-      curIngs, fullList,
-      stageRef:(el)=>{ this._stage = el; },
-      barrelRef:(el)=>{ this._barrel = el; },
-      canvasRef:(el)=>{ this._canvas = el; },
-      svgRef:(el)=>{ this._svg = el; },
-      showMotionBtn, enableMotion:()=>this.enableMotion(),
-      isOpen: !!active, active,
-      close:()=>this.setState({ activeKey:null }),
+      vaxOptions: PRODUCTS.map((p)=>({ key:p.key, text:p.label + "\u200f · " + p.brand })),
+      onVaccine:(e)=>this._pickVax(e.target.value),
+      curIngs, groups, cur,
+      stageRef:(el)=>{ this._stage = el; }, barrelRef:(el)=>{ this._barrel = el; },
+      canvasRef:(el)=>{ this._canvas = el; }, svgRef:(el)=>{ this._svg = el; }, azRef:(el)=>{ this._az = el; },
+      ingCount: keys.length,
+      q, onQ:(e)=>this.setState({ q:e.target.value }), clearQ:()=>this.setState({ q:"" }),
+      catChips, azList, azEmpty: azList.length === 0,
+      isOpen: !!active, active: active || {}, close:()=>this.setState({ activeKey:null }),
     };
   }
 }

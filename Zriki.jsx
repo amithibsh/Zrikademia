@@ -1,4 +1,4 @@
-// Zriki — the Zrikademia mascot (navy+teal ampoule wizard). Final brand art lives in
+// Zriki - the Zrikademia mascot (navy+teal ampoule wizard). Final brand art lives in
 // zriki-trim.png (transparent padding trimmed so the character box centers visually).
 // Germ characters stay as simple palette-aware SVGs for illustration.
 
@@ -16,10 +16,10 @@ function Zriki({ size = 280, className = "" }) {
   );
 }
 
-// Abstract, childish pathogen characters — each gets a distinct body shape and a
+// Abstract, childish pathogen characters - each gets a distinct body shape and a
 // mean/angry face by default (these represent the threat). `mood="happy"` softens it.
 // This is the seed of the pathogen-character language (rubella, mumps, …) that the
-// product will expand — every pathogen its own creature.
+// product will expand - every pathogen its own creature.
 function Germ({ kind = "virus", size = 84, color = "var(--z-cyan)", mood = "angry" }) {
   const angry = mood === "angry";
   const ink = "#15235c";
@@ -59,7 +59,7 @@ function Germ({ kind = "virus", size = 84, color = "var(--z-cyan)", mood = "angr
     );
   }
   if (kind === "mentor") {
-    // friendly round companion (the doctor/mentor) — same face language, no spikes,
+    // friendly round companion (the doctor/mentor) - same face language, no spikes,
     // just a warm smile. Pass mood="happy".
     return (
       <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="מלווה">

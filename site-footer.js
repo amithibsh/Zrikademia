@@ -5,7 +5,7 @@
     ['טיקטוק', '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2 1.6 3.6 3.5 3.9v2.6c-1.3 0-2.5-.4-3.5-1.1v5.9c0 3-2.4 5.4-5.4 5.4S5.7 17.3 5.7 14.3c0-2.7 2-5 4.6-5.3v2.7a2.7 2.7 0 1 0 1.9 2.6V3z"/></svg>'],
   ];
   const socHtml = soc.map(([label, icon]) =>
-    '<span title="בקרוב" style="position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:8px 13px 8px 11px;color:rgba(234,241,246,0.45);background:rgba(255,255,255,0.03);overflow:hidden;">'
+    '<span title="בקרוב" style="position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:8px 13px 8px 32px;color:rgba(234,241,246,0.45);background:rgba(255,255,255,0.03);overflow:hidden;">'
     + icon + '<span style="font-size:13.5px;font-weight:700;">' + label + '</span>'
     + '<span style="position:absolute;top:5px;left:-20px;transform:rotate(-35deg);background:var(--color-primary);color:var(--color-on-primary);font-size:8.5px;font-weight:800;letter-spacing:0.5px;padding:2px 22px;box-shadow:0 1px 4px rgba(0,0,0,0.2);">בקרוב</span></span>'
   ).join('');
@@ -33,16 +33,16 @@
         + '<a href="landing.html" aria-label="זריקדמיה" style="width:64px;height:64px;border-radius:9999px;flex-shrink:0;border:2px solid var(--color-primary);background:var(--color-canvas,#fff) url(\'zriki-trim.png\') no-repeat 50% 13%;background-size:150%;box-shadow:0 4px 14px rgba(0,0,0,0.25);display:block;"></a>'
         + '<div>'
         + '<a href="landing.html" style="display:block;"><img src="assets/logo-zriki-navy.svg" alt="זריקדמיה" style="height:32px;width:auto;display:block;"></a>'
-        + '<p style="margin:6px 0 0;font-size:14.5px;opacity:0.75;">מדע חיסונים, בגובה העיניים — בשביל הילדים של כולנו.</p>'
+        + '<p style="margin:6px 0 0;font-size:14.5px;opacity:0.75;">מדע חיסונים, בגובה העיניים - בשביל הילדים של כולנו.</p>'
         + '</div></div>'
         + '<div style="display:flex;flex-direction:column;gap:16px;">'
         + '<div style="display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:600;">' + links + '</div>'
-        + '<div style="display:flex;gap:10px;flex-wrap:nowrap;">' + socHtml + '</div>'
+        + '<div style="display:flex;gap:10px;flex-wrap:wrap;">' + socHtml + '</div>'
         + '</div>'
         + '</div>'
         + '<div class="sf-bottom" style="max-width:1100px;margin:28px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.12);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:12.5px;opacity:0.6;">'
         + '<span>© 2026 זריקדמיה ·</span>'
-        + '<span style="display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(255,255,255,0.4);border-radius:9999px;padding:4px 12px;transform:rotate(-1deg);">'
+        + '<span style="display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(255,255,255,0.4);border-radius:9999px;padding:4px 12px;transform:rotate(-1deg);white-space:nowrap;flex-shrink:0;">'
         + '<span style="width:7px;height:7px;border-radius:9999px;background:var(--color-primary);"></span>קהילת מתנדבים בלתי תלויה</span>'
         + '</div>'
         + '</footer>';

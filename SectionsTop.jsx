@@ -1,4 +1,4 @@
-// Zrikademia — top sections: NavBar (with parent/volunteer toggle), Hero, CentralWidget.
+// Zrikademia - top sections: NavBar (with parent/volunteer toggle), Hero, CentralWidget.
 const DS = () => window.WiseDesignSystem_03c07a;
 
 // Segmented parent / volunteer toggle
@@ -82,7 +82,7 @@ const HERO = {
     eyebrow: "לרופאים, סטודנטים, אפידמיולוגים ואימונולוגים",
     lines: ["אנחנו מאמינים", "שהידע שלכם", "יכול להציל ילד/ה."],
     accent: "יכול להציל ילד/ה.",
-    body: ["התנדבו ללוות הורים מתלבטים — באמפתיה, בכבוד ובלי שיפוטיות.", "בואו להיות חלק מקהילה שמושתתת על מדע מבוסס ראיות, קהילה תומכת ומרכז מידע מתפתח."],
+    body: ["התנדבו ללוות הורים מתלבטים - באמפתיה, בכבוד ובלי שיפוטיות.", "בואו להיות חלק מקהילה שמושתתת על מדע מבוסס ראיות, קהילה תומכת ומרכז מידע מתפתח."],
     cta: "להצטרף כמתנדבים", sub: "אמנת המתנדב", ctaHref: "volunteer-apply.dc.html", subHref: "#charter",
   },
 };
@@ -205,7 +205,7 @@ function Hero({ mode }) {
           </div>
         </div>
 
-        {/* mascot (left in RTL) — scales to the full copy height */}
+        {/* mascot (left in RTL) - scales to the full copy height */}
         <div style={{ flex: "1 1 420px", minWidth: 260, display: "flex", justifyContent: "center", alignItems: "center", position: "relative" }}>
           <window.Zriki size={440} className="bob" />
           {mode === "parent" && <QuestionBubbles />}
@@ -215,7 +215,7 @@ function Hero({ mode }) {
   );
 }
 
-// Premise band — the first, prominent statement of what Zrikademia is, so the
+// Premise band - the first, prominent statement of what Zrikademia is, so the
 // site's dual value prop (evidence-based info + human guidance) is clear up front.
 function Premise() {
   return (
@@ -229,11 +229,11 @@ function Premise() {
         </span>
         <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 900, color: "#fff",
           fontSize: "clamp(28px, 4.4vw, 52px)", lineHeight: 1.14, letterSpacing: "-1px", margin: 0 }}>
-          מערכת מידע מפורטת ו<span style={{ color: "var(--color-primary)" }}>מבוססת ראיות</span> — ולצידה, <span style={{ color: "var(--color-primary)" }}>ליווי אישי</span>.
+          מערכת מידע מפורטת ו<span style={{ color: "var(--color-primary)" }}>מבוססת ראיות</span> - ולצידה, <span style={{ color: "var(--color-primary)" }}>ליווי אישי</span>.
         </h2>
         <p style={{ fontSize: "clamp(17px, 2.2vw, 22px)", lineHeight: 1.6, color: "var(--color-canvas-soft)",
           margin: "20px auto 0", maxWidth: 730 }}>
-          על ידי אנשי מקצוע — רופאים, אפידמיולוגים, אימונולוגים וסטודנטים לרפואה — שמחכים לענות לכם על כל שאלה, בגובה העיניים.
+          על ידי אנשי מקצוע - רופאים, אפידמיולוגים, אימונולוגים וסטודנטים לרפואה - שמחכים לענות לכם על כל שאלה, בגובה העיניים.
         </p>
       </div>
     </section>
