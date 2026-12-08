@@ -5,7 +5,7 @@
     ['טיקטוק', '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2 1.6 3.6 3.5 3.9v2.6c-1.3 0-2.5-.4-3.5-1.1v5.9c0 3-2.4 5.4-5.4 5.4S5.7 17.3 5.7 14.3c0-2.7 2-5 4.6-5.3v2.7a2.7 2.7 0 1 0 1.9 2.6V3z"/></svg>'],
   ];
   const socHtml = soc.map(([label, icon]) =>
-    '<span title="בקרוב" style="position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:8px 13px 8px 32px;color:rgba(234,241,246,0.45);background:rgba(255,255,255,0.03);overflow:hidden;">'
+    '<span title="בקרוב" style="position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:8px 13px 8px 32px;color:rgba(234,241,246,0.82);background:rgba(255,255,255,0.03);overflow:hidden;">'
     + icon + '<span style="font-size:13.5px;font-weight:700;">' + label + '</span>'
     + '<span style="position:absolute;top:5px;left:-20px;transform:rotate(-35deg);background:var(--color-primary);color:var(--color-on-primary);font-size:8.5px;font-weight:800;letter-spacing:0.5px;padding:2px 22px;box-shadow:0 1px 4px rgba(0,0,0,0.2);">בקרוב</span></span>'
   ).join('');
@@ -14,7 +14,9 @@
     ['landing.html#how', 'איך זה עובד'],
     ['volunteers.dc.html', 'מתנדבים'],
     ['terms.dc.html', 'תנאי שימוש'],
+    ['accessibility.dc.html', 'הצהרת נגישות'],
     ['contact.dc.html', 'צרו קשר'],
+    ['sitemap.dc.html', 'מפת האתר'],
   ].map(([h, l]) => '<a href="' + h + '" style="text-decoration:none;color:var(--color-canvas-soft);opacity:0.8;">' + l + '</a>').join('');
 
   class SiteFooter extends HTMLElement {
@@ -24,7 +26,7 @@
       this.setAttribute('dir', 'rtl');
       this.style.display = 'block';
       this.attachShadow({ mode: 'open' }).innerHTML =
-        '<style>:host{display:block;direction:rtl;text-align:right}a{text-decoration:none}'
+        '<style>:host{display:block;direction:rtl;text-align:right}a{text-decoration:none}a:focus-visible{outline:3px solid #2bc4ba;outline-offset:2px;border-radius:4px}'
         + '@media(max-width:600px){.sf-top{flex-direction:column !important;text-align:center}.sf-brand{flex-direction:column;text-align:center}.sf-bottom{justify-content:center !important}}'
         + '</style>'
         + '<footer style="background:var(--color-ink,#15235c);color:var(--color-canvas-soft,#eaf1f6);padding:56px 28px;font-family:var(--font-sans,Heebo,sans-serif);">'

@@ -210,7 +210,7 @@ function Footer() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={{ display: "flex", gap: 22, flexWrap: "wrap", fontSize: 14, fontWeight: 600 }}>
-            {[["איך זה עובד", "#how"], ["מתנדבים", "volunteers.dc.html"], ["תנאי שימוש", "terms.dc.html"], ["צרו קשר", "contact.dc.html"]].map(([l, href]) => (
+            {[["איך זה עובד", "#how"], ["מתנדבים", "volunteers.dc.html"], ["תנאי שימוש", "terms.dc.html"], ["הצהרת נגישות", "accessibility.dc.html"], ["צרו קשר", "contact.dc.html"], ["מפת האתר", "sitemap.dc.html"]].map(([l, href]) => (
               <a key={l} href={href} style={{ textDecoration: "none", color: "var(--color-canvas-soft)", opacity: 0.8 }}>{l}</a>
             ))}
           </div>
@@ -303,7 +303,7 @@ function SocialRow() {
       {socials.map(([label, icon]) => (
         <span key={label} title="בקרוב" style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 7,
           border: "1px solid rgba(255,255,255,0.18)", borderRadius: 12, padding: "8px 13px 8px 32px",
-          color: "rgba(234,241,246,0.45)", background: "rgba(255,255,255,0.03)", overflow: "hidden" }}>
+          color: "rgba(234,241,246,0.82)", background: "rgba(255,255,255,0.03)", overflow: "hidden" }}>
           {icon}
           <span style={{ fontSize: 13.5, fontWeight: 700 }}>{label}</span>
           <span style={{ position: "absolute", top: 5, left: -20, transform: "rotate(-35deg)",

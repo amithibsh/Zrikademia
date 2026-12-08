@@ -3,12 +3,8 @@
 const DSM = () => window.WiseDesignSystem_03c07a;
 
 const MENTORS = [
-  { name: "ד״ר נועה לביא", role: "רופאת ילדים · 12 שנות ניסיון", langs: ["עברית", "אנגלית"],
-    topics: ["safety", "schedule", "side"], line: "אמא בעצמי. אני מבינה את ההתלבטות - בואו נדבר עליה ברוגע." },
-  { name: "ד״ר אמיר חדאד", role: "אפידמיולוג · בריאות הציבור", langs: ["עברית", "ערבית"],
-    topics: ["fakenews", "ethics", "safety"], line: "אני אוהב לפרק מידע מבלבל לחתיכות קטנות והגיוניות." },
-  { name: "מיכל רוזן", role: "סטודנטית שנה ו׳ לרפואה", langs: ["עברית", "רוסית"],
-    topics: ["side", "schedule", "fakenews"], line: "שאלות זה דבר טוב. אין שאלה טיפשית, באמת." },
+  { name: "ד״ר עמית היבש", role: "רופא · מייסד זריקדמיה", langs: ["עברית", "אנגלית"],
+    topics: ["safety", "schedule", "side", "fakenews", "ethics"], line: "הקמתי את זריקדמיה כדי שלכל הורה תהיה כתובת לשאלות על חיסונים." },
 ];
 
 const TOPICS = [

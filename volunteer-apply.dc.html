@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="he" dir="rtl">
 <head>
+<title>הצטרפות מתנדבים - זריקדמיה</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<link rel="stylesheet" href="a11y.css">
+<script src="a11y.js"></script>
 </head>
 <body>
 <template id="__bundler_thumbnail" data-bg-color="#15235c">
@@ -26,7 +29,8 @@
   a{color:inherit;}
   .va-input:focus,.va-ta:focus{outline:none;border-color:var(--color-primary) !important;}
   .va-chip{transition:all .14s ease;}
-  @media (max-width: 760px){ .va-grid{ grid-template-columns:1fr !important; } .va-two{ grid-template-columns:1fr !important; } }
+  @media (max-width: 760px){ .va-grid{ grid-template-columns:minmax(0,1fr) !important; } .va-two{ grid-template-columns:minmax(0,1fr) !important; } }
+  @media (max-width: 420px){ main.va-grid{ padding:16px 12px 48px !important; } }
 </style>
 </helmet>
 
@@ -153,7 +157,7 @@
             </div>
           </sc-for>
         </div>
-        <p style="margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--color-canvas-soft);opacity:0.6;">* נוסח מקוצר. <a href="charter.dc.html" style="color:var(--color-primary);font-weight:700;">לנוסח המלא והרשמי</a>.</p>
+        <p style="margin:14px 0 0;font-size:12.5px;line-height:1.55;color:rgba(234,241,246,0.8);">* נוסח מקוצר. <a href="charter.dc.html" style="color:#2bc4ba;font-weight:700;">לנוסח המלא והרשמי</a>.</p>
       </div>
       <div style="background:var(--color-primary-pale);border-radius:20px;padding:18px 20px;">
         <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--color-ink-deep); text-align: center">אין צורך בהתחייבות. גם שעה אחת עושה הבדל אמיתי למשפחה מתלבטת.</p>

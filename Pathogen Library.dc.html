@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="he" dir="rtl">
 <head>
+<title>ספריית המחלות והחיסונים - זריקדמיה</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<link rel="stylesheet" href="a11y.css">
+<script src="a11y.js"></script>
 </head>
 <body>
 <template id="__bundler_thumbnail" data-bg-color="#15235c">
@@ -92,8 +95,8 @@
       </div>
       <div style="display:flex;min-width:max-content;align-items:flex-start;">
         <sc-for list="{{ timeline }}" as="st" hint-placeholder-count="9">
-          <div onClick="{{ st.onClick }}" style="display:flex;flex-direction:column;align-items:center;gap:9px;padding:2px 8px;min-width:104px;cursor:pointer;">
-            <div style="{{ st.labelStyle }}">{{ st.label }}</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:9px;padding:2px 8px;min-width:104px;">
+            <button type="button" onClick="{{ st.onClick }}" aria-pressed="{{ st.selected }}" style="{{ st.labelStyle }}">{{ st.label }}</button>
             <div style="position:relative;width:100%;height:18px;display:flex;align-items:center;justify-content:center;">
               <sc-if value="{{ st.isFirst }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:50%;left:0;width:50%;height:3px;background:transparent;"></div></sc-if>
               <sc-if value="{{ st.notFirst }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;top:50%;left:50%;width:50%;height:3px;transform:translateY(-50%);background:rgba(21,35,92,0.10);"></div></sc-if>
@@ -190,6 +193,69 @@
           </div>
 
           <div class="z-detail-body" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+            <sc-if value="{{ v2.hasTop }}" hint-placeholder-val="{{ false }}">
+              <div class="z-v2-top" style="display:flex;flex-direction:column;gap:12px;margin-bottom:6px;">
+                <sc-for list="{{ v2.top }}" as="b" hint-placeholder-count="2">
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <sc-if value="{{ b.hasTopLabel }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--color-ink);">{{ b.topLabel }}</span>
+                    </sc-if>
+                        <sc-if value="{{ b.isEvidence }}" hint-placeholder-val="{{ false }}">
+                          <div class="z-v2-ev" style="display:grid;grid-template-columns:{{ b.evCols }};gap:12px;align-items:stretch;">
+                            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--color-canvas-soft);border-radius:16px;padding:14px 18px;">
+                              <span style="font-size:11.5px;font-weight:800;color:#0B5A55;background:var(--color-primary-pale);border-radius:9999px;padding:3px 10px;">{{ b.metricHe }}</span>
+                              <div style="position:relative;width:96px;height:96px;">
+                                <svg width="96" height="96" viewBox="0 0 100 100" style="transform:rotate(-90deg);" aria-hidden="true">
+                                  <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(21,35,92,0.10)" stroke-width="9"></circle>
+                                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-primary)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="{{ b.ringOffset }}"></circle>
+                                </svg>
+                                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:{{ b.effFs }};color:var(--color-ink);" dir="ltr">{{ b.effText }}</div>
+                              </div>
+                              <div style="font-size:12.5px;font-weight:700;color:var(--color-ink-deep);text-align:center;max-width:{{ b.labW }};line-height:1.45;">{{ b.effLabel }}<button type="button" class="z-cite" onClick="{{ b.cite.onClick }}" onMouseEnter="{{ b.cite.onEnter }}" onMouseLeave="{{ b.cite.onLeave }}" aria-label="{{ b.cite.aria }}">{{ b.cite.n }}</button></div>
+                            </div>
+                            <sc-if value="{{ b.hasStudied }}" hint-placeholder-val="{{ true }}">
+                            <div style="display:flex;flex-direction:column;justify-content:center;gap:4px;background:var(--color-ink);border-radius:16px;padding:16px 20px;">
+                              <span style="font-size:12.5px;font-weight:700;letter-spacing:0.3px;color:var(--color-primary);">המדגם במחקר הזה</span>
+                              <span style="display:flex;align-items:flex-start;gap:2px;"><span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;color:#fff;">{{ b.studied }}</span><button type="button" class="z-cite" onClick="{{ b.studiedCite.onClick }}" onMouseEnter="{{ b.studiedCite.onEnter }}" onMouseLeave="{{ b.studiedCite.onLeave }}" aria-label="{{ b.studiedCite.aria }}">{{ b.studiedCite.n }}</button></span>
+                              <span style="font-size:13.5px;line-height:1.45;color:var(--color-canvas-soft);">{{ b.studiedLabel }}</span>
+                            </div>
+                            </sc-if>
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ false }}">
+                          <p style="margin:0;font-size:16px;line-height:1.75;color:var(--color-body);"><sc-for list="{{ b.segs }}" as="sg" hint-placeholder-count="3"><sc-if value="{{ sg.isText }}" hint-placeholder-val="{{ true }}"><span>{{ sg.t }}</span></sc-if><sc-if value="{{ sg.isBold }}" hint-placeholder-val="{{ false }}"><strong style="color:var(--color-ink);font-weight:800;">{{ sg.t }}</strong></sc-if><sc-if value="{{ sg.isCite }}" hint-placeholder-val="{{ false }}"><button type="button" class="z-cite" onClick="{{ sg.onClick }}" onMouseEnter="{{ sg.onEnter }}" onMouseLeave="{{ sg.onLeave }}" aria-label="{{ sg.aria }}">{{ sg.n }}</button></sc-if></sc-for></p>
+                        </sc-if>
+                        <sc-if value="{{ b.isNote }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;gap:10px;align-items:flex-start;background:var(--color-canvas-soft);border-inline-start:4px solid var(--color-primary);border-radius:12px;padding:12px 14px;">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                            <p style="margin:0;font-size:15px;line-height:1.7;color:var(--color-ink-deep);"><sc-for list="{{ b.segs }}" as="sg" hint-placeholder-count="3"><sc-if value="{{ sg.isText }}" hint-placeholder-val="{{ true }}"><span>{{ sg.t }}</span></sc-if><sc-if value="{{ sg.isBold }}" hint-placeholder-val="{{ false }}"><strong style="color:var(--color-ink);font-weight:800;">{{ sg.t }}</strong></sc-if><sc-if value="{{ sg.isCite }}" hint-placeholder-val="{{ false }}"><button type="button" class="z-cite" onClick="{{ sg.onClick }}" onMouseEnter="{{ sg.onEnter }}" onMouseLeave="{{ sg.onLeave }}" aria-label="{{ sg.aria }}">{{ sg.n }}</button></sc-if></sc-for></p>
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ b.isResearch }}" hint-placeholder-val="{{ false }}">
+                          <div style="background:var(--color-ink);color:#fff;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;">
+                            <span style="font-size:12.5px;font-weight:700;color:var(--color-primary);">{{ b.rTitle }}</span>
+                            <span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;">{{ b.rHead }}</span>
+                            <span style="font-size:14px;font-weight:700;line-height:1.45;color:var(--color-canvas-soft);">{{ b.rLabel }}</span>
+                            <p style="margin:4px 0 0;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,0.82);">{{ b.rContext }}</p>
+                            <button type="button" onClick="{{ b.rToggle }}" style="align-self:flex-start;margin-top:6px;cursor:pointer;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:9999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;">{{ b.rToggleLabel }}</button>
+                            <sc-if value="{{ b.rOpen }}" hint-placeholder-val="{{ false }}">
+                              <ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;">
+                                <sc-for list="{{ b.rStudies }}" as="rs" hint-placeholder-count="3">
+                                  <li style="background:rgba(255,255,255,0.06);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;">
+                                    <div dir="auto" style="font-weight:700;">{{ rs.title }}</div>
+                                    <div style="color:rgba(255,255,255,0.72);">{{ rs.meta }}</div>
+                                    <sc-if value="{{ rs.hasMeaning }}" hint-placeholder-val="{{ true }}"><div style="margin-top:2px;">{{ rs.meaning }}</div></sc-if>
+                                    <sc-if value="{{ rs.hasUrl }}" hint-placeholder-val="{{ true }}"><a href="{{ rs.url }}" target="_blank" rel="noopener" style="color:var(--color-primary);font-weight:700;font-size:12.5px;">למקור</a></sc-if>
+                                  </li>
+                                </sc-for>
+                              </ul>
+                            </sc-if>
+                          </div>
+                        </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
             <sc-for list="{{ v2.sections }}" as="sec" hint-placeholder-count="3">
               <div style="border:1px solid rgba(21,35,92,0.08);border-radius:18px;overflow:hidden;background:var(--color-canvas);">
                 <button type="button" class="z-v2-acc" onClick="{{ sec.onToggle }}" aria-expanded="{{ sec.open }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;border:none;background:transparent;padding:15px 18px;text-align:start;">
@@ -433,7 +499,7 @@
       <div dir="auto" style="font-size:12.5px;color:var(--color-mute);margin-top:3px;">{{ v2pop.meta }}<sc-if value="{{ v2pop.hasN }}" hint-placeholder-val="{{ false }}"><span> · {{ v2pop.n2 }}</span></sc-if></div>
       <sc-if value="{{ v2pop.hasEn }}" hint-placeholder-val="{{ false }}">
         <div style="font-size:11px;font-weight:700;color:var(--color-mute);margin:12px 0 3px;">ציטוט מהמחקר</div>
-        <div dir="ltr" style="font-size:13px;line-height:1.6;color:var(--color-ink);font-style:italic;text-align:left;">"{{ v2pop.quoteEn }}"</div>
+        <div dir="ltr" lang="en" style="font-size:13px;line-height:1.6;color:var(--color-ink);font-style:italic;text-align:left;">"{{ v2pop.quoteEn }}"</div>
       </sc-if>
       <sc-if value="{{ v2pop.hasHe }}" hint-placeholder-val="{{ true }}">
       <div style="font-size:11px;font-weight:700;color:var(--color-mute);margin:12px 0 3px;">{{ v2pop.heLabel }}</div>
@@ -472,7 +538,7 @@ const DATA = [
   { name:"influenza", he:"שפעת", vaccine:"שפעת", kind:"virus", color:"#6a86d6", tag:"נגיף נשימתי, חיסון שנתי" },
   { name:"rsv", he:"RSV", vaccine:"RSV", kind:"virus", color:"#46a35e", tag:"הגורם המוביל לאשפוז תינוקות בחורף" },
   { name:"pertussis", he:"שעלת", vaccine:"DTaP", kind:"bact", color:"#5b7a99", tag:"שיעול שמקשה לנשום" },
-  { name:"diphtheria", he:"דיפתריה", vaccine:"DTaP", kind:"bact", color:"#8089a0", tag:"קרום בגרון שעלול להקשות על הנשימה" },
+  { name:"diphtheria", he:"דיפתריה", vaccine:"DTaP", kind:"bact", color:"#5c6785", tag:"קרום בגרון שעלול להקשות על הנשימה" },
   { name:"tetanus", he:"צפדת", vaccine:"DTaP", kind:"bact", color:"#b5651d", tag:"התכווצויות שרירים בעקבות זיהום בפצע" },
   { name:"hib", he:"Hib", vaccine:"Hib", kind:"bact", color:"#e8843a", tag:"דלקת קרום המוח בתינוקות" },
   { name:"pneumococcus", he:"פנאומוקוק", vaccine:"PCV", kind:"bact", color:"#a23a4a", tag:"דלקות ריאות ואוזניים" },
@@ -514,6 +580,8 @@ class Component extends DCLogic {
     };
     this._onScrollClose = ()=>{ if(this.state.v2cite && !(window.innerWidth < 640)) this.setState({ v2cite:null }); };
     document.addEventListener("mousedown", this._onDocDown);
+    this._onKey = (e)=>{ if(e.key === "Escape" && this.state.v2cite) this.setState({ v2cite:null }); };
+    document.addEventListener("keydown", this._onKey);
     window.addEventListener("scroll", this._onScrollClose, { passive:true });
     // deep-link: open a specific pathogen from the hub (e.g. …#measles)
     try {
@@ -653,7 +721,7 @@ class Component extends DCLogic {
   }
   tlLabelStyle(sel){
     return { fontFamily:"var(--font-display)", fontWeight:700, fontSize:"13.5px", whiteSpace:"nowrap",
-      transition:"color .35s ease", color: sel ? "#0b5a55" : "#8089a0" };
+      transition:"color .35s ease", color: sel ? "#0b5a55" : "#5c6785", background:"none", border:"none", padding:"2px 6px", borderRadius:"8px", cursor:"pointer" };
   }
   tlDotStyle(sel){
     return { position:"relative", zIndex:1, width: sel ? "16px" : "11px", height: sel ? "16px" : "11px",
@@ -692,7 +760,8 @@ class Component extends DCLogic {
     const add = (id)=>{ if(id && !seen[id]){ seen[id] = order.length + 1; order.push(id); } };
     const scan = (s)=>{ if(typeof s !== "string") return; const re = /\[\[(\w+)\]\]/g; let m; while((m = re.exec(s))) add(m[1]); };
     scan(p.summary); (p.stats||[]).forEach((s)=>{ if(!s.hidden) add(s.c); });
-    ["disease","vaccine"].forEach((tab)=>{ (p[tab]||[]).forEach((sec)=>{ (sec.blocks||[]).forEach((b)=>{
+    ["disease","vaccine"].forEach((tab)=>{ if(tab === "vaccine") (p.vaccine||[]).forEach((sec)=>(sec.blocks||[]).forEach((b)=>{ if(b.t === "evidence"){ add(b.c); add(b.studiedC); } else if(sec.id === "eff"){ scan(b.x); if(b.c) add(b.c); } }));
+      (p[tab]||[]).forEach((sec)=>{ (sec.blocks||[]).forEach((b)=>{
       scan(b.x); if(b.c) add(b.c); if(b.studiedC) add(b.studiedC);
       (b.items||[]).forEach((it)=>{ if(typeof it === "string") scan(it); else { scan(it.x); scan(it.a); } });
       (b.rows||[]).forEach((r)=>{ scan(r.sick); scan(r.vax); });
@@ -757,10 +826,7 @@ class Component extends DCLogic {
         background: rare ? "#e8ebf2" : (mid ? "#fff1d6" : "var(--color-primary-pale)"),
         color: rare ? "#3d4766" : (mid ? "#7a4a00" : "#0B5A55") };
     };
-    this._rcDone = false;
-    const vsecs = p.vaccine || [];
-    const evSec = vsecs.filter((x)=>(x.blocks||[]).some((y)=>y.t === "evidence"));
-    const rcSec = ((evSec.find((x)=>x.id === "eff" || x.id === "infant") || evSec[0] || vsecs[1] || vsecs[0] || {}).id);
+    const top = [];
     const sections = (p[tab]||[]).map((sec)=>{
       const key = name + ":" + tab + ":" + sec.id;
       const open = !!this.state.v2open[key];
@@ -784,13 +850,20 @@ class Component extends DCLogic {
         });
         return v;
       });
-      if(tab === "vaccine" && p.research && !this._rcDone && sec.id === rcSec){
-        const ei = blocks.findIndex((x)=>x.isEvidence);
-        this._rcDone = true; blocks.splice(ei >= 0 ? ei + 1 : blocks.length, 0, this._v2research(p.research, data.studies || {}, name));
+      const effSec = tab === "vaccine" && sec.id === "eff";
+      if(tab === "vaccine"){
+        if(effSec){ blocks.forEach((x, i)=>{ x.topLabel = i === 0 ? sec.title : ""; x.topEv = x.isEvidence; top.push(x); }); }
+        else blocks.filter((x)=>x.isEvidence).forEach((x)=>{ x.topLabel = sec.title; x.topEv = true; top.push(x); });
       }
-      return { title:sec.title, open, blocks, iconStyle:this.faqIconStyle(open),
+      return { title:sec.title, open, blocks: effSec ? [] : (tab === "vaccine" ? blocks.filter((x)=>!x.isEvidence) : blocks), iconStyle:this.faqIconStyle(open),
         onToggle:()=>this.setState((s)=>({ v2open: Object.assign({}, s.v2open, { [key]: !open }) })) };
     });
+    const visSections = sections.filter((x)=>x.blocks.length > 0);
+    if(tab === "vaccine"){
+      if(top.filter((x)=>x.topEv).length < 2) top.forEach((x)=>{ if(x.topEv) x.topLabel = ""; });
+      if(p.research) top.push(this._v2research(p.research, data.studies || {}, name));
+    }
+    top.forEach((x)=>{ x.hasTopLabel = !!x.topLabel; });
     const sources = order.map((id)=>{
       const c = C[id] || {};
       const meta = [c.journal, (c.year && String(c.title||"").indexOf(String(c.year)) < 0) ? c.year : ""].filter(Boolean).join(", ");
@@ -825,7 +898,7 @@ class Component extends DCLogic {
       isV2:true, v2Loading:false, v2Failed:false,
       v2:{ badge:p.badge || "", summary:S(p.summary),
         stats:(p.stats||[]).filter((s)=>!s.hidden).map((s)=>({ v:s.v, l:s.l, fs: String(s.v).length > 9 ? "20px" : "26px", cite:this._v2citeObj(s.c, num, name) })),
-        sections, sources, sourceCount:sources.length, isVaccineTab: tab === "vaccine" },
+        sections: visSections, top, hasTop: top.length > 0, sources, sourceCount:sources.length, isVaccineTab: tab === "vaccine" },
       v2popOpen:popOpen, v2pop:pop, v2popStyle:popStyle,
       v2popEnter:()=>{ this._v2over = true; clearTimeout(this._v2t); },
       v2popLeave:()=>{ this._v2over = false; this._v2leave(); },
@@ -879,8 +952,8 @@ class Component extends DCLogic {
       return {
         key:st.key, label:st.label, isFirst:i === 0, isLast:i === SCHED.length - 1,
         notFirst:(i !== 0) && !isRecur, notLast:(i !== SCHED.length - 1) && !nextRecur,
-        recurring:isRecur, notRecurring:!isRecur, recurColor: stageSel ? "#2bc4ba" : "#8089a0",
-        labelStyle:this.tlLabelStyle(stageSel), dotStyle:this.tlDotStyle(stageSel),
+        recurring:isRecur, notRecurring:!isRecur, recurColor: stageSel ? "#2bc4ba" : "#5c6785",
+        labelStyle:this.tlLabelStyle(stageSel), dotStyle:this.tlDotStyle(stageSel), selected: stageSel ? "true" : "false",
         onClick:()=>this.selectAge(st.key),
         chips: st.vax.map((v)=>{
           const hl = (age !== "all" && st.key === age) || (vaccine !== "all" && v === vaccine);

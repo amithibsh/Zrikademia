@@ -227,10 +227,10 @@ function Premise() {
           border: "1px solid rgba(43,196,186,0.28)", padding: "6px 15px", borderRadius: 9999, marginBottom: 22 }}>
           זריק... מה?
         </span>
-        <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 900, color: "#fff",
+        <p style={{ fontFamily: "var(--font-display)", fontWeight: 900, color: "#fff",
           fontSize: "clamp(28px, 4.4vw, 52px)", lineHeight: 1.14, letterSpacing: "-1px", margin: 0 }}>
           מערכת מידע מפורטת ו<span style={{ color: "var(--color-primary)" }}>מבוססת ראיות</span> - ולצידה, <span style={{ color: "var(--color-primary)" }}>ליווי אישי</span>.
-        </h2>
+        </p>
         <p style={{ fontSize: "clamp(17px, 2.2vw, 22px)", lineHeight: 1.6, color: "var(--color-canvas-soft)",
           margin: "20px auto 0", maxWidth: 730 }}>
           על ידי אנשי מקצוע - רופאים, אפידמיולוגים, אימונולוגים וסטודנטים לרפואה - שמחכים לענות לכם על כל שאלה, בגובה העיניים.

@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="he" dir="rtl">
 <head>
+<title>מרכז המידע - זריקדמיה</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<link rel="stylesheet" href="a11y.css">
+<script src="a11y.js"></script>
 </head>
 <body>
 <template id="__bundler_thumbnail" data-bg-color="#15235c">
@@ -59,12 +62,12 @@
   <!-- terms gate -->
   <sc-if value="{{ showGate }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed;inset:0;z-index:100;background:rgba(11,17,40,0.55);display:flex;align-items:center;justify-content:center;padding:20px;">
-      <div style="background:var(--color-canvas);border-radius:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:clamp(24px,4vw,32px);box-shadow:0 30px 70px rgba(11,17,40,0.4);">
+      <div role="dialog" aria-modal="true" aria-labelledby="ic-gate-title" style="background:var(--color-canvas);border-radius:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:clamp(24px,4vw,32px);box-shadow:0 30px 70px rgba(11,17,40,0.4);">
         <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px;">
           <span style="flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:var(--color-primary-pale);display:flex;align-items:center;justify-content:center;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
           </span>
-          <h2 style="font-family:var(--font-display);font-weight:900;font-size:clamp(22px,3.2vw,26px);line-height:1.1;margin:0;color:var(--color-ink);">רגע לפני שנכנסים</h2>
+          <h2 id="ic-gate-title" style="font-family:var(--font-display);font-weight:900;font-size:clamp(22px,3.2vw,26px);line-height:1.1;margin:0;color:var(--color-ink);">רגע לפני שנכנסים</h2>
         </div>
         <p style="margin:0 0 14px;font-size:16px;line-height:1.7;color:var(--color-body);">המידע והליווי בזריקדמיה הם חינוכיים וכלליים בלבד. הם <strong style="color:var(--color-ink);">אינם ייעוץ רפואי אישי</strong> ואינם מחליפים התייעצות עם רופא/ה שמכיר/ה את הילד/ה שלכם. ההחלטה תמיד שלכם.</p>
         <div style="background:var(--color-canvas-soft);border-radius:14px;padding:14px 16px;margin-bottom:18px;">
@@ -103,6 +106,7 @@
   </header>
 
   <!-- hero -->
+  <main>
   <section class="ic-hero" style="background:var(--color-ink);padding:54px 26px 60px;position:relative;overflow:hidden;">
     <div style="max-width:1100px;margin:0 auto;text-align:center;">
       <span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.6px;color:var(--color-primary);background:rgba(43,196,186,0.14);border:1px solid rgba(43,196,186,0.28);padding:6px 14px;border-radius:9999px;margin-bottom:18px;">מידע מבוסס · בגובה העיניים · לכל שאלה תשובה</span>
@@ -137,13 +141,14 @@
           </div>
         </a>
 
-        <a href="fake-detector.dc.html" class="ic-bigcard" style="text-decoration:none;display:flex;flex-direction:column;background:var(--color-canvas);border-radius:28px;border:1px solid rgba(21,35,92,0.06);overflow:hidden;">
-          <div style="position:relative;height:180px;background:var(--color-ink);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <div class="ic-soon" aria-disabled="true" style="position:relative;display:flex;flex-direction:column;background:#f3f4f7;border-radius:28px;border:1px solid rgba(21,35,92,0.06);overflow:hidden;">
+          <span style="position:absolute;top:16px;right:16px;z-index:2;background:#ffd166;color:#15235c;border-radius:9999px;padding:6px 14px;font-size:14px;font-weight:800;">בקרוב!</span>
+          <div style="position:relative;height:180px;background:var(--color-ink);filter:grayscale(1);opacity:0.55;display:flex;align-items:center;justify-content:center;overflow:hidden;">
             <svg width="120" height="120" viewBox="0 0 60 60">
               <circle cx="30" cy="34" r="18" fill="#c3b1ef"></circle>
               <ellipse cx="23" cy="34" rx="8.5" ry="9.5" fill="#fff"></ellipse>
               <ellipse cx="38" cy="33" rx="7" ry="8" fill="#fff"></ellipse>
-              <g class="ic-shifty">
+              <g>
                 <circle cx="23" cy="34" r="4.2" fill="#15235c"></circle>
                 <circle cx="38" cy="34" r="3.3" fill="#15235c"></circle>
               </g>
@@ -153,16 +158,13 @@
               <circle cx="23" cy="34" r="10" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="3"></circle>
             </svg>
           </div>
-          <div style="padding:26px;display:flex;flex-direction:column;flex:1;">
-            <span style="font-size:12.5px;font-weight:700;letter-spacing:0.4px;color:var(--color-ink-deep);">נתחו פוסט · או התאמנו</span>
-            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(24px,2.6vw,28px);line-height:1.1;color:var(--color-ink);margin-top:6px;">מרכז הפייק</div>
-            <p style="margin:10px 0 0;font-size:15.5px;line-height:1.65;color:var(--color-body);flex:1;">נתקלתם בפוסט מפחיד? נתחו אותו וגלו מה מבוסס ומה פשוט פייק - או אתגרו את עצמכם עם פוסטים אמיתיים שנשלחו אלינו.</p>
-            <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--color-primary);color:var(--color-on-primary);border-radius:9999px;padding:12px 22px;font-size:15px;font-weight:700;">
-              כניסה למרכז הפייק
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
-            </span>
+          <div style="padding:26px;display:flex;flex-direction:column;flex:1;color:#5c6785;">
+            <span style="font-size:12.5px;font-weight:700;letter-spacing:0.4px;color:#5c6785;">נתחו פוסט · או התאמנו</span>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(24px,2.6vw,28px);line-height:1.1;color:#5c6785;margin-top:6px;">מרכז הפייק</div>
+            <p style="margin:10px 0 0;font-size:15.5px;line-height:1.65;color:#5c6785;flex:1;">נתקלתם בפוסט מפחיד? נתחו אותו וגלו מה מבוסס ומה פשוט פייק - או אתגרו את עצמכם עם פוסטים אמיתיים שנשלחו אלינו.</p>
+            <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#e6e9f0;color:#5c6785;border-radius:9999px;padding:12px 22px;font-size:15px;font-weight:700;">בקרוב באתר</span>
           </div>
-        </a>
+        </div>
 
       </div>
 
@@ -182,6 +184,7 @@
       </a>
     </div>
   </section>
+  </main>
 
   <site-footer></site-footer>
 
@@ -194,7 +197,10 @@ const PATHOGENS = [
   ["hpv","HPV","HPV"],["influenza","שפעת","שפעת"],["pertussis","שעלת","DTaP"],["diphtheria","דיפתריה","DTaP"],
   ["tetanus","צפדת","DTaP"],["hib","Hib","Hib"],["pneumococcus","פנאומוקוק","PCV"],["meningococcus","מנינגוקוק","ACWY"],
 ];
-const PCOLOR = { measles:"#e87fa3", mumps:"#9b6dd6", rubella:"#d8323a", varicella:"#7fb8e0", polio:"#0e9e95", rotavirus:"#8a5a3c", hepB:"#f2c200", hepA:"#e0a93f", hpv:"#b5468a", influenza:"#6a86d6", pertussis:"#5b7a99", diphtheria:"#8089a0", tetanus:"#b5651d", hib:"#e8843a", pneumococcus:"#a23a4a", meningococcus:"#9a1f3a" };
+const PCOLOR = { measles:"#e87fa3", mumps:"#9b6dd6", rubella:"#d8323a", varicella:"#7fb8e0", polio:"#0e9e95", rotavirus:"#8a5a3c", hepB:"#f2c200", hepA:"#e0a93f", hpv:"#b5468a", influenza:"#6a86d6", pertussis:"#5b7a99", diphtheria:"#5c6785", tetanus:"#b5651d", hib:"#e8843a", pneumococcus:"#a23a4a", meningococcus:"#9a1f3a" };
+
+const NEXT = { "to-library":"Pathogen Library.dc.html", "to-ingredients":"ingredients.dc.html" };
+function nextTarget(){ try { return NEXT[(location.hash || "").replace("#","")] || null; } catch(e){ return null; } }
 
 class Component extends DCLogic {
   constructor(props){
@@ -217,6 +223,7 @@ class Component extends DCLogic {
       color: enabled ? "var(--color-on-primary)" : "var(--color-mute)" };
   }
   componentDidMount(){
+    if(this.state.accepted && nextTarget()){ location.replace(nextTarget()); return; }
     this._mx = window.innerWidth/2; this._my = window.innerHeight/2; this._raf = null;
     this._onMove = (e)=>{ this._mx = e.clientX; this._my = e.clientY; if(!this._raf) this._raf = requestAnimationFrame(this._tick); };
     this._tick = ()=>{
@@ -257,7 +264,7 @@ class Component extends DCLogic {
       gateBtnStyle: this.gateBtnStyle(checked),
       toggleGate: ()=>this.setState((s)=>({ checked:!s.checked })),
       stopProp: (e)=>{ if(e && e.stopPropagation) e.stopPropagation(); },
-      acceptGate: ()=>{ if(this.state.checked){ try{ sessionStorage.setItem("zrikademia_terms_ok","1"); }catch(e){} this.setState({ accepted:true }); } },
+      acceptGate: ()=>{ if(this.state.checked){ try{ sessionStorage.setItem("zrikademia_terms_ok","1"); }catch(e){} this.setState({ accepted:true }); const t = nextTarget(); if(t) location.href = t; } },
     };
   }
 }

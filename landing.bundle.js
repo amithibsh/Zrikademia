@@ -653,7 +653,7 @@ function Premise() {
       borderRadius: 9999,
       marginBottom: 22
     }
-  }, "\u05D6\u05E8\u05D9\u05E7... \u05DE\u05D4?"), /*#__PURE__*/React.createElement("h2", {
+  }, "\u05D6\u05E8\u05D9\u05E7... \u05DE\u05D4?"), /*#__PURE__*/React.createElement("p", {
     style: {
       fontFamily: "var(--font-display)",
       fontWeight: 900,
@@ -692,23 +692,11 @@ window.Wordmark = Wordmark;
 // volunteer application teaser (pro mode). The brand's hero interactive surface.
 const DSM = () => window.WiseDesignSystem_03c07a;
 const MENTORS = [{
-  name: "ד״ר נועה לביא",
-  role: "רופאת ילדים · 12 שנות ניסיון",
+  name: "ד״ר עמית היבש",
+  role: "רופא · מייסד זריקדמיה",
   langs: ["עברית", "אנגלית"],
-  topics: ["safety", "schedule", "side"],
-  line: "אמא בעצמי. אני מבינה את ההתלבטות - בואו נדבר עליה ברוגע."
-}, {
-  name: "ד״ר אמיר חדאד",
-  role: "אפידמיולוג · בריאות הציבור",
-  langs: ["עברית", "ערבית"],
-  topics: ["fakenews", "ethics", "safety"],
-  line: "אני אוהב לפרק מידע מבלבל לחתיכות קטנות והגיוניות."
-}, {
-  name: "מיכל רוזן",
-  role: "סטודנטית שנה ו׳ לרפואה",
-  langs: ["עברית", "רוסית"],
-  topics: ["side", "schedule", "fakenews"],
-  line: "שאלות זה דבר טוב. אין שאלה טיפשית, באמת."
+  topics: ["safety", "schedule", "side", "fakenews", "ethics"],
+  line: "הקמתי את זריקדמיה כדי שלכל הורה תהיה כתובת לשאלות על חיסונים."
 }];
 const TOPICS = [["safety", "בטיחות החיסונים"], ["side", "תופעות לוואי"], ["schedule", "לוח החיסונים"], ["fakenews", "מידע סותר ברשת"], ["ethics", "שאלות אתיות מורכבות"]];
 const LANGS = ["עברית", "אנגלית", "ערבית", "רוסית"];
@@ -1764,7 +1752,7 @@ function Footer() {
       fontSize: 14,
       fontWeight: 600
     }
-  }, [["איך זה עובד", "#how"], ["מתנדבים", "volunteers.dc.html"], ["תנאי שימוש", "terms.dc.html"], ["צרו קשר", "contact.dc.html"]].map(([l, href]) => /*#__PURE__*/React.createElement("a", {
+  }, [["איך זה עובד", "#how"], ["מתנדבים", "volunteers.dc.html"], ["תנאי שימוש", "terms.dc.html"], ["הצהרת נגישות", "accessibility.dc.html"], ["צרו קשר", "contact.dc.html"], ["מפת האתר", "sitemap.dc.html"]].map(([l, href]) => /*#__PURE__*/React.createElement("a", {
     key: l,
     href: href,
     style: {
@@ -1965,7 +1953,7 @@ function SocialRow() {
       border: "1px solid rgba(255,255,255,0.18)",
       borderRadius: 12,
       padding: "8px 13px 8px 32px",
-      color: "rgba(234,241,246,0.45)",
+      color: "rgba(234,241,246,0.82)",
       background: "rgba(255,255,255,0.03)",
       overflow: "hidden"
     }
@@ -1998,7 +1986,7 @@ window.VolunteerCharter = VolunteerCharter;
 window.FAQ = FAQ;
 window.ZFooter = Footer;
 
-/* ---- landing_inline.jsx ---- */
+/* ---- LandingApp.jsx ---- */
 function App() {
   const [mode, setMode] = React.useState("parent");
   React.useEffect(() => {
@@ -2023,13 +2011,15 @@ function App() {
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(window.NavBar, {
     mode: mode,
     setMode: setMode
-  }), /*#__PURE__*/React.createElement(window.Premise, null), /*#__PURE__*/React.createElement(window.Hero, {
+  }), /*#__PURE__*/React.createElement("main", {
+    id: "main"
+  }, /*#__PURE__*/React.createElement(window.Premise, null), /*#__PURE__*/React.createElement(window.Hero, {
     mode: mode
   }), /*#__PURE__*/React.createElement(window.CentralWidget, {
     mode: mode
   }), /*#__PURE__*/React.createElement(window.GoalBanner, null), /*#__PURE__*/React.createElement(window.HowItWorks, {
     mode: mode
-  }), /*#__PURE__*/React.createElement(window.Stories, null), /*#__PURE__*/React.createElement(window.VolunteerCharter, null), /*#__PURE__*/React.createElement(window.FAQ, null), /*#__PURE__*/React.createElement(window.ZFooter, null));
+  }), /*#__PURE__*/React.createElement(window.Stories, null), /*#__PURE__*/React.createElement(window.VolunteerCharter, null), /*#__PURE__*/React.createElement(window.FAQ, null)), /*#__PURE__*/React.createElement(window.ZFooter, null));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 

@@ -1,0 +1,9 @@
+/* Accessibility layer shared by all pages: skip link, visible focus, reduced motion */
+.zk-skip{position:fixed;top:-120px;right:12px;z-index:100000;background:#15235c;color:#fff;padding:10px 18px;border-radius:10px;font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 0 0 2px #fff}
+.zk-skip:focus{top:12px}
+:focus-visible{outline:3px solid #0B5A55 !important;outline-offset:2px !important;box-shadow:0 0 0 2px #fff !important}
+main:focus,[data-zk-target]:focus{outline:none !important;box-shadow:none !important}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+.zk-motion{position:fixed;bottom:14px;left:14px;z-index:99999;background:rgba(21,35,92,0.88);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:9999px;padding:7px 14px;font:700 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;opacity:.85}
+.zk-motion:hover,.zk-motion:focus-visible{opacity:1}
+@media (prefers-reduced-motion: reduce){.zk-motion{display:none}}

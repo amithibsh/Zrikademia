@@ -1411,9 +1411,9 @@ const P = {
     he: "דיפתריה",
     vaccine: "DTaP",
     kind: "bact",
-    color: "#8089a0",
+    color: "#5c6785",
     render: () => /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement(Rod, {
-      color: "#8089a0",
+      color: "#5c6785",
       flagella: false
     }), /*#__PURE__*/React.createElement(Eyes, {
       cy: "42"
@@ -1472,7 +1472,7 @@ const P = {
       width: "12",
       height: "3.5",
       rx: "1.2",
-      fill: "#8089a0"
+      fill: "#5c6785"
     }), /*#__PURE__*/React.createElement("rect", {
       x: "48.4",
       y: "8",
@@ -3297,7 +3297,7 @@ const PATHOGEN_COLOR = {
   influenza: "#6a86d6",
   rsv: "#46a35e",
   pertussis: "#5b7a99",
-  diphtheria: "#8089a0",
+  diphtheria: "#5c6785",
   tetanus: "#b5651d",
   hib: "#e8843a",
   pneumococcus: "#a23a4a",
