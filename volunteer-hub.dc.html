@@ -1092,7 +1092,7 @@
             <aside style="display:flex;flex-direction:column;gap:20px;">
               <div class="zh-panel"><h2>איך נספר</h2><div class="zh-note" style="margin-top:10px;"><span>📝</span><span>רק שיחות שתועדו ביומן נספרות, גם אם התיעוד הוא מילה או שתיים. כל שיחה נספרת פעם אחת.</span></div><p class="small" style="margin-top:10px;line-height:20px;color:var(--body);">הדירוג לפי מספר השיחות בלבד. הסמיילי שנתת לשיחה לא משפיע על הדירוג, כדי שתוכלו לדרג בכנות.</p></div>
               <div class="zh-panel"><h2>ההגדרות שלך</h2>
-                <button type="button" class="zh-tog" style="margin-top:6px;" onClick="{{ toggleHallOptIn }}" aria-pressed="{{ hallOptIn }}"><span style="text-align:right;"><b style="font-weight:600;font-size:13.5px;display:block;">להשתתף בהיכל התהילה</b><span class="small muted">כבוי: לא תופיעו בדירוג. השיחות נשמרות ביומן כרגיל.</span></span><span class="zh-switch {{ optInCls }}"></span></button>
+                <button type="button" class="zh-tog" style="margin-top:6px;" onClick="{{ toggleHallOptIn }}" aria-pressed="{{ hallOptIn }}"><span style="text-align:right;"><b style="font-weight:600;font-size:13.5px;display:block;">להשתתף בהיכל התהילה</b><span class="small muted">כשהאפשרות כבויה, לא תופיעו בדירוג. השיחות נשמרות ביומן כרגיל.</span></span><span class="zh-switch {{ optInCls }}"></span></button>
                 <button type="button" class="zh-tog" onClick="{{ togglePhotoPublic }}" aria-pressed="{{ photoPublic }}"><span style="text-align:right;"><b style="font-weight:600;font-size:13.5px;display:block;">להציג את התמונה שלי</b><span class="small muted">כבוי: מוצגת האות הראשונה של השם.</span></span><span class="zh-switch {{ photoPubCls }}"></span></button>
               </div>
               <p class="small muted" style="line-height:19px;">בפרוטוטייפ המספרים של שאר המלווים להדגמה. הספירה האמיתית תתחיל כשהיומן יחובר לשרת.</p>
@@ -1155,7 +1155,7 @@ const CHAPTERS = [
     "שאלה על תסמין, מצב רפואי או מקרה ספציפי, מפנים בעדינות לרופא/ת הילדים.",
     "לא מאבחנים, לא רושמים תרופות ולא ממליצים על טיפול." ]},
   { id:"sources", title:"עבודה עם מקורות", sub:"מחקרים ועובדות", body:[
-    "כל טענה נשענת על מקור אמין: גוף בריאות מוכר, מחקר עמיתים או סקירה שיטתית.",
+    "כל טענה נשענת על מקור אמין: גוף בריאות מוכר, מחקר שעבר ביקורת עמיתים או סקירה שיטתית.",
     "אין תשובה מבוססת? אומרים ״אבדוק ואחזור אליכם עם מקור״. עדיף מלנחש.",
     "משתמשים במאגר הכלים, לכל חיסון ריכזנו מחקרי מפתח מוכנים לשיתוף." ]},
   { id:"talk", title:"שיחה והתמודדות עם פייק", sub:"איך מדברים", body:[
@@ -1219,7 +1219,7 @@ const REDLINE = [
 const GLOSSARY = [
   { term:"חסינות עדר", def:"כשחלק גדול מהאוכלוסייה מחוסן, המחלה מתקשה להתפשט, וכך מוגנים גם מי שלא יכולים להתחסן (תינוקות, חולים)." },
   { term:"נוגדנים", def:"חלבונים שמערכת החיסון מייצרת כדי לזהות ולנטרל נגיף או חיידק ספציפי." },
-  { term:"מחקר עמיתים (Peer-review)", def:"מאמר שנבדק בקפדנות בידי חוקרים אחרים בתחום לפני שפורסם. סימן איכות בסיסי." },
+  { term:"מחקר שעבר ביקורת עמיתים (Peer-review)", def:"מאמר שנבדק בקפדנות בידי חוקרים אחרים בתחום לפני שפורסם. סימן איכות בסיסי." },
   { term:"סקירה שיטתית", def:"עבודה שמאגדת ומנתחת יחד הרבה מחקרים על אותו נושא, עדות חזקה יותר ממחקר בודד." },
   { term:"אדג׳ובנט", def:"רכיב שמתווסף לחלק מהחיסונים כדי לחזק את תגובת מערכת החיסון. נחקר ונמצא בטוח במינונים שבשימוש." },
   { term:"תופעת לוואי מול נזק", def:"תופעת לוואי היא תגובה צפויה ולרוב חולפת (כאב, חום קל). נזק הוא נדיר וחמור, חשוב להבחין ביניהם." },
