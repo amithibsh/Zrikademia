@@ -207,16 +207,16 @@
                               <div style="position:relative;width:96px;height:96px;">
                                 <svg width="96" height="96" viewBox="0 0 100 100" style="transform:rotate(-90deg);" aria-hidden="true">
                                   <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(21,35,92,0.10)" stroke-width="9"></circle>
-                                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-primary)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="{{ b.ringOffset }}"></circle>
+                                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-primary)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="{{ b.ringOffset }}" data-zring="{{ b.ringOffset }}"></circle>
                                 </svg>
-                                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:{{ b.effFs }};color:var(--color-ink);" dir="ltr">{{ b.effText }}</div>
+                                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:{{ b.effFs }};color:var(--color-ink);" dir="ltr" data-zcount="{{ b.effText }}">{{ b.effText }}</div>
                               </div>
                               <div style="font-size:12.5px;font-weight:700;color:var(--color-ink-deep);text-align:center;max-width:{{ b.labW }};line-height:1.45;">{{ b.effLabel }}<button type="button" class="z-cite" onClick="{{ b.cite.onClick }}" onMouseEnter="{{ b.cite.onEnter }}" onMouseLeave="{{ b.cite.onLeave }}" aria-label="{{ b.cite.aria }}">{{ b.cite.n }}</button></div>
                             </div>
                             <sc-if value="{{ b.hasStudied }}" hint-placeholder-val="{{ true }}">
                             <div style="display:flex;flex-direction:column;justify-content:center;gap:4px;background:var(--color-ink);border-radius:16px;padding:16px 20px;">
                               <span style="font-size:12.5px;font-weight:700;letter-spacing:0.3px;color:var(--color-primary);">המדגם במחקר הזה</span>
-                              <span style="display:flex;align-items:flex-start;gap:2px;"><span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;color:#fff;">{{ b.studied }}</span><button type="button" class="z-cite" onClick="{{ b.studiedCite.onClick }}" onMouseEnter="{{ b.studiedCite.onEnter }}" onMouseLeave="{{ b.studiedCite.onLeave }}" aria-label="{{ b.studiedCite.aria }}">{{ b.studiedCite.n }}</button></span>
+                              <span style="display:flex;align-items:flex-start;gap:2px;"><span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;color:#fff;" data-zcount="{{ b.studied }}">{{ b.studied }}</span><button type="button" class="z-cite" onClick="{{ b.studiedCite.onClick }}" onMouseEnter="{{ b.studiedCite.onEnter }}" onMouseLeave="{{ b.studiedCite.onLeave }}" aria-label="{{ b.studiedCite.aria }}">{{ b.studiedCite.n }}</button></span>
                               <span style="font-size:13.5px;line-height:1.45;color:var(--color-canvas-soft);">{{ b.studiedLabel }}</span>
                             </div>
                             </sc-if>
@@ -234,7 +234,7 @@
                         <sc-if value="{{ b.isResearch }}" hint-placeholder-val="{{ false }}">
                           <div style="background:var(--color-ink);color:#fff;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;">
                             <span style="font-size:12.5px;font-weight:700;color:var(--color-primary);">{{ b.rTitle }}</span>
-                            <span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;">{{ b.rHead }}</span>
+                            <span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;" data-zcount="{{ b.rHead }}">{{ b.rHead }}</span>
                             <span style="font-size:14px;font-weight:700;line-height:1.45;color:var(--color-canvas-soft);">{{ b.rLabel }}</span>
                             <p style="margin:4px 0 0;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,0.82);">{{ b.rContext }}</p>
                             <button type="button" onClick="{{ b.rToggle }}" style="align-self:flex-start;margin-top:6px;cursor:pointer;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:9999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;">{{ b.rToggleLabel }}</button>
@@ -332,16 +332,16 @@
                               <div style="position:relative;width:96px;height:96px;">
                                 <svg width="96" height="96" viewBox="0 0 100 100" style="transform:rotate(-90deg);" aria-hidden="true">
                                   <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(21,35,92,0.10)" stroke-width="9"></circle>
-                                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-primary)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="{{ b.ringOffset }}"></circle>
+                                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-primary)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="{{ b.ringOffset }}" data-zring="{{ b.ringOffset }}"></circle>
                                 </svg>
-                                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:{{ b.effFs }};color:var(--color-ink);" dir="ltr">{{ b.effText }}</div>
+                                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:{{ b.effFs }};color:var(--color-ink);" dir="ltr" data-zcount="{{ b.effText }}">{{ b.effText }}</div>
                               </div>
                               <div style="font-size:12.5px;font-weight:700;color:var(--color-ink-deep);text-align:center;max-width:{{ b.labW }};line-height:1.45;">{{ b.effLabel }}<button type="button" class="z-cite" onClick="{{ b.cite.onClick }}" onMouseEnter="{{ b.cite.onEnter }}" onMouseLeave="{{ b.cite.onLeave }}" aria-label="{{ b.cite.aria }}">{{ b.cite.n }}</button></div>
                             </div>
                             <sc-if value="{{ b.hasStudied }}" hint-placeholder-val="{{ true }}">
                             <div style="display:flex;flex-direction:column;justify-content:center;gap:4px;background:var(--color-ink);border-radius:16px;padding:16px 20px;">
                               <span style="font-size:12.5px;font-weight:700;letter-spacing:0.3px;color:var(--color-primary);">המדגם במחקר הזה</span>
-                              <span style="display:flex;align-items:flex-start;gap:2px;"><span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;color:#fff;">{{ b.studied }}</span><button type="button" class="z-cite" onClick="{{ b.studiedCite.onClick }}" onMouseEnter="{{ b.studiedCite.onEnter }}" onMouseLeave="{{ b.studiedCite.onLeave }}" aria-label="{{ b.studiedCite.aria }}">{{ b.studiedCite.n }}</button></span>
+                              <span style="display:flex;align-items:flex-start;gap:2px;"><span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;color:#fff;" data-zcount="{{ b.studied }}">{{ b.studied }}</span><button type="button" class="z-cite" onClick="{{ b.studiedCite.onClick }}" onMouseEnter="{{ b.studiedCite.onEnter }}" onMouseLeave="{{ b.studiedCite.onLeave }}" aria-label="{{ b.studiedCite.aria }}">{{ b.studiedCite.n }}</button></span>
                               <span style="font-size:13.5px;line-height:1.45;color:var(--color-canvas-soft);">{{ b.studiedLabel }}</span>
                             </div>
                             </sc-if>
@@ -350,7 +350,7 @@
                         <sc-if value="{{ b.isResearch }}" hint-placeholder-val="{{ false }}">
                           <div style="background:var(--color-ink);color:#fff;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;">
                             <span style="font-size:12.5px;font-weight:700;color:var(--color-primary);">{{ b.rTitle }}</span>
-                            <span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;">{{ b.rHead }}</span>
+                            <span dir="auto" style="font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4.5vw,38px);line-height:1.05;" data-zcount="{{ b.rHead }}">{{ b.rHead }}</span>
                             <span style="font-size:14px;font-weight:700;line-height:1.45;color:var(--color-canvas-soft);">{{ b.rLabel }}</span>
                             <p style="margin:4px 0 0;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,0.82);">{{ b.rContext }}</p>
                             <button type="button" onClick="{{ b.rToggle }}" style="align-self:flex-start;margin-top:6px;cursor:pointer;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:9999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;">{{ b.rToggleLabel }}</button>
@@ -568,6 +568,10 @@ class Component extends DCLogic {
   }
 
   componentDidMount(){
+    try {
+      this._zMo = new MutationObserver(()=>{ if(this._zRaf) return; this._zRaf = requestAnimationFrame(()=>{ this._zRaf = null; this._zAnim(); }); });
+      this._zMo.observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:["data-zcount","data-zring"] });
+    } catch(e){}
     // v2 content (pilot) - lives in a separate data file so the content team can edit it
     try {
       fetch("content/library-v2.json", { cache:"no-cache" }).then((r)=>r.ok ? r.json() : null).then((d)=>{ if(d && d.pathogens) this.setState({ v2data:d }); else this.setState({ v2err:true }); }).catch(()=>this.setState({ v2err:true }));
@@ -625,7 +629,31 @@ class Component extends DCLogic {
     window.addEventListener("mousemove", this._onMove);
     this._prev = { aSel:this.state.aSel, detailTab:this.state.detailTab, txt:this.state.txt };
   }
+  _zAnim(){
+    try {
+      if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const tag = (this.state.aSel || "") + "|" + (this.state.detailTab || "");
+      const ease = (t)=>1 - Math.pow(1 - t, 3);
+      document.querySelectorAll("[data-zring]").forEach((el)=>{
+        const v = el.getAttribute("data-zring"); const k = tag + "|" + v;
+        if(el._zk === k) return; el._zk = k;
+        if(el.animate) el.animate([{ strokeDashoffset:"263.9" }, { strokeDashoffset:String(v) }], { duration:950, easing:"cubic-bezier(.22,.8,.3,1)" });
+      });
+      document.querySelectorAll("[data-zcount]").forEach((el)=>{
+        const fin = el.getAttribute("data-zcount") || ""; const k = tag + "|" + fin;
+        if(el._zk === k) return; el._zk = k;
+        const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const tn = tw.nextNode(); if(!tn || tw.nextNode()) return;
+        const m = fin.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/); if(!m || /\d/.test(m[3])) return;
+        const target = parseFloat(m[2].replace(/,/g, "")); const dec = (m[2].split(".")[1] || "").length; const commas = m[2].indexOf(",") >= 0;
+        const fmt = (x)=>{ let t = x.toFixed(dec); if(commas){ const parts = t.split("."); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); t = parts.join("."); } return m[1] + t + m[3]; };
+        const t0 = performance.now(), dur = 950;
+        const step = (now)=>{ const q = Math.min(1, (now - t0) / dur); if(el._zk !== k) return; tn.nodeValue = q < 1 ? fmt(target * ease(q)) : fin; if(q < 1) requestAnimationFrame(step); };
+        tn.nodeValue = fmt(0); requestAnimationFrame(step);
+      });
+    } catch(e){}
+  }
   componentDidUpdate(){
+    this._zAnim();
     const s = this.state;
     const prev = this._prev || {};
     this._prev = { aSel:s.aSel, detailTab:s.detailTab, txt:s.txt };
@@ -675,7 +703,7 @@ class Component extends DCLogic {
   }
   fmtNum(n){ return Math.round(n).toLocaleString("en-US"); }
   componentWillUnmount2(){}
-  componentWillUnmount(){
+  componentWillUnmount(){ try { if(this._zMo) this._zMo.disconnect(); } catch(e){}
     window.removeEventListener("mousemove", this._onMove);
     if(this._onDocDown) document.removeEventListener("mousedown", this._onDocDown);
     if(this._onScrollClose) window.removeEventListener("scroll", this._onScrollClose);
@@ -840,7 +868,7 @@ class Component extends DCLogic {
         if(v.isTable) v.rows = (b.rows||[]).map((r)=>({ cat:r.cat, sick:S(r.sick), vax:S(r.vax) }));
         if(v.isStory){ v.x = b.x; v.by = b.by; v.hasCite = !!b.c; v.cite = b.c ? this._v2citeObj(b.c, num, name) : {}; }
         if(v.isEvidence){ const et = b.effText || (b.eff + "%"); v.effText = et; v.effFs = et.length >= 6 ? "16px" : (et.length === 5 ? "21px" : "25px"); v.evCols = b.studied ? "auto 1fr" : "1fr"; v.labW = b.studied ? "170px" : "520px";
-          v.metricHe = b.metric === "population_impact" ? "השפעה באוכלוסייה" : "יעילות החיסון";
+          v.metricHe = b.metric === "population_impact" ? "השפעה באוכלוסייה" : (b.metric === "immunogenicity" ? "תגובה חיסונית" : "יעילות החיסון");
           v.eff = b.eff; v.ringOffset = 263.9 * (1 - (b.eff||0)/100); v.effLabel = b.effLabel; v.cite = this._v2citeObj(b.c, num, name);
           v.hasStudied = !!b.studied; v.studied = b.studied || ""; v.studiedLabel = b.studiedLabel || ""; v.studiedCite = this._v2citeObj(b.studiedC || b.c, num, name); }
         if(v.isFaq) v.items = (b.items||[]).map((it, qi)=>{
